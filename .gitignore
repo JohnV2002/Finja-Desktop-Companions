@@ -7,7 +7,7 @@
 #   Version: 0.9.0
 #   Description: Was nie in Git landet: private Teile, Nutzerdaten, Build-Ausgaben, Arbeitsdateien.
 #   New in v0.9.0: Private Dateien ueber allgemeine Muster statt Namen; interne Planungsdateien und
-#                  Arbeitsordner ausgeschlossen.
+#                  Arbeitsordner ausgeschlossen. LIVE_TEST.md bleibt lokal (nennt private Provider).
 #   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
 # ======================================================================
 
@@ -51,6 +51,7 @@ voice/neutral_ref/kandidaten/
 TODO.md
 RELEASE_CHECK.md
 RELEASE_HEUTE.md
+LIVE_TEST.md
 
 # Werkzeug-Zustand
 .error_contract/
