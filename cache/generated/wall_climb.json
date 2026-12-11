@@ -1,0 +1,15 @@
+{
+    "animation": "wall_climb",
+    "frames": 14,
+    "fps": 12,
+    "loop": true,
+    "start_frames": 3,
+    "release_frames": 3,
+    "anchor": "left",
+    "generated": true,
+    "frame_width": 1000,
+    "frame_height": 1000,
+    "spritesheet_path": "wall-climb-v2-73eca688be019642.png",
+    "source_digest": "73eca688be019642f9c22c3aab9c4c448e726a59ce3b22c9fcc26b5450836be1",
+    "revision": 2
+}

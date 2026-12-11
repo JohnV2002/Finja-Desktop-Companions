@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "title": "Error Code Legend",
+  "updated_at": "2026-12-06T18:39:35+00:00",
+  "description": "Public source of truth for every structured error code in this repository. Runtime implementations may remain module-local.",
+  "namespaces": {
+    "VPET": {
+      "categories": {
+        "config": {
+          "range": "100-199",
+          "description": "Config / env / packages"
+        },
+        "llm": {
+          "range": "200-299",
+          "description": "LLM / providers"
+        },
+        "memory": {
+          "range": "300-399",
+          "description": "Memory / store / diary"
+        },
+        "session": {
+          "range": "400-499",
+          "description": "Session / auth / privileges"
+        },
+        "tool": {
+          "range": "500-599",
+          "description": "Tools / plugins"
+        },
+        "pipeline": {
+          "range": "600-699",
+          "description": "Pipeline / guard / safety / input"
+        },
+        "host": {
+          "range": "800-899",
+          "description": "Host / system / maintenance"
+        },
+        "unexpected": {
+          "range": "900-999",
+          "description": "Generic / unexpected (prefer dedicated codes)"
+        },
+        "privacy": {
+          "range": "1000-1099",
+          "description": "Privacy / output firewall (usually no inbox)"
+        },
+        "injection": {
+          "range": "1100-1199",
+          "description": "Prompt injection / input firewall (usually no inbox)"
+        }
+      },
+      "codes": {
+        "100": {
+          "name": "ConfigurationLoadError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "config",
+          "description": "Configuration could not be loaded.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:04:06+00:00",
+          "updated_at": "2026-08-15T19:04:06+00:00"
+        },
+        "101": {
+          "name": "ConfigurationSaveError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "config",
+          "description": "Configuration could not be saved.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:04:20+00:00",
+          "updated_at": "2026-08-15T19:04:20+00:00"
+        },
+        "102": {
+          "name": "DependencyUnavailableError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "config",
+          "description": "An optional or required dependency is unavailable.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:04:35+00:00",
+          "updated_at": "2026-08-15T19:04:35+00:00"
+        },
+        "200": {
+          "name": "ModelManagementError",
+          "owner": "vpet-selfmade",
+          "module": "brain.models",
+          "category": "llm",
+          "description": "Could not list or load local models.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-04T14:01:28+00:00",
+          "updated_at": "2026-12-04T14:02:58+00:00"
+        },
+        "201": {
+          "name": "OmniCommentError",
+          "owner": "vpet-selfmade",
+          "module": "omni.comment",
+          "category": "llm",
+          "description": "Could not generate an Omni screen comment.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-04T14:14:47+00:00",
+          "updated_at": "2026-12-04T14:14:47+00:00"
+        },
+        "202": {
+          "name": "ModelResponseError",
+          "owner": "vpet-selfmade",
+          "module": "brain.response",
+          "category": "llm",
+          "description": "Could not obtain a response from the model.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-04T14:17:25+00:00",
+          "updated_at": "2026-12-04T14:17:26+00:00"
+        },
+        "300": {
+          "name": "SaveLoadError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "memory",
+          "description": "The game save could not be loaded.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:04:49+00:00",
+          "updated_at": "2026-08-15T19:04:49+00:00"
+        },
+        "301": {
+          "name": "SaveWriteError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "memory",
+          "description": "The game save could not be written.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:05:04+00:00",
+          "updated_at": "2026-08-15T19:05:04+00:00"
+        },
+        "302": {
+          "name": "DiaryWriteError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "memory",
+          "description": "A diary entry could not be written.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:05:18+00:00",
+          "updated_at": "2026-08-15T19:05:18+00:00"
+        },
+        "400": {
+          "name": "AuthenticationError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "session",
+          "description": "Authentication failed.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:05:32+00:00",
+          "updated_at": "2026-08-15T19:05:32+00:00"
+        },
+        "401": {
+          "name": "NotLoggedInError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "session",
+          "description": "No valid login session is available.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:07:41+00:00",
+          "updated_at": "2026-08-15T19:07:41+00:00"
+        },
+        "500": {
+          "name": "VoiceInputError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "tool",
+          "description": "Voice input failed.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:05:47+00:00",
+          "updated_at": "2026-08-15T19:05:47+00:00"
+        },
+        "501": {
+          "name": "VoiceOutputError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "tool",
+          "description": "Voice output failed.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:06:01+00:00",
+          "updated_at": "2026-08-15T19:06:01+00:00"
+        },
+        "502": {
+          "name": "CacheBuildError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "tool",
+          "description": "The animation cache could not be built.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:06:17+00:00",
+          "updated_at": "2026-08-15T19:06:17+00:00"
+        },
+        "503": {
+          "name": "ModLoadError",
+          "owner": "vpet-selfmade",
+          "module": "mods.loader",
+          "category": "tool",
+          "description": "Mod ungueltig - wird uebersprungen",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-06T01:07:44+00:00",
+          "updated_at": "2026-12-06T01:07:44+00:00"
+        },
+        "600": {
+          "name": "RuntimeTickError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "pipeline",
+          "description": "A runtime statistics tick failed.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:06:31+00:00",
+          "updated_at": "2026-08-15T19:06:31+00:00"
+        },
+        "601": {
+          "name": "AnimationDecisionError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "pipeline",
+          "description": "The animation state decision failed.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:06:45+00:00",
+          "updated_at": "2026-08-15T19:06:45+00:00"
+        },
+        "602": {
+          "name": "AnimationLoadError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "pipeline",
+          "description": "An animation asset could not be loaded.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:07:56+00:00",
+          "updated_at": "2026-08-15T19:07:56+00:00"
+        },
+        "603": {
+          "name": "OmniLifecycleError",
+          "owner": "vpet-selfmade",
+          "module": "omni.lifecycle",
+          "category": "pipeline",
+          "description": "Could not run a screen observation session.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-04T14:01:50+00:00",
+          "updated_at": "2026-12-04T14:03:19+00:00"
+        },
+        "604": {
+          "name": "OmniObservationError",
+          "owner": "vpet-selfmade",
+          "module": "omni.observation",
+          "category": "pipeline",
+          "description": "Could not capture, process or read a screen observation.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-04T14:17:03+00:00",
+          "updated_at": "2026-12-04T14:17:03+00:00"
+        },
+        "605": {
+          "name": "AnimationGenerationError",
+          "owner": "vpet-selfmade",
+          "module": "animation.generate",
+          "category": "pipeline",
+          "description": "Could not generate or publish a dynamic animation clip.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-04T14:48:57+00:00",
+          "updated_at": "2026-12-04T14:48:57+00:00"
+        },
+        "606": {
+          "name": "Model3DLoadError",
+          "owner": "vpet-selfmade",
+          "module": "render3d.load",
+          "category": "pipeline",
+          "description": "The 3D model could not be loaded.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-05T11:35:30+00:00",
+          "updated_at": "2026-12-05T11:35:30+00:00"
+        },
+        "607": {
+          "name": "Render3DError",
+          "owner": "vpet-selfmade",
+          "module": "render3d.gl",
+          "category": "pipeline",
+          "description": "The 3D renderer could not draw a frame.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-05T11:35:42+00:00",
+          "updated_at": "2026-12-05T11:35:42+00:00"
+        },
+        "608": {
+          "name": "DisplaySyncError",
+          "owner": "vpet-selfmade",
+          "module": "render.vsync",
+          "category": "pipeline",
+          "description": "The display refresh sync could not be started; ticks fall back to the timer.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-05T23:23:22+00:00",
+          "updated_at": "2026-12-05T23:23:23+00:00"
+        },
+        "609": {
+          "name": "AudioMeterError",
+          "owner": "vpet-selfmade",
+          "module": "audio.meter",
+          "category": "pipeline",
+          "description": "The system audio level could not be read; dancing to music stays off.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-06T14:52:57+00:00",
+          "updated_at": "2026-12-06T14:52:57+00:00"
+        },
+        "610": {
+          "name": "ShopIconError",
+          "owner": "vpet-selfmade",
+          "module": "shop.icons",
+          "category": "pipeline",
+          "description": "A shop picture could not be rendered or cached; a placeholder is shown.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-12-06T18:39:35+00:00",
+          "updated_at": "2026-12-06T18:39:35+00:00"
+        },
+        "800": {
+          "name": "ApplicationStartupError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "host",
+          "description": "The application could not start.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:07:00+00:00",
+          "updated_at": "2026-08-15T19:07:00+00:00"
+        },
+        "801": {
+          "name": "LogWriteError",
+          "owner": "vpet-selfmade",
+          "module": "",
+          "category": "host",
+          "description": "A diagnostic log entry could not be written.",
+          "source": "exceptions.py",
+          "base_class": "AppError",
+          "to_inbox": true,
+          "introduced": "2026-08-15T19:07:14+00:00",
+          "updated_at": "2026-08-15T19:07:14+00:00"
+        }
+      }
+    }
+  },
+  "scan_exclude": [
+    {
+      "path": "assets/rig-3d/vendor/three-r186.js",
+      "reason": "Minified bundle of the upstream Three.js r186 distribution. Its renderer diagnostics are maintained by Three.js. VPet's 3D preview reports structured failures in preview.js."
+    },
+    {
+      "path": "assets/rig-3d/vendor/gltf-loader-r186.js",
+      "reason": "Minified bundle of the upstream Three.js r186 glTF loader. VPet's 3D preview reports model loading failures in preview.js."
+    },
+    {
+      "path": "assets/rig-3d/finja-meshy-data.js",
+      "reason": "Generated wrapper that carries the original Meshy GLB bytes for offline file-URL playback. It contains model data."
+    },
+    {
+      "path": "tests/**",
+      "reason": "Test scripts, not runtime code: print() is the OK/FAIL test report and failures are signalled by the exit code. The app code under test uses AppError/VPET codes."
+    }
+  ]
+}

@@ -1,0 +1,1372 @@
+[
+  {
+    "id": "window.title",
+    "de": "{app}",
+    "en": "{app}"
+  },
+  {
+    "id": "common.close",
+    "de": "Schließen",
+    "en": "Close"
+  },
+  {
+    "id": "common.done",
+    "de": "Fertig",
+    "en": "Done"
+  },
+  {
+    "id": "unit.money",
+    "de": "Geld",
+    "en": "money"
+  },
+  {
+    "id": "unit.exp",
+    "de": "EP",
+    "en": "XP"
+  },
+  {
+    "id": "loading.settings",
+    "de": "Einstellungen werden geladen …",
+    "en": "Loading settings …"
+  },
+  {
+    "id": "loading.mods",
+    "de": "Mods werden geladen …",
+    "en": "Loading mods …"
+  },
+  {
+    "id": "loading.model",
+    "de": "3D-Modell wird geladen …",
+    "en": "Loading 3D model …"
+  },
+  {
+    "id": "loading.props",
+    "de": "Requisiten werden vorbereitet …",
+    "en": "Preparing props …"
+  },
+  {
+    "id": "loading.shop",
+    "de": "Shop-Bilder werden vorbereitet …",
+    "en": "Preparing shop pictures …"
+  },
+  {
+    "id": "loading.start",
+    "de": "{pet} wacht auf …",
+    "en": "{pet} is waking up …"
+  },
+  {
+    "id": "startup.failed_title",
+    "de": "{pet} startet nicht",
+    "en": "{pet} can't start"
+  },
+  {
+    "id": "startup.error_code",
+    "de": "Fehlercode: {code}",
+    "en": "Error code: {code}"
+  },
+  {
+    "id": "menu.feed",
+    "de": "Kaufen & Füttern …",
+    "en": "Buy & feed …"
+  },
+  {
+    "id": "menu.work",
+    "de": "Arbeiten & Lernen …",
+    "en": "Work & study …"
+  },
+  {
+    "id": "menu.stop_work",
+    "de": "Stopp: {name}",
+    "en": "Stop: {name}"
+  },
+  {
+    "id": "menu.voice",
+    "de": "Stimme & Mikro",
+    "en": "Voice & mic"
+  },
+  {
+    "id": "menu.voice.output",
+    "de": "Stimme",
+    "en": "Voice"
+  },
+  {
+    "id": "menu.voice.input",
+    "de": "Zuhören (Mikro)",
+    "en": "Listen (mic)"
+  },
+  {
+    "id": "menu.voice.calibrate",
+    "de": "Mikro kalibrieren …",
+    "en": "Calibrate mic …"
+  },
+  {
+    "id": "menu.settings",
+    "de": "Einstellungen …",
+    "en": "Settings …"
+  },
+  {
+    "id": "menu.about",
+    "de": "Über …",
+    "en": "About …"
+  },
+  {
+    "id": "menu.quit",
+    "de": "Beenden",
+    "en": "Quit"
+  },
+  {
+    "id": "menu.debug",
+    "de": "Debug",
+    "en": "Debug"
+  },
+  {
+    "id": "menu.debug.sleep",
+    "de": "Schlafen (erzwingen)",
+    "en": "Sleep (force)"
+  },
+  {
+    "id": "menu.debug.wake",
+    "de": "Aufwachen (erzwingen)",
+    "en": "Wake up (force)"
+  },
+  {
+    "id": "menu.debug.climb",
+    "de": "Wandklettern testen",
+    "en": "Test wall climbing"
+  },
+  {
+    "id": "menu.debug.mood",
+    "de": "Mood",
+    "en": "Mood"
+  },
+  {
+    "id": "menu.debug.physics",
+    "de": "Physik",
+    "en": "Physics"
+  },
+  {
+    "id": "menu.debug.gravity_moon",
+    "de": "Mond (wenig)",
+    "en": "Moon (low)"
+  },
+  {
+    "id": "menu.debug.gravity_earth",
+    "de": "Erde (normal)",
+    "en": "Earth (normal)"
+  },
+  {
+    "id": "menu.debug.gravity_jupiter",
+    "de": "Jupiter (stark)",
+    "en": "Jupiter (high)"
+  },
+  {
+    "id": "toolbar.feed",
+    "de": "Füttern",
+    "en": "Feed"
+  },
+  {
+    "id": "toolbar.work",
+    "de": "Arbeiten",
+    "en": "Work"
+  },
+  {
+    "id": "toolbar.pet",
+    "de": "Streicheln",
+    "en": "Pet"
+  },
+  {
+    "id": "toolbar.sleep",
+    "de": "Schlafen",
+    "en": "Sleep"
+  },
+  {
+    "id": "toolbar.debug",
+    "de": "Debug",
+    "en": "Debug"
+  },
+  {
+    "id": "pet.petted",
+    "de": "Laune +1  (Energie −2)",
+    "en": "Mood +1  (energy −2)"
+  },
+  {
+    "id": "intro.call",
+    "de": "{pet}, dein Auftritt!",
+    "en": "{pet}, you're on!"
+  },
+  {
+    "id": "debug.ball_intro",
+    "de": "Debug: Ball-Intro",
+    "en": "Debug: ball intro"
+  },
+  {
+    "id": "debug.scene",
+    "de": "Debug: {name}",
+    "en": "Debug: {name}"
+  },
+  {
+    "id": "msg.no_3d",
+    "de": "3D-Modell nicht verfügbar – ich bleibe in 2D.",
+    "en": "3D model not available – staying in 2D."
+  },
+  {
+    "id": "msg.monitor_missing",
+    "de": "Bildschirm nicht gefunden – ich bleibe auf dem Hauptbildschirm.",
+    "en": "Screen not found – staying on the main screen."
+  },
+  {
+    "id": "msg.autostart_failed",
+    "de": "Autostart konnte nicht geändert werden.",
+    "en": "Could not change autostart."
+  },
+  {
+    "id": "msg.autostart_on",
+    "de": "Ich starte jetzt mit Windows :3",
+    "en": "I'll start with Windows now :3"
+  },
+  {
+    "id": "msg.autostart_off",
+    "de": "Autostart ist aus.",
+    "en": "Autostart is off."
+  },
+  {
+    "id": "msg.voice_on",
+    "de": "Stimme an :3",
+    "en": "Voice on :3"
+  },
+  {
+    "id": "msg.voice_off",
+    "de": "Stimme aus – ich antworte nur noch in Sprechblasen.",
+    "en": "Voice off – I'll only answer in speech bubbles."
+  },
+  {
+    "id": "msg.mic_on",
+    "de": "Ich höre wieder zu :3",
+    "en": "I'm listening again :3"
+  },
+  {
+    "id": "msg.mic_off",
+    "de": "Mikro aus – ich höre nicht mehr zu.",
+    "en": "Mic off – I'm not listening anymore."
+  },
+  {
+    "id": "msg.level_up",
+    "de": "Level {level}!  +{money} Geld",
+    "en": "Level {level}!  +{money} money"
+  },
+  {
+    "id": "msg.ill_work_stopped",
+    "de": "{pet} ist krank geworden – Arbeit abgebrochen!",
+    "en": "{pet} got sick – work cancelled!"
+  },
+  {
+    "id": "msg.too_expensive",
+    "de": "Zu teuer für {name}!",
+    "en": "Too expensive for {name}!"
+  },
+  {
+    "id": "msg.ate",
+    "de": "{name} gegessen ({percent} %)",
+    "en": "Ate {name} ({percent} %)"
+  },
+  {
+    "id": "msg.ill_no_work",
+    "de": "{pet} ist krank – kein Arbeiten!",
+    "en": "{pet} is sick – no work!"
+  },
+  {
+    "id": "msg.level_too_low",
+    "de": "Level zu niedrig (braucht Level {level})",
+    "en": "Level too low (needs level {level})"
+  },
+  {
+    "id": "msg.work_started",
+    "de": "Startet: {name} ({minutes} Min.)",
+    "en": "Starting: {name} ({minutes} min)"
+  },
+  {
+    "id": "msg.work_done",
+    "de": "{name} fertig: +{gained} {unit}",
+    "en": "{name} done: +{gained} {unit}"
+  },
+  {
+    "id": "msg.work_stopped",
+    "de": "{name} gestoppt: +{gained} {unit}",
+    "en": "{name} stopped: +{gained} {unit}"
+  },
+  {
+    "id": "stat.food",
+    "de": "Sättigung",
+    "en": "Food"
+  },
+  {
+    "id": "stat.drink",
+    "de": "Trinken",
+    "en": "Drink"
+  },
+  {
+    "id": "stat.feeling",
+    "de": "Laune",
+    "en": "Mood"
+  },
+  {
+    "id": "stat.strength",
+    "de": "Energie",
+    "en": "Energy"
+  },
+  {
+    "id": "stat.health",
+    "de": "Gesundheit",
+    "en": "Health"
+  },
+  {
+    "id": "stat.exp",
+    "de": "EP",
+    "en": "XP"
+  },
+  {
+    "id": "stat.likability",
+    "de": "Zuneigung",
+    "en": "Affection"
+  },
+  {
+    "id": "shop.title",
+    "de": "{pet} – Shop",
+    "en": "{pet} – Shop"
+  },
+  {
+    "id": "shop.col.item",
+    "de": "Artikel",
+    "en": "Item"
+  },
+  {
+    "id": "shop.col.effect",
+    "de": "Wirkung",
+    "en": "Effect"
+  },
+  {
+    "id": "shop.col.price",
+    "de": "Preis",
+    "en": "Price"
+  },
+  {
+    "id": "shop.col.action",
+    "de": "Aktion",
+    "en": "Action"
+  },
+  {
+    "id": "shop.table",
+    "de": "Artikel im Shop",
+    "en": "Items in the shop"
+  },
+  {
+    "id": "shop.price",
+    "de": "{price} G",
+    "en": "{price} G"
+  },
+  {
+    "id": "shop.buy",
+    "de": "Kaufen",
+    "en": "Buy"
+  },
+  {
+    "id": "shop.buy_named",
+    "de": "{name} kaufen für {price} G",
+    "en": "Buy {name} for {price} G"
+  },
+  {
+    "id": "shop.balance",
+    "de": "{money} G verfügbar",
+    "en": "{money} G available"
+  },
+  {
+    "id": "shop.needs",
+    "de": "Sättigung {food}  ·  Trinken {drink}  ·  Laune {feeling}",
+    "en": "Food {food}  ·  Drink {drink}  ·  Mood {feeling}"
+  },
+  {
+    "id": "shop.freshness",
+    "de": "Frische {percent}",
+    "en": "Freshness {percent}"
+  },
+  {
+    "id": "shop.no_money",
+    "de": "Nicht genug Geld",
+    "en": "Not enough money"
+  },
+  {
+    "id": "shop.eaten",
+    "de": "{name} gegessen.",
+    "en": "Ate {name}."
+  },
+  {
+    "id": "work.title",
+    "de": "{pet} – Aktivitäten",
+    "en": "{pet} – Activities"
+  },
+  {
+    "id": "work.col.name",
+    "de": "Aktivität",
+    "en": "Activity"
+  },
+  {
+    "id": "work.col.type",
+    "de": "Typ",
+    "en": "Type"
+  },
+  {
+    "id": "work.col.time",
+    "de": "Dauer",
+    "en": "Duration"
+  },
+  {
+    "id": "work.col.effect",
+    "de": "Ertrag und Bedarf",
+    "en": "Reward and cost"
+  },
+  {
+    "id": "work.col.unlock",
+    "de": "Freigabe",
+    "en": "Unlock"
+  },
+  {
+    "id": "work.col.action",
+    "de": "Aktion",
+    "en": "Action"
+  },
+  {
+    "id": "work.table",
+    "de": "Aktivitäten für {pet}",
+    "en": "Activities for {pet}"
+  },
+  {
+    "id": "work.type.work",
+    "de": "Arbeit",
+    "en": "Work"
+  },
+  {
+    "id": "work.type.study",
+    "de": "Lernen",
+    "en": "Study"
+  },
+  {
+    "id": "work.type.play",
+    "de": "Spielen",
+    "en": "Play"
+  },
+  {
+    "id": "work.reward.work",
+    "de": "Geld",
+    "en": "Money"
+  },
+  {
+    "id": "work.reward.study",
+    "de": "EP",
+    "en": "XP"
+  },
+  {
+    "id": "work.reward.play",
+    "de": "EP und Laune",
+    "en": "XP and mood"
+  },
+  {
+    "id": "work.effect",
+    "de": "{reward}  ·  Sättigung −{food}  ·  Trinken −{drink}",
+    "en": "{reward}  ·  Food −{food}  ·  Drink −{drink}"
+  },
+  {
+    "id": "work.minutes",
+    "de": "{minutes} Min.",
+    "en": "{minutes} min"
+  },
+  {
+    "id": "work.level",
+    "de": "Level {level}",
+    "en": "Level {level}"
+  },
+  {
+    "id": "work.unlocked",
+    "de": "Sofort",
+    "en": "Right away"
+  },
+  {
+    "id": "work.summary",
+    "de": "Level {level}  ·  {money} G",
+    "en": "Level {level}  ·  {money} G"
+  },
+  {
+    "id": "work.running",
+    "de": "  ·  Läuft: {name} ({percent})",
+    "en": "  ·  Running: {name} ({percent})"
+  },
+  {
+    "id": "work.summary_ill",
+    "de": "  ·  {pet} ist krank",
+    "en": "  ·  {pet} is sick"
+  },
+  {
+    "id": "work.start",
+    "de": "Starten",
+    "en": "Start"
+  },
+  {
+    "id": "work.stop",
+    "de": "Stoppen",
+    "en": "Stop"
+  },
+  {
+    "id": "work.start_named",
+    "de": "{name} starten",
+    "en": "Start {name}"
+  },
+  {
+    "id": "work.stop_named",
+    "de": "{name} stoppen",
+    "en": "Stop {name}"
+  },
+  {
+    "id": "work.ill",
+    "de": "{pet} ist krank",
+    "en": "{pet} is sick"
+  },
+  {
+    "id": "work.from_level",
+    "de": "Ab Level {level} verfügbar",
+    "en": "Available from level {level}"
+  },
+  {
+    "id": "mic.title",
+    "de": "{pet} – Mikro kalibrieren",
+    "en": "{pet} – Calibrate mic"
+  },
+  {
+    "id": "mic.level_hint",
+    "de": "Aktueller Mikro-Pegel (grün = würde {pet} hören):",
+    "en": "Current mic level (green = {pet} would hear it):"
+  },
+  {
+    "id": "mic.level",
+    "de": "Pegel: {value}",
+    "en": "Level: {value}"
+  },
+  {
+    "id": "mic.threshold",
+    "de": "Empfindlichkeits-Schwelle:",
+    "en": "Sensitivity threshold:"
+  },
+  {
+    "id": "about.title",
+    "de": "Über {app}",
+    "en": "About {app}"
+  },
+  {
+    "id": "about.tagline",
+    "de": "{pet}, das Fuchsmädchen, als Begleiterin auf deinem Desktop.",
+    "en": "{pet} the fox girl, your companion on the desktop."
+  },
+  {
+    "id": "about.version",
+    "de": "Version",
+    "en": "Version"
+  },
+  {
+    "id": "about.version_tip",
+    "de": "Version · Build-Kennung (die ersten 6 Zeichen eines Hashs über Programm und Mods)",
+    "en": "Version · build id (first 6 characters of a hash over the program and mods)"
+  },
+  {
+    "id": "about.publisher",
+    "de": "Herausgeber",
+    "en": "Publisher"
+  },
+  {
+    "id": "about.website",
+    "de": "Webseite",
+    "en": "Website"
+  },
+  {
+    "id": "about.support",
+    "de": "Unterstützen",
+    "en": "Support"
+  },
+  {
+    "id": "about.contact",
+    "de": "Fragen, Fehler oder Ideen? Melde dich über die Webseite. Bei einem Fehler hilft die Versionszeile oben (mit Build-Kennung) und der Fehlercode (VPET-…), falls einer angezeigt wurde.",
+    "en": "Questions, bugs or ideas? Get in touch through the website. For a bug report, include the version line above (with build id) and the error code (VPET-…) if one was shown."
+  },
+  {
+    "id": "about.license",
+    "de": "Programmcode: MIT-Lizenz. Finja als Figur, ihre Stimme und ihr Aussehen: © J. Apps, alle Rechte vorbehalten.",
+    "en": "Program code: MIT License. Finja as a character, her voice and her looks: © J. Apps, all rights reserved."
+  },
+  {
+    "id": "about.credits",
+    "de": "Werte und Spielmechanik angelehnt an VPet-Simulator von LorisYounger (Apache 2.0). Gebaut mit PySide6 (Qt, LGPL-3.0), NumPy und PyOpenGL. Stimme: Qwen3-TTS, Zuhören: Whisper bzw. Higgs-STT, Texterkennung: PaddleOCR/RapidOCR. Alle Lizenzen stehen in NOTICE.md und im Ordner „licenses“ im Programmordner.",
+    "en": "Stats and game mechanics based on VPet-Simulator by LorisYounger (Apache 2.0). Built with PySide6 (Qt, LGPL-3.0), NumPy and PyOpenGL. Voice: Qwen3-TTS, listening: Whisper or Higgs-STT, text recognition: PaddleOCR/RapidOCR. All licences are in NOTICE.md and the “licenses” folder in the program folder."
+  },
+  {
+    "id": "settings.title",
+    "de": "{pet} – Einstellungen",
+    "en": "{pet} – Settings"
+  },
+  {
+    "id": "settings.tab.general",
+    "de": "Allgemein",
+    "en": "General"
+  },
+  {
+    "id": "settings.tab.pet",
+    "de": "Pet",
+    "en": "Pet"
+  },
+  {
+    "id": "settings.tab.voice",
+    "de": "Stimme",
+    "en": "Voice"
+  },
+  {
+    "id": "settings.tab.brain",
+    "de": "Brain",
+    "en": "Brain"
+  },
+  {
+    "id": "settings.tab.omni",
+    "de": "Omni",
+    "en": "Omni"
+  },
+  {
+    "id": "settings.tab.mods",
+    "de": "Mods",
+    "en": "Mods"
+  },
+  {
+    "id": "settings.language",
+    "de": "Sprache der Oberfläche",
+    "en": "Interface language"
+  },
+  {
+    "id": "settings.language_auto",
+    "de": "Automatisch ({language})",
+    "en": "Automatic ({language})"
+  },
+  {
+    "id": "settings.language_hint",
+    "de": "Dieses Fenster wechselt die Sprache, sobald die laufende Modell-Prüfung fertig ist und du es neu öffnest.",
+    "en": "This window switches language once the running model check is done and you open it again."
+  },
+  {
+    "id": "settings.section.debug",
+    "de": "Debug",
+    "en": "Debug"
+  },
+  {
+    "id": "settings.debug",
+    "de": "Debug-Modus (Taste D)",
+    "en": "Debug mode (key D)"
+  },
+  {
+    "id": "settings.debug_tip",
+    "de": "Zeigt FPS und Renderzeit, Test-Einträge im Rechtsklick-Menü und Test-Tasten (1–9, 0, B).",
+    "en": "Shows FPS and render time, test entries in the right-click menu and test keys (1–9, 0, B)."
+  },
+  {
+    "id": "settings.section.analytics",
+    "de": "Diagnose-Daten",
+    "en": "Diagnostic data"
+  },
+  {
+    "id": "settings.analytics",
+    "de": "Anonyme Diagnose-Daten senden (freiwillig)",
+    "en": "Send anonymous diagnostic data (optional)"
+  },
+  {
+    "id": "settings.analytics_hint",
+    "de": "Hilft, Fehler und Ruckler zu finden. Gesendet werden nur Start/Ende, CPU- und Speicherverbrauch und bei Fehlern der Fehlercode mit Datei und Zeile im Programm. Keine Gespräche, keine Texte, keine persönlichen Daten.",
+    "en": "Helps to find bugs and stutters. Only start/stop, CPU and memory use, and for errors the error code with file and line in the program are sent. No conversations, no texts, no personal data."
+  },
+  {
+    "id": "settings.analytics_status.off",
+    "de": "Aus – es wird nichts gesendet.",
+    "en": "Off – nothing is sent."
+  },
+  {
+    "id": "settings.analytics_status.no_server",
+    "de": "An, aber kein Diagnose-Server eingerichtet – es wird nichts gesendet.",
+    "en": "On, but no diagnostic server is set up – nothing is sent."
+  },
+  {
+    "id": "settings.analytics_status.active",
+    "de": "An – Diagnose-Daten werden gesendet.",
+    "en": "On – diagnostic data is being sent."
+  },
+  {
+    "id": "settings.section.about",
+    "de": "Über",
+    "en": "About"
+  },
+  {
+    "id": "settings.about",
+    "de": "Über Finja Desktop Companions …",
+    "en": "About Finja Desktop Companions …"
+  },
+  {
+    "id": "settings.section.look",
+    "de": "Erscheinung",
+    "en": "Appearance"
+  },
+  {
+    "id": "settings.name",
+    "de": "Name",
+    "en": "Name"
+  },
+  {
+    "id": "settings.name_tip",
+    "de": "So heißt dein Pet in Menüs, Fenstern und für das Sprachmodell. Leer = Finja.",
+    "en": "What your pet is called in menus, windows and for the language model. Empty = Finja."
+  },
+  {
+    "id": "settings.size",
+    "de": "Größe",
+    "en": "Size"
+  },
+  {
+    "id": "settings.opacity",
+    "de": "Hintergrund-Deckkraft",
+    "en": "Background opacity"
+  },
+  {
+    "id": "settings.streamer",
+    "de": "Streamer-Modus (Greenscreen)",
+    "en": "Streamer mode (green screen)"
+  },
+  {
+    "id": "settings.render_3d",
+    "de": "Echtes 3D-Modell (Echtzeit)",
+    "en": "Real 3D model (real time)"
+  },
+  {
+    "id": "settings.render_3d_tip",
+    "de": "{pet} wird live in 3D gezeichnet: Blick folgt der Maus, Ohren und Krawatte federn. Aus = alte 2D-Sprites (Legacy, werden nicht weiterentwickelt).",
+    "en": "{pet} is drawn live in 3D: her gaze follows the mouse, ears and tie bounce. Off = old 2D sprites (legacy, no longer developed)."
+  },
+  {
+    "id": "settings.texture",
+    "de": "3D-Texturqualität",
+    "en": "3D texture quality"
+  },
+  {
+    "id": "settings.texture.auto",
+    "de": "Automatisch (passend zur Größe)",
+    "en": "Automatic (matches the size)"
+  },
+  {
+    "id": "settings.texture.2k",
+    "de": "2K – schnell",
+    "en": "2K – fast"
+  },
+  {
+    "id": "settings.texture.4k",
+    "de": "4K",
+    "en": "4K"
+  },
+  {
+    "id": "settings.texture.8k",
+    "de": "8K – Original",
+    "en": "8K – original"
+  },
+  {
+    "id": "settings.texture_tip",
+    "de": "Höher = schärfer, braucht mehr Grafikspeicher und lädt länger (8K ≈ 700 MB).",
+    "en": "Higher = sharper, needs more video memory and loads longer (8K ≈ 700 MB)."
+  },
+  {
+    "id": "settings.fps",
+    "de": "Bildrate",
+    "en": "Frame rate"
+  },
+  {
+    "id": "settings.fps_value",
+    "de": "{fps} FPS",
+    "en": "{fps} FPS"
+  },
+  {
+    "id": "settings.fps_screen",
+    "de": "Wie der Bildschirm (max.)",
+    "en": "Match the screen (max.)"
+  },
+  {
+    "id": "settings.fps_tip",
+    "de": "Wie oft {pet} neu gezeichnet wird. Mehr ist flüssiger, kostet aber Grafikkarte und Strom. Bewegung und Physik laufen immer gleich schnell.",
+    "en": "How often {pet} is redrawn. More is smoother but costs GPU and power. Movement and physics always run at the same speed."
+  },
+  {
+    "id": "settings.vsync",
+    "de": "VSync (im Takt des Bildschirms, nur 3D)",
+    "en": "VSync (in step with the screen, 3D only)"
+  },
+  {
+    "id": "settings.vsync_tip",
+    "de": "An: Jedes Bild kommt genau mit dem Bildschirm – kein Zerreißen, kein Mikroruckeln. Die Bildrate wird auf einen glatten Teiler der Bildschirmrate gerundet. Aus: einfacher Timer, falls VSync bei dir hakt.",
+    "en": "On: every frame lands exactly with the screen – no tearing, no micro stutter. The frame rate is rounded to an even divider of the screen rate. Off: plain timer, in case VSync misbehaves on your PC."
+  },
+  {
+    "id": "settings.character",
+    "de": "3D-Figur",
+    "en": "3D character"
+  },
+  {
+    "id": "settings.character_item_tip",
+    "de": "{description}\nAus Mod: {mod}",
+    "en": "{description}\nFrom mod: {mod}"
+  },
+  {
+    "id": "settings.character_tip",
+    "de": "Figuren kommen aus Mods (Ordner mods/).",
+    "en": "Characters come from mods (folder mods/)."
+  },
+  {
+    "id": "settings.monitor",
+    "de": "Bildschirm",
+    "en": "Screen"
+  },
+  {
+    "id": "settings.monitor_primary",
+    "de": "Hauptbildschirm (Vollbild)",
+    "en": "Main screen (full screen)"
+  },
+  {
+    "id": "settings.monitor_item",
+    "de": "Bildschirm {number}: {width}×{height}",
+    "en": "Screen {number}: {width}×{height}"
+  },
+  {
+    "id": "settings.monitor_is_primary",
+    "de": "(Hauptbildschirm)",
+    "en": "(main screen)"
+  },
+  {
+    "id": "settings.monitor_tip",
+    "de": "Gebunden füllt die Bühne den ganzen Bildschirm, {pet} steht auf der Taskleiste und passt ihre Größe an die Auflösung an.",
+    "en": "When bound, the stage fills the whole screen, {pet} stands on the taskbar and adapts her size to the resolution."
+  },
+  {
+    "id": "settings.monitor_free",
+    "de": "Frei (Fenster selbst verschieben)",
+    "en": "Free (move the window yourself)"
+  },
+  {
+    "id": "settings.monitor_missing",
+    "de": "Nicht angeschlossen (nutzt den Hauptbildschirm)",
+    "en": "Not connected (uses the main screen)"
+  },
+  {
+    "id": "settings.monitor_bound",
+    "de": "Bühne = ganzer Bildschirm ({width}×{height}), fest verankert. Die Größe gilt für einen 1080p-Bildschirm und wird hier ×{factor} angepasst. Tipp: Hintergrund-Deckkraft 0 macht die Bühne unsichtbar.",
+    "en": "Stage = whole screen ({width}×{height}), anchored. The size is meant for a 1080p screen and is scaled ×{factor} here. Tip: background opacity 0 makes the stage invisible."
+  },
+  {
+    "id": "settings.stage_width",
+    "de": "Bühnenbreite (Pixel)",
+    "en": "Stage width (pixels)"
+  },
+  {
+    "id": "settings.stage_height",
+    "de": "Bühnenhöhe (Pixel)",
+    "en": "Stage height (pixels)"
+  },
+  {
+    "id": "settings.section.behavior",
+    "de": "Verhalten",
+    "en": "Behavior"
+  },
+  {
+    "id": "settings.chatter",
+    "de": "{pet} redet von selbst (Geplapper und Bildschirm-Kommentare)",
+    "en": "{pet} talks on her own (chatter and screen comments)"
+  },
+  {
+    "id": "settings.chatter_tip",
+    "de": "Aus: {pet} spricht nur noch, wenn du mit ihr redest. Omni beobachtet weiter, kommentiert aber nicht.",
+    "en": "Off: {pet} only talks when you talk to her. Omni keeps watching but does not comment."
+  },
+  {
+    "id": "settings.dance",
+    "de": "{pet} tanzt, wenn Musik läuft (nur 3D)",
+    "en": "{pet} dances when music plays (3D only)"
+  },
+  {
+    "id": "settings.dance_tip",
+    "de": "Liest nur, wie laut der Rechner gerade Ton ausgibt – keine Aufnahme, nichts verlässt den PC.",
+    "en": "Only reads how loud the computer is playing sound – no recording, nothing leaves the PC."
+  },
+  {
+    "id": "settings.needs_pause",
+    "de": "Bedürfnisse und Fortschritt pausieren",
+    "en": "Pause needs and progress"
+  },
+  {
+    "id": "settings.needs_pause_tip",
+    "de": "Praktisch für Streams oder AFK: Animation, Stimme und Omni laufen weiter; Hunger, Durst, Werte und laufende Arbeit bleiben stehen.",
+    "en": "Handy for streams or AFK: animation, voice and Omni keep running; hunger, thirst, stats and running work stand still."
+  },
+  {
+    "id": "settings.autostart",
+    "de": "Mit Windows starten",
+    "en": "Start with Windows"
+  },
+  {
+    "id": "settings.autostart_tip",
+    "de": "Startet {pet} nach der Anmeldung (nur für diesen Benutzer auf diesem PC).",
+    "en": "Starts {pet} after sign-in (only for this user on this PC)."
+  },
+  {
+    "id": "settings.bubble_seconds",
+    "de": "Sprechblasen-Dauer (Sekunden)",
+    "en": "Speech bubble duration (seconds)"
+  },
+  {
+    "id": "settings.voice_output",
+    "de": "Stimme ({pet} spricht)",
+    "en": "Voice ({pet} speaks)"
+  },
+  {
+    "id": "settings.voice_output_tip",
+    "de": "Aus: {pet} antwortet nur noch in Sprechblasen, der Sprachserver wird beendet.",
+    "en": "Off: {pet} only answers in speech bubbles, the speech server is stopped."
+  },
+  {
+    "id": "settings.voice_input",
+    "de": "Zuhören (Mikrofon und Spracherkennung)",
+    "en": "Listen (microphone and speech recognition)"
+  },
+  {
+    "id": "settings.voice_input_tip",
+    "de": "Aus: Das Mikrofon bleibt zu, die Spracherkennung wird beendet.",
+    "en": "Off: the microphone stays closed, speech recognition is stopped."
+  },
+  {
+    "id": "settings.volume",
+    "de": "Lautstärke",
+    "en": "Volume"
+  },
+  {
+    "id": "settings.voice_hint",
+    "de": "Stimme und Zuhören brauchen eine lokal installierte Sprachausgabe (QwenTTS) und Spracherkennung (CrispASR). Ohne sie antwortet {pet} in Sprechblasen.",
+    "en": "Voice and listening need a locally installed speech output (QwenTTS) and speech recognition (CrispASR). Without them {pet} answers in speech bubbles."
+  },
+  {
+    "id": "settings.mic_calibrate",
+    "de": "Mikro kalibrieren …",
+    "en": "Calibrate mic …"
+  },
+  {
+    "id": "settings.provider",
+    "de": "Antwort-Provider (Brain)",
+    "en": "Answer provider (brain)"
+  },
+  {
+    "id": "settings.provider.ollama",
+    "de": "Ollama (lokal, Standard)",
+    "en": "Ollama (local, default)"
+  },
+  {
+    "id": "settings.provider.lmstudio",
+    "de": "LM Studio (lokal)",
+    "en": "LM Studio (local)"
+  },
+  {
+    "id": "settings.provider.openrouter",
+    "de": "OpenRouter (Cloud)",
+    "en": "OpenRouter (cloud)"
+  },
+  {
+    "id": "settings.provider_hint.ollama",
+    "de": "Kostenlos und lokal: Ollama installieren (ollama.com), ein Modell holen (z. B. „ollama pull llama3.1“) und hier auswählen.",
+    "en": "Free and local: install Ollama (ollama.com), pull a model (e.g. \"ollama pull llama3.1\") and pick it here."
+  },
+  {
+    "id": "settings.provider_hint.lmstudio",
+    "de": "Lokal: LM Studio starten, den Server einschalten und ein Modell laden.",
+    "en": "Local: start LM Studio, turn on its server and load a model."
+  },
+  {
+    "id": "settings.provider_hint.openrouter",
+    "de": "Cloud: braucht einen eigenen OpenRouter-Schlüssel (unten eintragen) und kostet je nach Modell Geld. Was du sagst, geht an den Anbieter.",
+    "en": "Cloud: needs your own OpenRouter key (enter it below) and may cost money depending on the model. What you say is sent to the provider."
+  },
+  {
+    "id": "settings.section.api_key",
+    "de": "API-Schlüssel",
+    "en": "API key"
+  },
+  {
+    "id": "settings.api_key_placeholder",
+    "de": "Schlüssel hier einfügen …",
+    "en": "Paste your key here …"
+  },
+  {
+    "id": "settings.api_key_save",
+    "de": "Speichern",
+    "en": "Save"
+  },
+  {
+    "id": "settings.api_key_clear",
+    "de": "Entfernen",
+    "en": "Remove"
+  },
+  {
+    "id": "settings.api_key_hint",
+    "de": "Der Schlüssel wird in der Windows-Anmeldeinformationsverwaltung gespeichert – nicht in einer Datei – und nie wieder angezeigt. Ein Eintrag in voice/.env geht weiterhin.",
+    "en": "The key is stored in Windows Credential Manager – not in a file – and is never shown again. An entry in voice/.env still works."
+  },
+  {
+    "id": "settings.api_key_status.store",
+    "de": "✓ Schlüssel gespeichert.",
+    "en": "✓ Key saved."
+  },
+  {
+    "id": "settings.api_key_status.env",
+    "de": "✓ Schlüssel kommt aus voice/.env.",
+    "en": "✓ Key comes from voice/.env."
+  },
+  {
+    "id": "settings.api_key_status.none",
+    "de": "Noch kein Schlüssel eingetragen.",
+    "en": "No key entered yet."
+  },
+  {
+    "id": "settings.api_key_status.failed",
+    "de": "Speichern hat nicht geklappt (Details im Log).",
+    "en": "Saving did not work (details in the log)."
+  },
+  {
+    "id": "settings.api_key_unavailable",
+    "de": "Speichern geht hier nicht (Paket „keyring“ fehlt) – trag den Schlüssel in voice/.env ein.",
+    "en": "Saving is not possible here (package “keyring” missing) – put the key into voice/.env."
+  },
+  {
+    "id": "settings.model_test",
+    "de": "Modell testen",
+    "en": "Test model"
+  },
+  {
+    "id": "settings.model_test_tip",
+    "de": "Prüft Schlüssel und Modell mit einer winzigen Anfrage (16 Token, kostet praktisch nichts).",
+    "en": "Checks key and model with a tiny request (16 tokens, costs practically nothing)."
+  },
+  {
+    "id": "settings.model_testing",
+    "de": "Teste {model} …",
+    "en": "Testing {model} …"
+  },
+  {
+    "id": "settings.model_status.ok",
+    "de": "✓ {model} antwortet.",
+    "en": "✓ {model} answers."
+  },
+  {
+    "id": "settings.model_status.no_key",
+    "de": "Kein API-Schlüssel eingetragen.",
+    "en": "No API key entered."
+  },
+  {
+    "id": "settings.model_status.bad_key",
+    "de": "Schlüssel ungültig oder abgelaufen.",
+    "en": "Key invalid or expired."
+  },
+  {
+    "id": "settings.model_status.no_credit",
+    "de": "Kein Guthaben mehr beim Anbieter.",
+    "en": "No credit left with the provider."
+  },
+  {
+    "id": "settings.model_status.not_found",
+    "de": "Das Modell „{model}“ gibt es dort nicht (oder gerade keinen Anbieter dafür).",
+    "en": "The model “{model}” does not exist there (or has no provider right now)."
+  },
+  {
+    "id": "settings.model_status.rate_limit",
+    "de": "Zu viele Anfragen – kurz warten und nochmal testen.",
+    "en": "Too many requests – wait a moment and test again."
+  },
+  {
+    "id": "settings.model_status.unreachable",
+    "de": "Nicht erreichbar – läuft das Programm bzw. ist Internet da?",
+    "en": "Not reachable – is the program running / is there internet?"
+  },
+  {
+    "id": "settings.model_status.timeout",
+    "de": "Keine Antwort in der Zeit – das Modell lädt eventuell noch.",
+    "en": "No answer in time – the model may still be loading."
+  },
+  {
+    "id": "settings.model_status.no_test",
+    "de": "Dieser Anbieter lässt sich hier nicht testen.",
+    "en": "This provider cannot be tested here."
+  },
+  {
+    "id": "settings.model_status.failed",
+    "de": "Test fehlgeschlagen.",
+    "en": "Test failed."
+  },
+  {
+    "id": "settings.price.local",
+    "de": "Kosten: keine – läuft auf deinem PC.",
+    "en": "Cost: none – runs on your PC."
+  },
+  {
+    "id": "settings.price.free",
+    "de": "Kosten: kostenloses Modell (mit Nutzungsgrenzen).",
+    "en": "Cost: free model (with usage limits)."
+  },
+  {
+    "id": "settings.price.unknown",
+    "de": "Kosten: unbekannt – „Liste aktualisieren“ lädt die Preise.",
+    "en": "Cost: unknown – “Refresh list” loads the prices."
+  },
+  {
+    "id": "settings.price.known",
+    "de": "Kosten: {price_in} $ rein / {price_out} $ raus je 1 Mio. Token – ca. {reply} $ pro Antwort.",
+    "en": "Cost: ${price_in} in / ${price_out} out per 1M tokens – about ${reply} per answer."
+  },
+  {
+    "id": "settings.model_refresh",
+    "de": "Liste aktualisieren",
+    "en": "Refresh list"
+  },
+  {
+    "id": "settings.model_refresh_tip",
+    "de": "Modell-Liste neu laden (nur die Liste, lädt nichts)",
+    "en": "Reload the model list (only the list, loads nothing)"
+  },
+  {
+    "id": "settings.model_load",
+    "de": "Modell laden (entlädt altes)",
+    "en": "Load model (unloads the old one)"
+  },
+  {
+    "id": "settings.model_load_tip",
+    "de": "Entlädt alle anderen geladenen Modelle bei diesem Provider und lädt das ausgewählte – kann bei großen Modellen dauern.",
+    "en": "Unloads all other loaded models of this provider and loads the selected one – can take a while for big models."
+  },
+  {
+    "id": "settings.model_hint",
+    "de": "Modellnamen eintippen oder aus der Liste suchen, z. B. qwen/qwen4-35b-a3b. Gilt ab der nächsten Antwort. Leer = Standard aus voice/.env.",
+    "en": "Type a model name or search the list, e.g. qwen/qwen4-35b-a3b. Applies from the next answer. Empty = default from voice/.env."
+  },
+  {
+    "id": "settings.model_next",
+    "de": "Nächste Antwort kommt von „{model}“.",
+    "en": "The next answer comes from \"{model}\"."
+  },
+  {
+    "id": "settings.model_default",
+    "de": "Standardmodell aus voice/.env.",
+    "en": "Default model from voice/.env."
+  },
+  {
+    "id": "settings.model_loading",
+    "de": "Lade „{model}“ …",
+    "en": "Loading \"{model}\" …"
+  },
+  {
+    "id": "settings.model_searching",
+    "de": "Suche Modelle …",
+    "en": "Looking for models …"
+  },
+  {
+    "id": "settings.model_loaded",
+    "de": "„{model}“ geladen.",
+    "en": "\"{model}\" loaded."
+  },
+  {
+    "id": "settings.model_none",
+    "de": "Keine Modelle gefunden.",
+    "en": "No models found."
+  },
+  {
+    "id": "settings.section.persona",
+    "de": "Persönlichkeit (Prompt)",
+    "en": "Personality (prompt)"
+  },
+  {
+    "id": "settings.persona_hint",
+    "de": "So beschreibt sich {pet} dem Modell. Leer lassen für den eingebauten Standard (grau angezeigt). Gilt ab der nächsten Antwort.",
+    "en": "This is how {pet} describes herself to the model. Leave empty for the built-in default (shown in grey). Applies from the next answer."
+  },
+  {
+    "id": "settings.persona_save",
+    "de": "Übernehmen",
+    "en": "Apply"
+  },
+  {
+    "id": "settings.persona_reset",
+    "de": "Standard",
+    "en": "Default"
+  },
+  {
+    "id": "settings.persona_saved",
+    "de": "Eigener Prompt gespeichert.",
+    "en": "Custom prompt saved."
+  },
+  {
+    "id": "settings.persona_default",
+    "de": "Eingebauter Standard-Prompt aktiv.",
+    "en": "Built-in default prompt active."
+  },
+  {
+    "id": "settings.omni.missing",
+    "de": "Omni-Abhängigkeiten fehlen (mss/pygetwindow/rapidocr). „pip install -r requirements.txt“ ausführen und {pet} neu starten.",
+    "en": "Omni dependencies are missing (mss/pygetwindow/rapidocr). Run \"pip install -r requirements.txt\" and restart {pet}."
+  },
+  {
+    "id": "settings.omni.enable",
+    "de": "Bildschirmbeobachtung aktivieren",
+    "en": "Enable screen awareness"
+  },
+  {
+    "id": "settings.omni.hint",
+    "de": "Fenstertitel und Lesen laufen immer lokal. Sehen (Szenenbeschreibung) nutzt je nach Backend unten ein lokales oder ein Cloud-Modell.",
+    "en": "Window titles and reading always run locally. Seeing (scene description) uses a local or a cloud model, depending on the backend below."
+  },
+  {
+    "id": "settings.omni.vision",
+    "de": "Szenen beschreiben (Vision)",
+    "en": "Describe scenes (vision)"
+  },
+  {
+    "id": "settings.omni.backend",
+    "de": "Vision-Backend",
+    "en": "Vision backend"
+  },
+  {
+    "id": "settings.omni.backend_local",
+    "de": "Lokal (Ollama)",
+    "en": "Local (Ollama)"
+  },
+  {
+    "id": "settings.omni.backend_openrouter",
+    "de": "OpenRouter (Cloud)",
+    "en": "OpenRouter (cloud)"
+  },
+  {
+    "id": "settings.omni.lang",
+    "de": "Sprache für Bildschirm-Kommentare",
+    "en": "Language for screen comments"
+  },
+  {
+    "id": "settings.omni.lang_auto",
+    "de": "Wie die Oberfläche",
+    "en": "Same as the interface"
+  },
+  {
+    "id": "settings.omni.ocr",
+    "de": "Texterkennung (OCR)",
+    "en": "Text recognition (OCR)"
+  },
+  {
+    "id": "settings.omni.ocr_v5",
+    "de": "PP-OCRv5 (empfohlen, schneller)",
+    "en": "PP-OCRv5 (recommended, faster)"
+  },
+  {
+    "id": "settings.omni.ocr_v6",
+    "de": "PP-OCRv6 (neuer, etwas genauer, langsamer)",
+    "en": "PP-OCRv6 (newer, a bit more accurate, slower)"
+  },
+  {
+    "id": "settings.omni.ocr_tip",
+    "de": "Liest Text vom Bildschirm, alles lokal auf deinem PC. Beide Modelle sind dabei.",
+    "en": "Reads text from the screen, all locally on your PC. Both models are included."
+  },
+  {
+    "id": "settings.omni.lang_en",
+    "de": "Englisch",
+    "en": "English"
+  },
+  {
+    "id": "settings.omni.lang_de",
+    "de": "Deutsch",
+    "en": "German"
+  },
+  {
+    "id": "settings.omni.guardrails",
+    "de": "Privatsphäre-Schutz",
+    "en": "Privacy guardrails"
+  },
+  {
+    "id": "settings.omni.guard_hint",
+    "de": "Privat-Modus: alles frei ({pet} sieht sich selbst nie). Stream-Modus: die Liste unten wird für Omni komplett gesperrt (z. B. private Discord- oder WhatsApp-Nachrichten landen nie im Kontext).",
+    "en": "Private mode: everything allowed ({pet} never sees herself). Stream mode: the list below is fully blocked for Omni (e.g. private Discord or WhatsApp messages never end up in the context)."
+  },
+  {
+    "id": "settings.omni.stream_mode",
+    "de": "Stream-Modus (manuell)",
+    "en": "Stream mode (manual)"
+  },
+  {
+    "id": "settings.omni.auto_obs",
+    "de": "Automatisch erkennen, wenn OBS läuft",
+    "en": "Detect automatically when OBS is running"
+  },
+  {
+    "id": "settings.omni.blocklist",
+    "de": "Gesperrte Apps im Stream-Modus",
+    "en": "Blocked apps in stream mode"
+  },
+  {
+    "id": "settings.omni.blocklist_tip",
+    "de": "Mehrere Apps mit Kommas trennen",
+    "en": "Separate several apps with commas"
+  },
+  {
+    "id": "settings.omni.status.off",
+    "de": "Omni ist aus.",
+    "en": "Omni is off."
+  },
+  {
+    "id": "settings.omni.status.stopped",
+    "de": "Omni ist gestoppt.",
+    "en": "Omni is stopped."
+  },
+  {
+    "id": "settings.omni.status.starting",
+    "de": "Omni startet …",
+    "en": "Omni is starting …"
+  },
+  {
+    "id": "settings.omni.status.active",
+    "de": "Omni ist aktiv.",
+    "en": "Omni is active."
+  },
+  {
+    "id": "settings.omni.status.stopping",
+    "de": "Omni beendet laufende Aufnahmen …",
+    "en": "Omni is finishing running captures …"
+  },
+  {
+    "id": "settings.omni.status.restarting",
+    "de": "Omni startet nach der laufenden Anfrage neu …",
+    "en": "Omni restarts after the running request …"
+  },
+  {
+    "id": "settings.mods.hint",
+    "de": "Mods liegen im Ordner „mods“ neben der App. An/Aus wirkt nach einem Neustart. Wie man eine Mod baut: mods/README.md. Auch alle Texte hier kommen aus einer Mod.",
+    "en": "Mods live in the \"mods\" folder next to the app. On/off applies after a restart. How to build a mod: mods/README.md. Even all texts here come from a mod."
+  },
+  {
+    "id": "settings.mods.core_tip",
+    "de": "Finja selbst – bleibt immer an.",
+    "en": "Finja herself – always stays on."
+  },
+  {
+    "id": "settings.mods.by",
+    "de": "von {author}",
+    "en": "by {author}"
+  },
+  {
+    "id": "settings.mods.error",
+    "de": "Fehler: {error} – übersprungen.",
+    "en": "Error: {error} – skipped."
+  }
+]

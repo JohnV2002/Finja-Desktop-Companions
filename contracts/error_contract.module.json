@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "namespace": "VPET",
+  "owner": "vpet-selfmade",
+  "module": "shop.icons",
+  "legend": "error_contract.json",
+  "implementations": [
+    {
+      "code": "VPET-100",
+      "name": "ConfigurationLoadError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-101",
+      "name": "ConfigurationSaveError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-102",
+      "name": "DependencyUnavailableError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-200",
+      "name": "ModelManagementError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-201",
+      "name": "OmniCommentError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-202",
+      "name": "ModelResponseError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-300",
+      "name": "SaveLoadError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-301",
+      "name": "SaveWriteError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-302",
+      "name": "DiaryWriteError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-400",
+      "name": "AuthenticationError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-401",
+      "name": "NotLoggedInError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-500",
+      "name": "VoiceInputError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-501",
+      "name": "VoiceOutputError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-502",
+      "name": "CacheBuildError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-503",
+      "name": "ModLoadError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-600",
+      "name": "RuntimeTickError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-601",
+      "name": "AnimationDecisionError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-602",
+      "name": "AnimationLoadError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-603",
+      "name": "OmniLifecycleError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-604",
+      "name": "OmniObservationError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-605",
+      "name": "AnimationGenerationError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-606",
+      "name": "Model3DLoadError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-607",
+      "name": "Render3DError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-608",
+      "name": "DisplaySyncError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-609",
+      "name": "AudioMeterError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-610",
+      "name": "ShopIconError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-800",
+      "name": "ApplicationStartupError",
+      "source": "exceptions.py"
+    },
+    {
+      "code": "VPET-801",
+      "name": "LogWriteError",
+      "source": "exceptions.py"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# ======================================================================
+#          Finja Desktop Companions
+# ======================================================================
+#   Project: Finja Desktop Companions
+#   Module:  .gitignore
+#   Author:  J. Apps (JohnV2002 / Sodakiller1)
+#   Version: 0.9.0
+#   Description: Was nie in Git landet: private Teile, Nutzerdaten, Build-Ausgaben, Arbeitsdateien.
+#   New in v0.9.0: Private Dateien ueber allgemeine Muster statt Namen; interne Planungsdateien und
+#                  Arbeitsordner ausgeschlossen.
+#   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
+# ======================================================================
+
+# Private Teile -- kommen nie in Git oder ein Release
+private/
+.env
+**/.env
+!voice/.env.example
+*.key
+*.pem
+
+# Nutzerdaten (Einstellungen, Spielstand, Bildschirm-Verlauf, Logs)
+finja_settings.json
+finja_settings_TEST.json
+finja_save.json
+finja_*_meta.json
+finja_screen.db
+finja_screen.db-shm
+finja_screen.db-wal
+*_diary.jsonl
+*.log
+tts_debug/
+
+# Erzeugt beim Laufen oder beim Bauen
+__pycache__/
+*.pyc
+cache/shop_icons/
+build_info.json
+dist/
+build/
+
+# Grosse Quellen, Studien und Werkzeuge, die nicht zur App gehoeren
+vpet_ref/
+assets.rar
+assets/rig-3d/
+assets/idle-study/
+assets/tail-studies/
+voice/neutral_ref/kandidaten/
+
+# Interne Planung (nennt private Teile)
+TODO.md
+RELEASE_CHECK.md
+RELEASE_HEUTE.md
+
+# Werkzeug-Zustand
+.error_contract/
+.github_contract/
+.claude/
+.vscode/

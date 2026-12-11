@@ -1,0 +1,12 @@
+[
+  {"id": "texten", "type": "Work", "name": "Texten", "money_base": 8.0, "food": 3.5, "drink": 2.5, "feeling": 1.0, "time": 60, "bonus": 0.1, "level_limit": 0},
+  {"id": "bildschirm_putzen", "type": "Work", "name": "Bildschirm putzen", "money_base": 16.0, "food": 5.0, "drink": 5.0, "feeling": 2.5, "time": 90, "bonus": 0.2, "level_limit": 10},
+  {"id": "streamen", "type": "Work", "name": "Streamen", "money_base": 28.0, "food": 5.0, "drink": 10.0, "feeling": 4.0, "time": 180, "bonus": 0.25, "level_limit": 20},
+  {"id": "lernen", "type": "Study", "name": "Lernen", "money_base": 80.0, "food": 2.0, "drink": 2.0, "feeling": 3.0, "time": 45, "bonus": 0.2, "level_limit": 0},
+  {"id": "forschen", "type": "Study", "name": "Forschen", "money_base": 120.0, "food": 2.5, "drink": 3.5, "feeling": 4.0, "time": 75, "bonus": 0.4, "level_limit": 15},
+  {"id": "kalligraphie", "type": "Study", "name": "Kalligraphie", "money_base": 0.0, "food": 1.0, "drink": 1.0, "feeling": 1.0, "time": 20, "bonus": 0.2, "level_limit": 8},
+  {"id": "malen_lernen", "type": "Study", "name": "Malen lernen", "money_base": 0.0, "food": 2.2, "drink": 1.2, "feeling": 0.8, "time": 120, "bonus": 0.25, "level_limit": 25},
+  {"id": "zocken", "type": "Play", "name": "Zocken", "money_base": 18.0, "food": 1.0, "drink": 1.5, "feeling": -1.0, "time": 30, "bonus": 0.2, "level_limit": 0},
+  {"id": "bugs_fixen", "type": "Play", "name": "Bugs fixen", "money_base": 18.0, "food": 0.5, "drink": 0.5, "feeling": -0.5, "time": 60, "bonus": 0.25, "level_limit": 6},
+  {"id": "seilspringen", "type": "Play", "name": "Seilspringen", "money_base": 10.0, "food": 1.0, "drink": 1.0, "feeling": 0.5, "time": 10, "bonus": 0.2, "level_limit": 12}
+]

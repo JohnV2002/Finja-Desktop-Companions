@@ -1,0 +1,49 @@
+{
+  "_info": "Modelle, die das Web-Setup herunterlaedt (feste Hugging-Face-Version + SHA-256). build_exe.py prueft die lokalen Kopien gegen diese Liste und erzeugt daraus die Setup-Eintraege. Neue Version: rev, sha256 und size zusammen aendern.",
+  "models": [
+    {
+      "id": "tts_talker",
+      "component": "tts",
+      "dest": "models\\tts",
+      "repo": "Serveurperso/Qwen3-TTS-GGUF",
+      "rev": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+      "file": "qwen-talker-1.7b-base-Q4_K_M.gguf",
+      "sha256": "ea393ebaf2167ea23ce9fc18b093822851358a950d7075cd47ab4f6ce23e887d",
+      "size": 1219245248,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "tts_codec",
+      "component": "tts",
+      "dest": "models\\tts",
+      "repo": "Serveurperso/Qwen3-TTS-GGUF",
+      "rev": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+      "file": "qwen-tokenizer-12hz-Q4_K_M.gguf",
+      "sha256": "cf3788b4d50aaa665fb6e57c170396aae03a3555fea52d2b5d0cda902d658039",
+      "size": 254974752,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "stt_small",
+      "component": "stt\\small",
+      "dest": "models\\stt",
+      "repo": "ggerganov/whisper.cpp",
+      "rev": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "file": "ggml-large-v3-turbo-q5_0.bin",
+      "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "size": 574041195,
+      "license": "MIT"
+    },
+    {
+      "id": "stt_large",
+      "component": "stt\\large",
+      "dest": "models\\stt",
+      "repo": "cstr/higgs-audio-v3-stt-GGUF",
+      "rev": "68805e5973699c2bea806cf9d2a07af0b7ad15b3",
+      "file": "higgs-stt-q4_k-imatrix.gguf",
+      "sha256": "d2e058c4a3d44599612dd1e4a309915c9a5046affd5c49f34583b7400c675a4a",
+      "size": 2431386016,
+      "license": "Apache-2.0"
+    }
+  ]
+}

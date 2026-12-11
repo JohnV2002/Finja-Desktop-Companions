@@ -1,0 +1,40 @@
+{
+  "id": "finja.core",
+  "name": "Finja (Core)",
+  "version": "1.0.0",
+  "author": "J. Apps",
+  "description": "Finja selbst: Figur, Animationen, Shop, Jobs und alle Oberflächen-Texte. Andere Mods bauen hierauf auf.",
+  "load_order": 0,
+  "content": {
+    "characters": [
+      "characters.json"
+    ],
+    "foods": [
+      "shop/foods.json"
+    ],
+    "works": [
+      "works.json"
+    ],
+    "animations": [
+      "animations/fly.json",
+      "animations/raised.json",
+      "animations/ceiling.json",
+      "animations/peek.json",
+      "animations/system.json",
+      "animations/sleep.json",
+      "animations/petting.json",
+      "animations/idle.json",
+      "animations/talk.json",
+      "animations/needs.json",
+      "animations/fun.json",
+      "animations/move.json",
+      "animations/food.json"
+    ],
+    "props": [
+      "props.json"
+    ],
+    "texts": [
+      "texts/ui.json"
+    ]
+  }
+}

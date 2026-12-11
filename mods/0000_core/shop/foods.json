@@ -1,0 +1,9 @@
+[
+  {"id": "wasser", "name": "Wasser", "type": "Drink", "price": 3, "exp": 1, "strength": 0, "food": 0, "drink": 40, "feeling": 0, "health": 0, "likability": 0, "prop": "water"},
+  {"id": "apfel", "name": "Apfel", "type": "Food", "price": 10, "exp": 5, "strength": 5, "food": 25, "drink": 12, "feeling": 5, "health": 1, "likability": 0, "prop": "apple"},
+  {"id": "kaffee", "name": "Kaffee", "type": "Drink", "price": 14, "exp": 8, "strength": 20, "food": 0, "drink": 30, "feeling": 15, "health": -2, "likability": 0, "prop": "coffee"},
+  {"id": "sushi", "name": "Sushi", "type": "Meal", "price": 28, "exp": 40, "strength": 20, "food": 45, "drink": 2, "feeling": 25, "health": 3, "likability": 1, "prop": "sushi", "animation": "eat_sushi"},
+  {"id": "super_supreme_pizza", "name": "Super Supreme Pizza", "type": "Meal", "price": 51, "exp": 300, "strength": 55, "food": 60, "drink": 0, "feeling": 80, "health": 0, "likability": 0, "prop": "pizza"},
+  {"id": "pan_fried_short_ribs", "name": "Pan Fried Short Ribs", "type": "Meal", "price": 98, "exp": 240, "strength": 120, "food": 160, "drink": 0, "feeling": 125, "health": 10, "likability": 2, "prop": "short_ribs", "animation": "eat_ribs"},
+  {"id": "medizin", "name": "Medizin", "type": "Drug", "price": 40, "exp": 0, "strength": 0, "food": 0, "drink": 0, "feeling": -5, "health": 50, "likability": 0, "prop": "medicine", "animation": "drink"}
+]
