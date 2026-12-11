@@ -1,0 +1,36 @@
+# ======================================================================
+#          Finja Desktop Companions
+# ======================================================================
+#   Project: Finja Desktop Companions
+#   Module:  .coveragerc
+#   Author:  J. Apps (JohnV2002 / Sodakiller1)
+#   Version: 0.9.0
+#   Description: Testabdeckung: misst auch die Test-Unterprozesse von tests/run_tests.py.
+#   New in v0.9.0: Neu fuer die CI (Codecov, SonarCloud).
+#   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
+# ======================================================================
+
+[run]
+branch = true
+parallel = true
+patch = subprocess
+source = .
+omit =
+    tests/*
+    tools/*
+    werkzeuge/*
+    vpet_ref/*
+    private/*
+    build_exe.py
+    make_release.py
+    main.py
+    # von PySide6 (shiboken) eingebettet, liegen nicht als Datei vor
+    *shibokensupport/*
+    *pyscript
+    *signature_bootstrap.py
+
+[report]
+skip_empty = true
+# Code ohne Datei (z. B. per exec erzeugt) ueberspringen
+ignore_errors = true
+precision = 1

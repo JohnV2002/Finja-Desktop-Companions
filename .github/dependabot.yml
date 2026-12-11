@@ -1,0 +1,42 @@
+# ======================================================================
+#          Finja Desktop Companions
+# ======================================================================
+#   Project: Finja Desktop Companions
+#   Module:  .github/dependabot.yml
+#   Author:  J. Apps (JohnV2002 / Sodakiller1)
+#   Version: 0.9.0
+#   Description: Dependabot: Pull Requests fuer neue Paket- und Action-Versionen (nie direkt auf main).
+#   New in v0.9.0: Neu.
+#   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
+# ======================================================================
+
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    groups:
+      python-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      python-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+    labels: ["dependencies", "python"]
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns: ["*"]
+    labels: ["dependencies", "github-actions"]
+    commit-message:
+      prefix: "ci"

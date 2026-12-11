@@ -1,0 +1,62 @@
+# ======================================================================
+#          Finja Desktop Companions
+# ======================================================================
+#   Project: Finja Desktop Companions
+#   Module:  .github/workflows/dependency-guard.yml
+#   Author:  J. Apps (JohnV2002 / Sodakiller1)
+#   Version: 0.9.0
+#   Description: Dependency Guard: Import ohne Eintrag in requirements*.txt faellt auf; bei Pull Requests
+#                prueft GitHubs Dependency Review neue Pakete auf bekannte Luecken und Lizenzen.
+#   New in v0.9.0: Neu.
+#   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
+# ======================================================================
+
+name: Dependency Guard
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**/*.py"
+      - "requirements*.txt"
+      - "tools/dependency_guard.py"
+      - ".github/workflows/dependency-guard.yml"
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  imports:
+    name: Imports vs requirements
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Find undeclared or unused packages
+        run: python tools/dependency_guard.py --strict
+
+  review:
+    name: Dependency Review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Review new dependencies
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure

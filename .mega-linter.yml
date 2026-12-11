@@ -1,0 +1,46 @@
+# ======================================================================
+#          Finja Desktop Companions
+# ======================================================================
+#   Project: Finja Desktop Companions
+#   Module:  .mega-linter.yml
+#   Author:  J. Apps (JohnV2002 / Sodakiller1)
+#   Version: 0.9.0
+#   Description: MegaLinter-Einstellungen. Phase 1: nur berichten (DISABLE_ERRORS), spaeter verschaerfen.
+#   New in v0.9.0: Neu. Ergaenzt CodeQL (Sicherheit), SonarCloud (Qualitaet), Trivy (Abhaengigkeiten), Tests.
+#   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
+# ======================================================================
+
+MEGALINTER_FLAVOR: python
+FLAVOR_SUGGESTIONS: false
+
+DISABLE_ERRORS: true
+VALIDATE_ALL_CODEBASE: true
+APPLY_FIXES: none
+
+EXCLUDED_DIRECTORIES:
+  - vpet_ref
+  - private
+  - cache
+  - licenses
+  - assets
+  - megalinter-reports
+  - __pycache__
+  - venv
+  - build
+  - dist
+
+ENABLE_LINTERS:
+  - PYTHON_RUFF
+  - YAML_YAMLLINT
+  - JSON_JSONLINT
+  - MARKDOWN_MARKDOWNLINT
+  - ACTION_ACTIONLINT
+  - COPYPASTE_JSCPD
+
+LINTER_TIMEOUT_SECONDS: 300
+SHOW_ELAPSED_TIME: true
+PRINT_ALPACA: false
+GITHUB_STATUS_REPORTER: true
+GITHUB_COMMENT_REPORTER: true
+SARIF_REPORTER: false
+TEXT_REPORTER: true

@@ -1,0 +1,16 @@
+# ======================================================================
+#          Finja Desktop Companions
+# ======================================================================
+#   Project: Finja Desktop Companions
+#   Module:  requirements-dev.txt
+#   Author:  J. Apps (JohnV2002 / Sodakiller1)
+#   Version: 0.9.0
+#   Description: Extra Python-Pakete fuer Entwickler: Build, Studio-Werkzeug, Testabdeckung.
+#   New in v0.9.0: Neu: getrennt von requirements.txt, damit die App selbst schlank bleibt.
+#   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
+# ======================================================================
+
+-r requirements.txt
+PyInstaller          # build_exe.py: Windows-Version bauen
+pygame               # main.py: Finja Studio (2D-Sprites ausrichten)
+coverage>=7.10       # Testabdeckung inkl. Unterprozesse (patch = subprocess)

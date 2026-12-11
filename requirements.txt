@@ -15,7 +15,6 @@ requests
 numpy
 sounddevice
 soundfile
-python-dotenv
 mss
 pygetwindow
 rapidocr

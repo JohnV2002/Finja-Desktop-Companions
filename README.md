@@ -77,7 +77,9 @@ Models, native libraries and Python packages keep their own licences. They are l
 
 ## License
 
-**MIT** (c) J. Apps — full text: repository root [`LICENSE`](LICENSE).
+**MIT** (c) J. Apps — full text: repository root [`LICENSE`](LICENSE). The licence covers the source code. Finja as a
+character, her name, voice and looks (3D model, sprites, artwork) are (c) J. Apps, all rights reserved; see
+[NOTICE.md](NOTICE.md).
 
 The MIT licence covers the source code. Finja as a character, her name, voice and looks (3D model, sprites,
 artwork) are (c) J. Apps, all rights reserved.
