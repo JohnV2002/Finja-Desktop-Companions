@@ -11,6 +11,7 @@
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
+    - Zeitlimit pro Test per FINJA_TEST_TIMEOUT einstellbar (CI mit Software-OpenGL ist langsamer).
 
 ----------------------------------------------------------------------
 
@@ -49,7 +50,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SLOW_3D = {"ball_intro", "scenes", "reactions", "flying", "eating"}
-TIMEOUT_S = 300
+TIMEOUT_S = int(os.environ.get("FINJA_TEST_TIMEOUT", "300"))
 
 
 def _name(path):
