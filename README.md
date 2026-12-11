@@ -1,11 +1,31 @@
 # Finja Desktop Companions v0.9.0
 
+![Finja Desktop Companions](docs/media/banner.png)
+
+[![Download on itch.io](https://img.shields.io/badge/itch.io-Download_free-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white)](https://j-apps.itch.io/finja-desktop-companions)
+[![Latest release](https://img.shields.io/github/v/release/JohnV2002/Finja-Desktop-Companions?style=for-the-badge&logo=github)](https://github.com/JohnV2002/Finja-Desktop-Companions/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#install)
+
+[![Tests](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/tests.yml/badge.svg)](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/tests.yml)
+[![codecov](https://codecov.io/github/JohnV2002/Finja-Desktop-Companions/graph/badge.svg)](https://codecov.io/github/JohnV2002/Finja-Desktop-Companions)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=JohnV2002_Finja-Desktop-Companions&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=JohnV2002_Finja-Desktop-Companions)
+[![CodeQL](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/codeql.yml/badge.svg)](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/codeql.yml)
+[![Trivy](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/trivy.yml/badge.svg)](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/trivy.yml)
+[![MegaLinter](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/megalinter.yml/badge.svg)](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/megalinter.yml)
+[![Dependency Guard](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/dependency-guard.yml/badge.svg)](https://github.com/JohnV2002/Finja-Desktop-Companions/actions/workflows/dependency-guard.yml)
+
 A desktop pet for Windows: Finja, a 3D fox girl, lives on your screen. She walks, climbs the walls, hangs from
 the top of the screen, sleeps, eats what you buy her in the shop, dances to your music and reacts when you pet
 or pick her up. If you want, she can also talk, listen and comment on what you are doing.
 
 Inspired by and partly ported from [VPet-Simulator](https://github.com/LorisYounger/VPet) (Apache-2.0); see
 [NOTICE.md](NOTICE.md).
+
+<p>
+  <img src="docs/media/screenshot_desktop.png" width="49%" alt="Finja walking and standing">
+  <img src="docs/media/screenshot_shop.png" width="49%" alt="Finja eating, drinking and opening a gift">
+</p>
 
 ## Features
 
@@ -62,6 +82,9 @@ venv\Scripts\python build_exe.py --installer --offline-installer
 
 ## Tests
 
+The same tests run on every push in GitHub Actions (Windows, software OpenGL through Mesa), together with
+CodeQL, Trivy, MegaLinter, SonarCloud, Codecov and a dependency guard (`tools/dependency_guard.py`).
+
 ```powershell
 venv\Scripts\python tests\run_tests.py
 ```
@@ -85,6 +108,11 @@ The MIT licence covers the source code. Finja as a character, her name, voice an
 artwork) are (c) J. Apps, all rights reserved.
 
 ## Support & Contact
+
+[![Website](https://img.shields.io/badge/Website-J.%20Apps-007bff?style=for-the-badge)](https://jappshome.de)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/c55C6ggQ5K)
+[![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/sodakiller1)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/J.Apps)
 
 - **Email:** contact@jappshome.de
 - **Website:** [jappshome.de](https://jappshome.de)
