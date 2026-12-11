@@ -7,6 +7,7 @@
 #   Version: 0.9.0
 #   Description: Automatische Tests (alle 13, inkl. 3D) auf Windows, Abdeckung an Codecov.
 #   New in v0.9.0: Neu. 3D laeuft ohne GPU ueber Mesa (llvmpipe, OpenGL in Software).
+#     Laengeres Zeitlimit pro Test, fehlgeschlagene Tests lassen den Job scheitern (bash statt pwsh).
 #   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
 # ======================================================================
 
@@ -29,12 +30,14 @@ concurrency:
 env:
   MESA_VERSION: "26.3.1"
   PYTHONIOENCODING: utf-8
+  # Software-OpenGL ist bis zu 10x langsamer als eine Grafikkarte
+  FINJA_TEST_TIMEOUT: "900"
 
 jobs:
   test:
     name: Tests (Windows, Python 3.13)
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out code
         uses: actions/checkout@v7
@@ -66,6 +69,8 @@ jobs:
           "GALLIUM_DRIVER=llvmpipe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Run tests with coverage
+        # bash bricht beim ersten Fehler ab; pwsh wuerde den Exit-Code der Tests verschlucken
+        shell: bash
         run: |
           python -m coverage run tests/run_tests.py -j 2
           python -m coverage combine
