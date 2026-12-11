@@ -10,6 +10,8 @@
 #   New in v0.9.0: Neu. 3D laeuft ohne GPU ueber Mesa (llvmpipe, OpenGL in Software).
 #     Laengeres Zeitlimit pro Test, fehlgeschlagene Tests lassen den Job scheitern (bash statt pwsh).
 #     Aufgeteilt in quick und 3d, Mesa kommt aus dem Actions-Cache, 3D-Tests laufen auf der Test-Uhr.
+#     Fremd-Actions auf Commit-Hash gepinnt (Schutz gegen verschobene Tags).
+#     3D-Job zeichnet nur jedes 10. Bild (FINJA_TEST_DRAW_EVERY).
 #   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
 # ======================================================================
 
@@ -76,7 +78,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: always()
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
@@ -87,6 +89,9 @@ jobs:
     name: Tests (3D, Mesa)
     runs-on: windows-latest
     timeout-minutes: 30
+    env:
+      # Zeichnen in Software ist der teuerste Teil; Pose und Animation laufen trotzdem jedes Bild
+      FINJA_TEST_DRAW_EVERY: "10"
     steps:
       - name: Check out code
         uses: actions/checkout@v7
@@ -148,7 +153,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: always()
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml

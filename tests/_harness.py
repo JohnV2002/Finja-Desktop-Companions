@@ -13,6 +13,7 @@
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
     - fake_clock(): Test-Uhr statt echtem Warten. Die 3D-Tests laufen so schnell, wie das Rendern es
       zulaesst (auf CI ohne Grafikkarte viel schneller, lokal auch).
+    - FINJA_TEST_DRAW_EVERY=n: 3D-Tests zeichnen nur jedes n-te Bild (CI mit Software-OpenGL).
 
 ----------------------------------------------------------------------
 
@@ -115,10 +116,27 @@ def window_class(*method_names):
 
 
 def finja3d(registry, max_texture=256):
-    """Echte Finja3D aus den Mods (versteckter OpenGL-Kontext, kein Fenster)."""
+    """Echte Finja3D aus den Mods (versteckter OpenGL-Kontext, kein Fenster).
+
+    Mit FINJA_TEST_DRAW_EVERY=n zeichnet sie nur jedes n-te Bild wirklich, dazwischen kommt das letzte Bild
+    zurueck. Pose, Federn und Animationen laufen trotzdem jedes Bild. Die Tests pruefen Zustaende, nicht Pixel;
+    ohne Grafikkarte (Mesa in Software) ist das Zeichnen aber der teuerste Teil.
+    """
     import vpet_app
     character = registry.character("finja")
-    return vpet_app.Finja3D(character.model_path, max_texture=max_texture, animations=registry.animations())
+    fin = vpet_app.Finja3D(character.model_path, max_texture=max_texture, animations=registry.animations())
+    every = max(1, int(os.environ.get("FINJA_TEST_DRAW_EVERY", "1")))
+    if every > 1:
+        draw, calls, last = fin.renderer.render, [0], [None]
+
+        def render(*args, **kwargs):
+            if last[0] is None or calls[0] % every == 0:
+                last[0] = draw(*args, **kwargs)
+            calls[0] += 1
+            return last[0]
+
+        fin.renderer.render = render
+    return fin
 
 
 class FakeClock:
