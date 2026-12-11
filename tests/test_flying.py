@@ -11,6 +11,7 @@
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
+    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
 ----------------------------------------------------------------------
 
@@ -34,15 +35,16 @@ from _harness import check, info
 
 import collections
 import random
-import time
 
-from PySide6.QtCore import QElapsedTimer, QPointF
+from PySide6.QtCore import QPointF
 from PySide6.QtWidgets import QApplication
 app = QApplication([])
 
 import mod_loader
 import pet_logic as PL
 import vpet_app as V
+
+clock = H.fake_clock(V)
 
 reg = mod_loader.load_mods()
 finja = H.finja3d(reg)
@@ -86,7 +88,7 @@ def make():
     f.logic.get_animation_for_action = lambda *a: None
     f.animations_data = {}
     f._set_animation = lambda key: None
-    f._ceiling_clock, f._wall_to_ceiling, f._ceiling_left = QElapsedTimer(), False, 0.0
+    f._ceiling_clock, f._wall_to_ceiling, f._ceiling_left = V.QElapsedTimer(), False, 0.0
     f._peek_pending, f._peek_side, f._peek_until, f._peek_leave_at = False, 1, 0.0, None
     f.current_walk_target_x, f.current_walk_speed, f.current_walk_phase = None, V.WALK_SPEED_3D, None
     f.current_anim_key, f.mood, f._gait, f._gait_wait_until, f._raise_moved_at = "Move.Walk.Right.Loop", "Nomal", "walk", 0.0, 0.0
@@ -205,7 +207,7 @@ finja.frame(1 / 30, "fall", 1, (200, 200))
 check("gegriffen -> RAISED/raised", f.current_state == V.STATE_RAISED and finja.action == "raised")
 for k in range(12):
     f._drag_raised(QPointF(1000 + 30 * k, 900 - 25 * k))
-    time.sleep(1 / 30)
+    clock.sleep(1 / 30)
 f._release_raised()
 check("seitlich geworfen -> fliegt nach rechts oben", f.current_state == V.STATE_FLYING and f.pet_vx > 5
       and f.pet_vy < 0, (f.current_state, f.pet_vx, f.pet_vy))

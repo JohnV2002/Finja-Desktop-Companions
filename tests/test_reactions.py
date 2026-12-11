@@ -11,6 +11,7 @@
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
+    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
 ----------------------------------------------------------------------
 
@@ -33,7 +34,6 @@ import _harness as H
 from _harness import check, info
 
 import random
-import time
 from collections import deque
 
 from PySide6.QtWidgets import QApplication
@@ -42,6 +42,8 @@ app = QApplication([])
 import mod_loader
 import vpet_app as V
 from voice import lipsync
+
+clock = H.fake_clock(V, lipsync)
 
 reg = mod_loader.load_mods()
 
@@ -176,8 +178,8 @@ def music(i):
 
 seen, _ = run(340, music)
 check("5 s laute Musik -> tanzen, leise -> Idle", "dance" in seen and idle(), seen)
-check("danach Tanz-Pause", f._dance_after > time.monotonic())
-info(f"naechster Tanz fruehestens in {f._dance_after - time.monotonic():.0f} s")
+check("danach Tanz-Pause", f._dance_after > clock.monotonic())
+info(f"naechster Tanz fruehestens in {f._dance_after - clock.monotonic():.0f} s")
 
 random.seed(0)
 V.RUN_CHANCE = {"normal": 1.0}
@@ -202,9 +204,9 @@ f._apply_animation_decision(Decision(V.STATE_WALKING, Walk(700, 1)))
 f.current_walk_phase = "B"
 run(40)
 f.current_state = V.STATE_RAISED
-f._raise_moved_at = time.monotonic()
+f._raise_moved_at = clock.monotonic()
 fin.play(V.RAISE_ANIMATION)
-seen, _ = run(60, lambda i: setattr(f, "_raise_moved_at", time.monotonic()) if i < 20 else None)
+seen, _ = run(60, lambda i: setattr(f, "_raise_moved_at", clock.monotonic()) if i < 20 else None)
 check("mitten im Krabbeln hochgehoben -> raised, still gehalten -> raised_still",
       {"raised", "raised_still"} <= seen and "crawl" not in seen, seen)
 check("gehalten: Brain aus", not f.brain_timer.on)

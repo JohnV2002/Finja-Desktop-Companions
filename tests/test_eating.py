@@ -11,6 +11,7 @@
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
+    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
 ----------------------------------------------------------------------
 
@@ -36,6 +37,8 @@ app = QApplication([])
 
 import mod_loader
 import vpet_app as V
+
+H.fake_clock(V)
 
 reg = mod_loader.load_mods()
 

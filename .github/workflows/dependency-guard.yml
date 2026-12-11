@@ -7,7 +7,7 @@
 #   Version: 0.9.0
 #   Description: Dependency Guard: Import ohne Eintrag in requirements*.txt faellt auf; bei Pull Requests
 #                prueft GitHubs Dependency Review neue Pakete auf bekannte Luecken und Lizenzen.
-#   New in v0.9.0: Neu.
+#   New in v0.9.0: Neu. Dependency Review laeuft auch bei Pushes auf main (vorher dort uebersprungen).
 #   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
 # ======================================================================
 
@@ -46,7 +46,7 @@ jobs:
 
   review:
     name: Dependency Review
-    if: github.event_name == 'pull_request'
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -59,4 +59,7 @@ jobs:
         uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
+          # Bei Pushes gibt es keinen PR zum Vergleichen: Stand vor und nach dem Push vergleichen
+          base-ref: ${{ github.event_name == 'push' && github.event.before || '' }}
+          head-ref: ${{ github.event_name == 'push' && github.sha || '' }}
           comment-summary-in-pr: on-failure

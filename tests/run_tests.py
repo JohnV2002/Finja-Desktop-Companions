@@ -12,6 +12,7 @@
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
     - Zeitlimit pro Test per FINJA_TEST_TIMEOUT einstellbar (CI mit Software-OpenGL ist langsamer).
+    - --only-3d: nur die 3D-Ablaeufe (eigener CI-Job mit Software-OpenGL).
 
 ----------------------------------------------------------------------
 
@@ -72,6 +73,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Alle Tests laufen lassen und zusammenfassen.")
     parser.add_argument("names", nargs="*", help="nur diese Tests")
     parser.add_argument("--quick", action="store_true", help="ohne die 3D-Ablaeufe")
+    parser.add_argument("--only-3d", action="store_true", help="nur die 3D-Ablaeufe")
     parser.add_argument("-v", "--verbose", action="store_true", help="volle Ausgabe")
     parser.add_argument("-j", "--jobs", type=int, default=4, help="so viele Tests gleichzeitig")
     args = parser.parse_args(argv)
@@ -85,6 +87,8 @@ def main(argv=None):
         paths = [p for p in paths if _name(p) in args.names]
     if args.quick:
         paths = [p for p in paths if _name(p) not in SLOW_3D]
+    if args.only_3d:
+        paths = [p for p in paths if _name(p) in SLOW_3D]
 
     data_dir = tempfile.mkdtemp(prefix="finja_vpet_tests_")
     env = dict(os.environ, FINJA_VPET_DATA_DIR=data_dir, PYTHONIOENCODING="utf-8")

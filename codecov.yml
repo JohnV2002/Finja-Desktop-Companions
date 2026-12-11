@@ -19,6 +19,11 @@ coverage:
       default:
         informational: true
 
+# Zwei Uploads (quick, render); faellt einer aus, gilt sein letzter Stand weiter
+flag_management:
+  default_rules:
+    carryforward: true
+
 comment:
   layout: "condensed_header, diff, files"
   require_changes: true
