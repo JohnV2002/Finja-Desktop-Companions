@@ -5,9 +5,11 @@
 #   Module:  .github/workflows/tests.yml
 #   Author:  J. Apps (JohnV2002 / Sodakiller1)
 #   Version: 0.9.0
-#   Description: Automatische Tests (alle 13, inkl. 3D) auf Windows, Abdeckung an Codecov.
+#   Description: Automatische Tests auf Windows in zwei parallelen Jobs (schnelle Tests / 3D mit
+#     Software-OpenGL), Abdeckung beider Jobs an Codecov.
 #   New in v0.9.0: Neu. 3D laeuft ohne GPU ueber Mesa (llvmpipe, OpenGL in Software).
 #     Laengeres Zeitlimit pro Test, fehlgeschlagene Tests lassen den Job scheitern (bash statt pwsh).
+#     Aufgeteilt in quick und 3d, Mesa kommt aus dem Actions-Cache, 3D-Tests laufen auf der Test-Uhr.
 #   Copyright (c) 2026 J. Apps -- Licensed under the MIT License
 # ======================================================================
 
@@ -31,13 +33,60 @@ env:
   MESA_VERSION: "26.3.1"
   PYTHONIOENCODING: utf-8
   # Software-OpenGL ist bis zu 10x langsamer als eine Grafikkarte
-  FINJA_TEST_TIMEOUT: "900"
+  FINJA_TEST_TIMEOUT: "600"
 
 jobs:
-  test:
-    name: Tests (Windows, Python 3.13)
+  quick:
+    name: Tests (quick, Windows)
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        id: python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "coverage>=7.10"
+
+      - name: Run quick tests with coverage
+        # bash bricht beim ersten Fehler ab; pwsh wuerde den Exit-Code der Tests verschlucken
+        shell: bash
+        run: |
+          python -m coverage run tests/run_tests.py --quick -j 4
+          python -m coverage combine
+          python -m coverage xml -o coverage.xml
+          python -m coverage report --skip-empty
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-quick
+          path: coverage.xml
+          retention-days: 14
+
+      - name: Upload coverage to Codecov
+        if: always()
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          flags: quick
+          fail_ci_if_error: false
+
+  render:
+    name: Tests (3D, Mesa)
+    runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - name: Check out code
         uses: actions/checkout@v7
@@ -57,22 +106,34 @@ jobs:
 
       # Die Runner haben keine Grafikkarte. Mesa (llvmpipe) liefert OpenGL 3.3+ in Software; die DLLs liegen
       # neben python.exe, damit Qt und PyOpenGL beide sie statt des Windows-Treibers laden.
-      - name: Install Mesa (software OpenGL)
+      - name: Restore Mesa from cache
+        id: mesa-cache
+        uses: actions/cache@v6
+        with:
+          path: mesa/x64
+          key: mesa-${{ env.MESA_VERSION }}-x64
+
+      - name: Download Mesa (software OpenGL)
+        if: steps.mesa-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $archive = "mesa3d-$env:MESA_VERSION-release-msvc.7z"
           $url = "https://github.com/pal1000/mesa-dist-win/releases/download/$env:MESA_VERSION/$archive"
           Invoke-WebRequest -Uri $url -OutFile $archive
           7z x $archive -omesa -y | Out-Null
+
+      - name: Install Mesa next to Python
+        shell: pwsh
+        run: |
           $pyDir = Split-Path "${{ steps.python.outputs.python-path }}"
           Copy-Item mesa\x64\*.dll $pyDir -Force
           "GALLIUM_DRIVER=llvmpipe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Run tests with coverage
+      - name: Run 3D tests with coverage
         # bash bricht beim ersten Fehler ab; pwsh wuerde den Exit-Code der Tests verschlucken
         shell: bash
         run: |
-          python -m coverage run tests/run_tests.py -j 2
+          python -m coverage run tests/run_tests.py --only-3d -j 2
           python -m coverage combine
           python -m coverage xml -o coverage.xml
           python -m coverage report --skip-empty
@@ -81,7 +142,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: coverage
+          name: coverage-render
           path: coverage.xml
           retention-days: 14
 
@@ -91,4 +152,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
+          flags: render
           fail_ci_if_error: false

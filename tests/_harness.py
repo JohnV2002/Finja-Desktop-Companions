@@ -11,6 +11,8 @@
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
+    - fake_clock(): Test-Uhr statt echtem Warten. Die 3D-Tests laufen so schnell, wie das Rendern es
+      zulaesst (auf CI ohne Grafikkarte viel schneller, lokal auch).
 
 ----------------------------------------------------------------------
 
@@ -119,11 +121,74 @@ def finja3d(registry, max_texture=256):
     return vpet_app.Finja3D(character.model_path, max_texture=max_texture, animations=registry.animations())
 
 
+class FakeClock:
+    """Ersatz fuer das time-Modul der App: die Zeit springt nur weiter, wenn der Test es sagt.
+
+    Szenen, Landungen und Krabbel-Pausen rechnen mit time.monotonic(). Mit dieser Uhr muss der Test nicht
+    echt warten: realtime() stellt sie pro Takt um 1/hz weiter. Alles andere reicht sie ans echte time durch.
+    """
+
+    def __init__(self, start=1000.0):
+        self.t = start
+
+    def monotonic(self):
+        return self.t
+
+    perf_counter = monotonic
+
+    def sleep(self, seconds):
+        self.t += max(0.0, seconds)
+
+    def __getattr__(self, name):
+        return getattr(time, name)
+
+
+class FakeElapsedTimer:
+    """Ersatz fuer QElapsedTimer auf der Test-Uhr (nur was die App benutzt)."""
+
+    def __init__(self, fake):
+        self._clock, self._t0 = fake, None
+
+    def start(self):
+        self._t0 = self._clock.t
+
+    def restart(self):
+        ms = self.elapsed()
+        self.start()
+        return ms
+
+    def elapsed(self):
+        return 0 if self._t0 is None else int((self._clock.t - self._t0) * 1000)
+
+    def isValid(self):
+        return self._t0 is not None
+
+    def invalidate(self):
+        self._t0 = None
+
+
+clock = None
+
+
+def fake_clock(*modules):
+    """Test-Uhr in die Module setzen (deren time und QElapsedTimer). realtime() wartet danach nicht mehr echt."""
+    global clock
+    clock = FakeClock()
+    for module in modules:
+        module.time = clock
+        if hasattr(module, "QElapsedTimer"):
+            module.QElapsedTimer = lambda: FakeElapsedTimer(clock)
+    return clock
+
+
 def realtime(ticks, step, hz=30):
-    """step(i) in Echtzeit-Takt aufrufen. Szenen und Landungen rechnen mit time.monotonic()."""
+    """step(i) im 30-Hz-Takt aufrufen. Mit fake_clock() springt die Uhr weiter, sonst wird echt gewartet."""
     t0 = time.monotonic()
     for i in range(ticks):
         if step(i) is False:
             return i
-        time.sleep(max(0.0, t0 + (i + 1) / hz - time.monotonic()))
+        if clock is not None:
+            clock.sleep(1 / hz)
+        else:
+            time.sleep(max(0.0, t0 + (i + 1) / hz - time.monotonic()))
     return ticks
