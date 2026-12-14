@@ -13,4 +13,4 @@
 -r requirements.txt
 PyInstaller          # build_exe.py: Windows-Version bauen
 pygame               # main.py: Finja Studio (2D-Sprites ausrichten)
-coverage>=7.10       # Testabdeckung inkl. Unterprozesse (patch = subprocess)
+coverage>=7.18.0       # Testabdeckung inkl. Unterprozesse (patch = subprocess)
