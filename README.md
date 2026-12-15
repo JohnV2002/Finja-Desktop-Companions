@@ -36,8 +36,9 @@ Inspired by and partly ported from [VPet-Simulator](https://github.com/LorisYoun
   Higgs-STT). Everything runs on your PC; nothing is sent anywhere.
 - **Brain (optional):** answers from a local model through Ollama (default) or LM Studio, or from OpenRouter
   with your own API key. Keys are stored in the Windows Credential Manager, never in a file.
-- **Screen awareness (optional, off by default):** Finja can read the active window locally (OCR) and comment
-  on it. In stream mode, windows on a block list (messengers, password managers by default) are skipped.
+- **Screen awareness (optional, off by default):** Text recognition (OCR) runs locally. Scene descriptions
+  are a separate option and are off by default. In stream mode, windows on a block list (messengers,
+  password managers by default) are skipped.
 - **Mods:** Finja herself is a mod. Mods are data only (JSON, GLB, PNG), so a mod cannot run code on your PC.
   See [mods/README.md](mods/README.md).
 - **German and English** user interface.
@@ -58,9 +59,10 @@ fast; without it they fall back to the CPU.
 
 ## Privacy
 
-- No telemetry. Optional diagnostics are off by default and only send anything if you turn them on and a
-  server is configured.
-- Screen awareness is off by default and works locally.
+- Optional diagnostics are off by default and only send data when enabled and a server is configured.
+- If you enable screen awareness and scene descriptions with OpenRouter Vision and configure an API key,
+  Finja sends images of the active window to OpenRouter for processing. Choose local Ollama Vision to
+  process those images on your PC instead.
 - The program itself downloads nothing; only the web Setup downloads models while installing.
 
 ## Run from source
