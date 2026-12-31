@@ -1,4 +1,4 @@
-# Finja in Echtzeit-3D v0.9.0
+# Finja in Echtzeit-3D v0.10.0
 
 Der VPet zeichnet Finja live aus `mods/0000_core/characters/finja/Finja-Final.glb` (die Figur kommt aus einer Mod, siehe [mods/README.md](../mods/README.md)). Er nutzt dafür OpenGL ohne sichtbares Fenster und setzt jedes Bild in dasselbe `QLabel`, in dem sonst die 2D-Sprites stehen. Die Zustandslogik (Laufen, Fallen, Schlafen, Klettern) bleibt unverändert. Nur die Darstellung ist neu.
 
@@ -8,7 +8,7 @@ Der VPet zeichnet Finja live aus `mods/0000_core/characters/finja/Finja-Final.gl
 - **Drehung:** Beim Laufen und Klettern dreht sie sich weich in die Laufrichtung (3/4-Ansicht). Im Stehen steht sie fast frontal.
 - **Idle:** Arme hängen locker mit leicht gebeugten Ellbogen. Der Oberkörper wiegt sich und verlagert das Gewicht, die Arme pendeln leicht, sie atmet, ab und zu zuckt ein Ohr. Alle 3,5–8 s kommt eine zufällige Geste: Hände vorne falten, Hände hinter dem Rücken, Kopf schief legen oder freudig wedeln.
 - **Augen:** Die sichtbare Augenöffnung wird pro Auge im Stencil markiert. Augenweiß und Iris werden genau dort hineingemalt. So schneiden Augenweiß-Wölbung und Augenhöhle die Iris nicht mehr an, wenn sie zur Seite schaut.
-- **Blinzeln:** Über die Shape Keys `Blink_L`/`Blink_R` im Modell (siehe unten). Alle 2–6 s, ab und zu zweimal schnell hintereinander und oft bei einem neuen Blickziel. Ein Blinzler dauert 0,2 s. Schaut sie nach unten (Maus unter dem Kopf), senken sich die Oberlider etwas mit. Beim Schlafen sind die Augen zu.
+- **Blinzeln:** Über die Shape Keys `Blink_L`/`Blink_R` im Modell (siehe unten). Alle 2–6 s, ab und zu zweimal schnell hintereinander und oft bei einem neuen Blickziel. Ein Blinzler dauert 0,2 s. Schaut sie nach unten (Maus unter dem Kopf), senken sich die Oberlider etwas mit. Beim Schlafen sind die Augen zu. „Zu“ heißt bei Finja 88 % (`lid_closed` in `characters.json`), denn ganz geschlossen verschwinden ihre Wimpern. Beim Zugehen weicht `Sleepy` weich zurück und Blink übernimmt allein, denn beide zusammen schließen das Auge nicht sauber.
 - **Sprechen (Lippensync):** Spricht Finja über die Stimme, bewegt sich der Mund mit (Shape Keys `A`/`I`/`U`/`E`/`O`). `voice/lipsync.py` wertet das fertige TTS-Audio einmal vor dem Abspielen aus (etwa 50 ms für 12 s Sprache): Lautstärke → wie weit der Mund offen ist, die ersten beiden Formanten (LPC) → welcher Vokal, als weiche Mischung; Zischlaute (s, sch, f) lassen den Mund fast zu. Die Ausgabelatenz der Soundkarte wird eingerechnet, der Mund läuft 30 ms vor dem Ton. `stop_playback()` schließt den Mund sofort. Im Schlaf bleibt er zu.
 - **Stimmungen:** Kopfhaltung, Ohren, Schwanz, Grund-Lidschluss und Gesichts-Keys folgen ihrer Lage (`EXPRESSIONS` in `finja3d.py`, weich überblendet):
 
@@ -106,6 +106,9 @@ Im VPet-Ordner starten. Tasten:
 | `pose.py` | Clips abspielen und überblenden, Federketten, Blick |
 | `gl_renderer.py` | OpenGL 3.3 offscreen, GPU-Skinning, Shape Keys, MSAA, Alpha-to-Coverage für die Augenmasken |
 | `finja3d.py` | Übersetzt VPet-Zustände in Pose und Bild |
+| `cheeks.py` | Weiche Wangen: macht das Gesicht beim Laden dehnbar (sechs berechnete Shape Keys) |
+| `thigh_keys.py` | Rock-Formen beim Sitzen: blendet `ThighUp<Winkel>_L/_R` nach dem Beinwinkel ein |
+| `smooth_pose.py` | Weiche Übergänge: fängt Sprünge zwischen den Phasen A/B/C und schlagartig kippende Arme ab und lässt sie ausklingen |
 | `props3d.py` | Props laden (Teile, sRGB-Farben, Griff `fist`/`palm`), Haltematrix, Ansicht fürs Shop-Bild |
 | `preview.py` | Eigenständiges Testfenster |
 
@@ -121,10 +124,17 @@ Das Modell bringt Lider, Mundformen und Ausdrücke selbst mit, als Shape Keys (g
 | `A`, `I`, `U`, `E`, `O` | Mundformen für den Lippensync; werden gemischt (Summe ≤ 1) |
 | `Happy`, `Sad`, `Worried`, `Sleepy`, `Excited`, `Surprised` | Stimmungen und Reaktionen (Gewichte in der Tabelle oben) |
 | `Angry`, `Confused`, `Disgusted`, `Scared`, `Smirk` | im Modell vorhanden, noch keiner Stimmung zugeordnet |
+| `ThighUp<Winkel>_L` / `_R` | legt Rock oder Kleidung auf den linken bzw. rechten Oberschenkel, wenn das Bein so viele Grad angehoben ist (Finja: 60, 75, 90, 110, 140) |
 
 Fehlt ein Key, entfällt nur diese Bewegung (kein Blinzeln, kein Mund, kein Strahlen), sonst passiert nichts. Eine Stimmung zeigt sich dann nur über Haltung und Lidschluss.
 
 Wichtig für Mund-Keys: Sie müssen auch bei Teilgewichten (0,2–0,6) sichtbar sein, weil der Lippensync selten auf 1 geht. Teile, die nur beim Sprechen sichtbar sind (Mundinneres, Zunge, Zähne), sollten in der Ruheform an den Lippen auf einer **geraden** Linie liegen (gleiche Höhe und Tiefe), nicht tief im Kopf. Sonst kommen sie erst kurz vor 1 durch die Haut. Ein gekrümmter oder schräger Streifen bleibt aus jedem Blickwinkel als dunkler Strich sichtbar. Ausdrücke mit geschlossenem Mund (z. B. `Sad`) dürfen diese Teile nicht bewegen. Der Renderer rechnet die Shape Keys auf der CPU ein und lädt nur die Vertices neu hoch, die sich bewegen, und das nur, wenn sich ein Gewicht ändert. Sparse-Accessoren (so speichert Blender Shape Keys) werden gelesen.
+
+**Rock beim Sitzen:** Finjas Rock hängt an den Oberschenkel-Knochen und steht rundum ab. Ohne Hilfe klappt er beim Hinsetzen wie eine steife Glocke hoch. Deshalb hat das Modell für mehrere Beinwinkel eigene Formen. Der erste Key blendet ab seinem halben Winkel ein, dazwischen wird gemischt, der letzte bleibt an. Beim Stehen und Gehen sind alle aus. Der Winkel wird zwischen Hüfte und Oberschenkel gemessen (0 = Bein hängt gerade). Eigene Modelle können beliebig viele Winkel mitbringen oder gar keine.
+
+Die Formen berechnet `werkzeuge/skirt_keys.py <eingabe.glb> <ausgabe.glb>`. Nach jedem neuen Blender-Export noch einmal laufen lassen, als Letztes.
+
+**Reihenfolge nach einem Blender-Export** (jeweils `<eingabe.glb> <ausgabe.glb>`): `uv_inset.py`, `skin_flatten.py`, `paint_fix.py` (Streifen an Kragen und Ärmeln, Scheitel, Haar, Hals), `sleeve_weights.py` (Ärmel gleichmäßig am Arm), `skirt_keys.py`. Danach prüft `tests/test_model.py` das Ergebnis.
 
 ### Haare – auch für Mod-Modelle
 
@@ -136,7 +146,7 @@ Bones mit dem Namen `Hair.<Gruppe>.<NN>` (z. B. `Hair.Back.L.01`, `Hair.Back.L.0
 
 ### Finger – auch für Mod-Modelle
 
-Bones `<Finger>.<L|R>.<01-03>` mit `Thumb`, `Index`, `Middle`, `Ring`, `Little` (01 = Grundglied, `.L` = Finjas linke Hand) findet `pose.py` über den Namen. **Vertrag:** Eine Drehung um die lokale **+X**-Achse beugt den Finger zur Handfläche. In Blender heißt das: lokale Z-Achse zur Handflächenseite drehen (Roll), +Y entlang des Fingers. `curl_fingers(side, 0..1)` beugt alle Glieder einer Hand. Voll gebeugt (1) sind es je Glied 70/90/65°, beim Daumen 15/35/50° (`FINGER_CURL_DEG`).
+Bones `<Finger>.<L|R>.<01-03>` mit `Thumb`, `Index`, `Middle`, `Ring`, `Little` (01 = Grundglied, `.L` = Finjas linke Hand) findet `pose.py` über den Namen. **Vertrag:** Eine Drehung um die lokale **+X**-Achse beugt den Finger zur Handfläche. In Blender heißt das: lokale Z-Achse zur Handflächenseite drehen (Roll), +Y entlang des Fingers. `curl_fingers(side, 0..1)` beugt alle Glieder einer Hand, `point` (0..1) hält dabei den Zeigefinger gestreckt. Voll gebeugt (1) sind es je Glied 70/90/65°, beim Daumen 15/35/50° (`FINGER_CURL_DEG`).
 
 - **Locker in Ruhe:** `FINGER_REST` in `finja3d.py` je Modus: Idle 0,22, Gehen 0,28, Schlafen 0,38, Klettern 0,55. Beim Fallen sind die Finger fast gestreckt.
 - **Greifen/Halten:** `finja3d.grip("L"|"R"|"both", 0..1, seconds=None)` und `release()`, z. B. für Essen oder Anfassen. Ohne Finger-Bones im Modell passiert nichts.
@@ -173,6 +183,10 @@ Wann welches Bein trägt, misst `_stance_phase` einmal am Clip, über die Höhe 
 - **Beenden:** Sie winkt und verbeugt sich, dann schließt das Fenster (spätestens nach 8 s).
 - **Schlafen:** Die drei Schlaf-Zustände steuern `sleep`: hinlegen, auf der Seite schlafen, aufstehen. `STATE_SLEEP_END` wartet, bis sie steht.
 - **Streicheln:** Ein Klick ins obere Bilddrittel ist der Kopf (ducken und wiegen), weiter unten der Körper (verlegen wegdrehen). Weitere Klicks verlängern die Reaktion.
+- **Wange kneifen:** Auf eine Wange drücken und ziehen (oder kurz halten). Die Wange hängt am Zeiger, der Kopf gibt nach
+  und sie zappelt (`pinch_left`/`pinch_right`). Loslassen: Die Wange flitscht zurück, Finja reibt sie sich und schmollt.
+  Zieht man zu weit, rutscht sie aus den Fingern. Ein kurzer Klick streichelt wie bisher, und wer an einer anderen Stelle
+  zieht, hebt Finja hoch. Über der Wange wird der Mauszeiger zur Hand. Geht nur in 3D und nur, solange sie steht.
 - **Idle-Gesten:** Statt nur zu stehen, macht sie in 30 % der Fälle eine Geste (`IDLE_ANIMATIONS`): gähnen, hocken, sitzen, nachdenken, Katzenpfoten. Krank oder müde gähnt oder sitzt sie nur.
 - **Ohne 3D:** Alles bleibt wie bisher. Der 2D-Cache hat für Start und Beenden ohnehin keine Bilder.
 - **Überblenden:** Startet eine Animation, während eine andere noch läuft, hält `play()` deren aktuelle Pose fest und blendet sie aus, während die neue einblendet (`_prev_action`). Vorher sprang die Pose.
@@ -181,7 +195,7 @@ Wann welches Bein trägt, misst `_stance_phase` einmal am Clip, über die Höhe 
 - **Tanzen zur Musik:** `audio_meter.py` liest über Windows Core Audio (`IAudioMeterInformation`, nur ctypes) alle 100 ms den Spitzenpegel der Tonausgabe. Es wird nichts aufgenommen. Sind 92 % der letzten 5 s laut (Pegel ab 0,02), tanzt sie, solange noch 70 % laut sind, höchstens 40 s, danach 60 s Pause. Sprache hat mehr Pausen als Musik und löst es deshalb meist nicht aus. Ihre eigene Stimme zählt nicht. Ausschalten: Einstellung `dance_to_music`. Ohne 3D läuft weder Timer noch Messung. Fehler: `VPET-609`, dann bleibt Tanzen bis zum Neustart aus.
 - **Rennen und Krabbeln:** Bei manchen Spaziergängen rennt sie: gut gelaunt 30 %, normal 12 %, gelangweilt 8 %, nie krank, im schlechten Zustand oder erschöpft (`RUN_CHANCE`). Dann blendet `Finja3D.set_run` auf den Clip `Running` über, und sie ist 1,6-mal so schnell wie beim Gehen (`run_factor`, aus den Clips gemessen). Kurze Wege krabbelt sie in 8 % der Fälle (`crawl`, ein Viertel des Gehtempos). Sie bewegt sich erst nach dem Hinknien und steht am Ziel wieder auf.
 - **Still gehalten (OG Raised_Static):** Hochgehoben zappelt sie, solange sich die Maus bewegt. Steht die Maus 0,6 s still, hängt sie ruhig (`raised_still`).
-- **Debug-Tasten:** Mit eingeschalteter Debug-Anzeige (Taste D) spielen 1–9 und 0 die ersten zehn Szenen aus `DEBUG_SCENES` sofort ab, Umschalt + Ziffer die nächsten. Das sind Start, Gähnen, Hocken, Sitzen, Nachdenken, Pfoten, Kopf, Körper, Level-up, Tanzen und dann Sprechen ×3, Hunger, Durst, Stimmung hoch/runter, Krabbeln.
+- **Debug-Tasten:** Mit eingeschalteter Debug-Anzeige (Taste D) spielen 1–9 und 0 die ersten zehn Szenen aus `DEBUG_SCENES` sofort ab, Umschalt + Ziffer die nächsten. Das sind Seifenblasen, Herz, Umschauen, Langeweile, Neujahr, Hinsetzen und Co. (jeder Druck die nächste Geste), Ernst reden, Knie umarmen, Level-up, Tanzen und dann Sprechen ×3, Hunger, Durst, Stimmung hoch/runter, Krabbeln, Arbeiten (jeder Druck der nächste Job) und die Tür.
 
 **Nähte im Textur-Atlas:** Meshy packt die UV-Inseln ohne Abstand aneinander. Grobe Mip-Stufen und das Verkleinern auf 2K mischten deshalb an den Nähten Nachbarfarben ein: blaue und graue Linien auf den Beinen, sobald sie gebeugt sind. Behoben durch zwei Dinge:
 - Im Modell sind die Inseln an ihren Rändern um 4–8 Texel nach innen gerückt, die Textur selbst blieb gleich. Das macht `werkzeuge/uv_inset.py` für Körper, Hände und Schweife. Nach einem neuen Export aus Blender muss das Skript erneut laufen.
@@ -190,6 +204,8 @@ Wann welches Bein trägt, misst `_stance_phase` einmal am Clip, über die Höhe 
 Die hellen Streifen hinten am Oberschenkel und das Rosa am Knie hatte Meshy in die Textur gemalt. Sie wanderten mit dem Bein wie falsches Licht. `werkzeuge/skin_flatten.py` glättet sie auf den Grundton der Haut, und zwar nur zwischen Sockenrand und Rock (Bein-Bones, Ruhepose-Höhe 0,265–0,56 m). 30 % der Hautstruktur bleiben. Nach einem neuen Export aus Blender läuft das Skript nach `uv_inset.py`.
 
 **Props in der Hand:** `Finja3D.play(anim, item=...)` lädt die Props aus `hold` (beim ersten Gebrauch) und lädt sie in den Renderer hoch. Jedes Bild rechnet `_held_props()` je Teil eine Matrix aus. Die Basis ist ein Handflächen-Rahmen, den `_palm_rig` einmal aus der Ruhepose bildet (Hand-, Mittel-, Zeige- und Kleinfinger-Knochen): x zum Handgelenk, y zum Daumen, z aus der Handfläche. Der linke Rahmen ist das Spiegelbild des rechten (Determinante −1). Für ein Prop in der linken Hand setzt der Renderer deshalb `glFrontFace(GL_CW)`, sonst wäre das Licht invertiert. Props werden vor den Augen-Ebenen gezeichnet: Hält sie etwas vors Gesicht, verdeckt es auch die Augen. Den Shop zeichnet `shop_icons.py` mit `GlRenderer(..., draw_model=False)` und legt die Bilder in `cache/shop_icons/` ab.
+
+**Props auf dem Boden:** `stage` in einer Animation stellt Props neben Finja, z. B. Tisch und Stuhl. Sie gehen durch dasselbe `_held_props()`, nur ist die Basis `_stage_frame()`: Bodenraum, gedreht um `facing` der Animation und bei Blick nach links gespiegelt. Er folgt absichtlich dem Ziel der Drehung und nicht der federnden Figur, sonst rutscht der Tisch beim Umdrehen mit.
 
 **Freie Props und Auftritt:** `Finja3D.set_free_props([(id, Matrix, {Teil: lokal})])` zeichnet Props, die niemand hält, im Bodenraum (Ursprung zwischen den Füßen, ohne ihre Drehung). `set_spawn(scale)` skaliert Finja um die Füße; unter `SPAWN_MIN_SCALE` wird sie gar nicht gezeichnet (`render(..., draw_model=False)` für dieses Bild). Blick und Federn rechnen mit der ungeskalierten Drehung. Beides nutzt das Ball-Intro (`ball_intro.py`, `vpet_app._start_ball_intro`).
 

@@ -6,8 +6,12 @@
   Project: Finja Desktop Companions
   Module:  render3d.gl_renderer
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Offscreen-OpenGL-Renderer: skinnt Finja auf der GPU und liefert ein QImage mit Alpha.
+
+  New in v0.10.0:
+    - Durchsichtige Props (Material mit alphaMode "BLEND", z. B. Seifenblasen).
+    - Berechnete Shape Keys der Wangen (render3d.cheeks) duerfen auch negativ wirken.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -38,6 +42,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage, QOffscreenSurface, QOpenGLContext, QSurfaceFormat
 
 from exceptions import DependencyUnavailableError, Render3DError
+from render3d import cheeks
 
 try:
     import OpenGL
@@ -100,6 +105,7 @@ uniform float u_cutoff;
 uniform vec3 u_light;
 uniform vec3 u_fill;
 uniform int u_hard;
+uniform int u_blend;
 out vec4 frag;
 void main() {
     vec4 c = u_color;
@@ -118,12 +124,17 @@ void main() {
         }
         if (u_mask == 2) c.rgb = u_fill;   // Augenoeffnung erst deckend fuellen (Augenweiss malt darueber)
     }
+    if (u_blend == 2) {                    // durchsichtig ohne Licht (Seifenblase), vormultipliziert
+        frag = vec4(c.rgb * c.a, c.a);
+        return;
+    }
     vec3 n = normalize(v_nrm);
     if (!gl_FrontFacing) n = -n;
     float diffuse = max(dot(n, u_light), 0.0);
     float rim = pow(1.0 - max(n.z, 0.0), 3.0) * 0.12;
     vec3 rgb = c.rgb * (0.66 + 0.40 * diffuse) + rim;
-    frag = vec4(min(rgb, vec3(1.0)), alpha);
+    if (u_blend == 1) alpha = c.a;         // durchsichtig mit Licht
+    frag = vec4(min(rgb, vec3(1.0)) * (u_blend == 1 ? alpha : 1.0), alpha);
 }
 """
 
@@ -216,7 +227,7 @@ class GlRenderer:
                     entry[1].append(gpu)
             self._u = {name: GL.glGetUniformLocation(self._program, name) for name in (
                 "u_model", "u_viewproj", "u_tex", "u_has_tex", "u_tex_coord",
-                "u_color", "u_mask", "u_cutoff", "u_light", "u_fill", "u_hard")}
+                "u_color", "u_mask", "u_cutoff", "u_light", "u_fill", "u_hard", "u_blend")}
         except GL.GLError as cause:
             raise Render3DError("OpenGL-Ressourcen konnten nicht angelegt werden.", cause=cause) from cause
         finally:
@@ -327,7 +338,8 @@ class GlRenderer:
             self.context.doneCurrent()
         handle = self._next_prop
         self._next_prop += 1
-        self._props[handle] = {"model": model, "parts": parts, "textures": textures}
+        self._props[handle] = {"model": model, "parts": parts, "textures": textures,
+                               "blended": any(mat.alpha_blend for mat in model.materials)}
         return handle
 
     def remove_prop(self, handle):
@@ -445,6 +457,7 @@ class GlRenderer:
             GL.glUniformMatrix4fv(self._u["u_model"], 1, GL.GL_TRUE, np.ascontiguousarray(model_matrix, np.float32))
             if draw_model:
                 self._mask_alpha_pass()
+            self._draw_props(props, model_matrix, blended=True)     # Durchsichtiges zuletzt, ueber allem dahinter
             GL.glBindVertexArray(0)
             GL.glColorMask(True, True, True, True)
             self._set_layer_state(None)
@@ -463,15 +476,21 @@ class GlRenderer:
         image = QImage(pixels.data, width, height, width * 4, QImage.Format.Format_RGBA8888_Premultiplied)
         return image.copy()
 
-    def _draw_props(self, props, model_matrix):
-        """Props deckend zeichnen, je Teil mit eigener Matrix. Gespiegelte Haltung (linke Hand) hat eine
-        negative Determinante: dann ist die Vorderseite im Uhrzeigersinn, sonst wuerde das Licht invertiert."""
-        if not props:
+    def _draw_props(self, props, model_matrix, blended=False):
+        """Props zeichnen, je Teil mit eigener Matrix: erst alles Deckende, mit blended=True nur das Durchsichtige
+        (hinter etwas Deckendem bleibt es verdeckt, untereinander in der Reihenfolge der Props).
+        Gespiegelte Haltung (linke Hand) hat eine negative Determinante: dann ist die Vorderseite im
+        Uhrzeigersinn, sonst wuerde das Licht invertiert."""
+        if not props or (blended and not any(self._props[h]["blended"] for h, _ in props if h in self._props)):
             return
         self._set_layer_state(None)
         GL.glDisable(GL.GL_SAMPLE_ALPHA_TO_COVERAGE)
         GL.glColorMask(True, True, True, True)
         GL.glUniform1i(self._u["u_mask"], 0)
+        if blended:
+            GL.glEnable(GL.GL_BLEND)
+            GL.glBlendFunc(GL.GL_ONE, GL.GL_ONE_MINUS_SRC_ALPHA)
+            GL.glDepthMask(False)
         for handle, placements in props:
             entry = self._props.get(handle)
             if entry is None:
@@ -483,6 +502,10 @@ class GlRenderer:
                 GL.glFrontFace(GL.GL_CW if np.linalg.det(world[:3, :3]) < 0 else GL.GL_CCW)
                 for gpu in entry["parts"][part_index]:
                     mat = materials[gpu.material] if gpu.material >= 0 else None
+                    if (mat is not None and mat.alpha_blend) != blended:
+                        continue
+                    if blended:
+                        GL.glUniform1i(self._u["u_blend"], 2 if mat.unlit else 1)
                     tex = mat.texture if mat is not None else -1
                     GL.glUniform4f(self._u["u_color"], *(mat.base_color if mat else (0.8, 0.8, 0.8, 1)))
                     GL.glUniform1i(self._u["u_has_tex"], 1 if tex >= 0 else 0)
@@ -491,6 +514,10 @@ class GlRenderer:
                         GL.glBindTexture(GL.GL_TEXTURE_2D, entry["textures"][tex])
                     GL.glBindVertexArray(gpu.vao)
                     GL.glDrawElements(GL.GL_TRIANGLES, gpu.count, GL.GL_UNSIGNED_INT, ctypes.c_void_p(0))
+        if blended:
+            GL.glUniform1i(self._u["u_blend"], 0)
+            GL.glDisable(GL.GL_BLEND)
+            GL.glDepthMask(True)
         GL.glFrontFace(GL.GL_CCW)
         GL.glUniformMatrix4fv(self._u["u_model"], 1, GL.GL_TRUE, np.ascontiguousarray(model_matrix, np.float32))
 
@@ -527,7 +554,8 @@ class GlRenderer:
     def _apply_morphs(self, morphs):
         for source, gpus, last in self._morphed.values():
             morph = source.morph
-            weights = tuple(min(1.0, max(0.0, float(morphs.get(name, 0.0)))) for name in morph.names)
+            weights = tuple(min(1.0, max(-1.0 if name in cheeks.KEYS else 0.0, float(morphs.get(name, 0.0))))
+                            for name in morph.names)
             if weights == last[0]:
                 continue
             last[0] = weights

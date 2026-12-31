@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_keys
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: API-Schluessel, Modell-Test, Preise, Fehlermeldungen und Omni-Pause -- ohne Netz und ohne echten Keyring.
 
   New in v0.9.0:

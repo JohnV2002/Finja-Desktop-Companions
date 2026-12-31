@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.workers
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Hintergrund-Worker für Mikrofon, Sprachdialog und kurze Sprachausgaben.
 
   New in v0.9.0:

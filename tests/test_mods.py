@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_mods
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: mod_loader: echte Mods laden, kaputte Mods ueberspringen, Overrides/Remove/Skin/Abschalten, Pfad-Ausbrueche.
 
   New in v0.9.0:
@@ -116,6 +116,8 @@ try:
           "medizin" not in foods and "gut" not in foods and "off_pizza" not in foods)
     check("Skin ersetzt nur das Modell", reg.character("finja").model_path.endswith("neu.glb")
           and reg.character("finja").name == "Finja")
+    check("Skin erbt den Lidschluss des alten Modells nicht", reg.character("finja").lid_closed == 1.0,
+          reg.character("finja").lid_closed)
     check("Arbeiten unveraendert", len(reg.works()) == 10)
 finally:
     shutil.rmtree(root, ignore_errors=True)

@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  dynamic_animation
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Local, disposable animation cache for Finja's procedural clips.
 
   New in v0.9.0:

@@ -6,8 +6,11 @@
   Project: Finja Desktop Companions
   Module:  settings_dialog
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: VPet-Einstellungen mit Live-Vorschau und Modellaktionen im Hintergrund.
+
+  New in v0.10.0:
+    - Schalter "Auch zu Videos und Spielen tanzen".
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -268,6 +271,13 @@ class SettingsDialog(QDialog):
         self._dance_check.setChecked(s.get("dance_to_music"))
         self._dance_check.toggled.connect(pet.change_dance_to_music)
         layout.addWidget(self._dance_check)
+        self._any_sound_check = QCheckBox(tr("settings.dance_any"))
+        self._any_sound_check.setToolTip(tr("settings.dance_any_tip"))
+        self._any_sound_check.setChecked(s.get("dance_to_any_sound"))
+        self._any_sound_check.setEnabled(s.get("dance_to_music"))
+        self._any_sound_check.toggled.connect(pet.change_dance_to_any_sound)
+        self._dance_check.toggled.connect(self._any_sound_check.setEnabled)
+        layout.addWidget(self._any_sound_check)
         self._needs_pause_check = QCheckBox(tr("settings.needs_pause"))
         self._needs_pause_check.setChecked(not s.get("needs_enabled"))
         self._needs_pause_check.setToolTip(tr("settings.needs_pause_tip"))
@@ -852,9 +862,11 @@ class SettingsDialog(QDialog):
         for control in (self._key_edit, self._key_save_btn):
             control.setEnabled(can_store)
         source = secrets_store.source(name)
+        # crypto-contract: allow CC-CMP-001 vergleicht die Herkunft (Name des Speichers), kein Geheimnis
         self._key_clear_btn.setEnabled(can_store and source == secrets_store.SOURCE_STORE)
         if failed:
             self._key_status.setText(tr("settings.api_key_status.failed"))
+        # crypto-contract: allow CC-CMP-001 vergleicht die Herkunft (Name des Speichers), kein Geheimnis
         elif not can_store and source == secrets_store.SOURCE_NONE:
             self._key_status.setText(tr("settings.api_key_unavailable"))
         else:

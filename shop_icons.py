@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  shop_icons
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Shop-Bilder: das Prop eines Artikels, einmal mit dem 3D-Renderer gezeichnet und als PNG zwischengespeichert.
 
   New in v0.9.0:
@@ -89,7 +89,7 @@ class ShopIcons:
     def _prop_image(self, path, item_id):
         try:
             with open(path, "rb") as handle:
-                digest = hashlib.sha1(handle.read())
+                digest = hashlib.sha1(handle.read(), usedforsecurity=False)   # nur Cache-Name
         except OSError as cause:
             report_error(ShopIconError("Das Prop fuer das Shop-Bild ist nicht lesbar.", cause=cause, item=item_id),
                          level=logging.WARNING)

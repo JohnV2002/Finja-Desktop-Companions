@@ -6,8 +6,12 @@
   Project: Finja Desktop Companions
   Module:  pet_dialogue
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Sprechblasen-Texte für Finja -- zweisprachig (Deutsch/Englisch).
+
+  New in v0.10.0:
+    - Sprueche fuers Wangenkneifen (pinch, pinch_end), zum Herz (heart), bei Langeweile (bored),
+      zum neuen Jahr (newyear) und beim Knieumarmen (hug_knees).
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -52,6 +56,12 @@ LINES = {
     "ill": ["Mir geht's nicht gut...", "*hust* Ich glaub ich bin krank..."],
     "tired": ["*gähn*... so müde...", "Ich brauch ein Nickerchen..."],
     "pickup": ["Waaah!", "Hehe~", "Hoppla!", "Hochgehoben! :o", "Wohin geht's? :3"],
+    "pinch": ["Auaaa! Meine Wange!", "Hey! Nicht ziehen! >.<", "Waf mafft du da?!", "Mmmmf!"],
+    "pinch_end": ["Menno... :<", "Das merk ich mir! >:3", "*Wange reib*", "Noch dran? Puh."],
+    "bored": ["*seufz* ... mir ist langweilig.", "Spielst du mit mir?", "Pfff ... nix los hier."],
+    "hug_knees": ["*kuschel*", "Setzt du dich zu mir?", "Hier ist es schön warm ..."],
+    "newyear": ["Frohes neues Jahr {year}! :3", "Willkommen in {year}! Guten Rutsch gehabt?", "{year}! Das wird unser Jahr! <3"],
+    "heart": ["Für dich! <3", "Hab dich lieb :3", "Du bist die beste Person! <3"],
     "thrown": ["Wheee!", "Iiieh!", "Fliegeeen~", "Uaaah!"],
     "land": ["*plop*", "Uff!", "Aua...", "Wieder unten :3"],
     "stream_mode_on": ["Oh, gehen wir live? Ich bin ganz brav, versprochen! :3",
@@ -72,6 +82,12 @@ LINES_EN = {
     "ill": ["I don't feel so good...", "*cough* I think I'm sick..."],
     "tired": ["*yawn*... so sleepy...", "I need a little nap..."],
     "pickup": ["Waaah!", "Hehe~", "Whoops!", "Picked up! :o", "Where are we going? :3"],
+    "pinch": ["Owww! My cheek!", "Hey! No pulling! >.<", "Whaf are you doing?!", "Mmmmf!"],
+    "pinch_end": ["Meanie... :<", "I'll remember that! >:3", "*rubs cheek*", "Still attached? Phew."],
+    "bored": ["*sigh* ... I'm bored.", "Will you play with me?", "Pfff ... nothing going on here."],
+    "hug_knees": ["*snuggles up*", "Will you sit with me?", "It's nice and warm here ..."],
+    "newyear": ["Happy New Year {year}! :3", "Welcome to {year}!", "{year}! This will be our year! <3"],
+    "heart": ["For you! <3", "Love you :3", "You're the best! <3"],
     "thrown": ["Wheee!", "Eeek!", "Flyyying~", "Uaaah!"],
     "land": ["*plop*", "Oof!", "Ow...", "Back down :3"],
     "stream_mode_on": ["Oh, are we going live? I'll be good, promise! :3",

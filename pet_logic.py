@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  pet_logic
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Zustaende und Entscheidungen des Pets: was Finja als Naechstes tut (Idle, Laufen, Klettern, Schlafen).
 
   New in v0.9.0:

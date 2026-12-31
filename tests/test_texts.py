@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_texts
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Oberflaechen-Texte: jeder Schluessel im Code steht in ui.json (de und en), Platzhalter passen zusammen.
 
   New in v0.9.0:

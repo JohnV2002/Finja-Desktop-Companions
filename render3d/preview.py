@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  render3d.preview
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Testfenster fuer Finja in 3D -- ohne Stimme, Omni oder Spielstand.
 
   New in v0.9.0:
@@ -43,6 +43,7 @@ from PySide6.QtGui import QCursor, QPixmap
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
 from exceptions import DependencyUnavailableError, Model3DLoadError, Render3DError, VoiceOutputError, report_error
+from mod_loader import load_mods
 from render3d.finja3d import EXPRESSIONS, GESTURES, Finja3D
 from voice import lipsync
 
@@ -183,8 +184,9 @@ def main(argv):
         wav = args[at + 1] if at + 1 < len(args) else None
         del args[at:at + 2]
     path = args[0] if args else DEFAULT_MODEL
+    figure = None if args else load_mods().character("finja")    # ohne Angabe: Finja mit ihren Mod-Werten
     try:
-        finja = Finja3D(path)
+        finja = Finja3D(path, lid_closed=figure.lid_closed if figure is not None else 1.0)
     except (Model3DLoadError, Render3DError, DependencyUnavailableError) as error:
         report_error(error)
         return 1

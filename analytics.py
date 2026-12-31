@@ -6,8 +6,11 @@
   Project: Finja Desktop Companions
   Module:  analytics
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Freiwillige Diagnose-Daten (wie "Diagnose" im Original-VPet), Standard: aus.
+
+  New in v0.10.0:
+    - Analytics Contract 1.4.0: signierte Pakete (jcomm) statt gemeinsamem Token, ausserhalb des PCs nur https.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -17,10 +20,11 @@
 Freiwillige Diagnose-Daten (wie "Diagnose" im Original-VPet), Standard: aus.
 
 Sendet nur, wenn der Nutzer es in den Einstellungen erlaubt UND ein Analytics-Server eingerichtet ist
-(ANALYTICS_ENDPOINT + ANALYTICS_TOKEN als Umgebungsvariable oder in voice/.env -- nie im Code). Sonst gibt es
-keinen Thread, keine Warteschlange und keinen Netzwerkzugriff.
+(ANALYTICS_ENDPOINT + ANALYTICS_KEY als Umgebungsvariable oder in voice/.env -- nie im Code). Sonst gibt es
+keinen Thread, keine Warteschlange und keinen Netzwerkzugriff. Der Schluessel wird nie gesendet, er unterschreibt
+nur; ein Server ausserhalb dieses PCs braucht https (eigenes Zertifikat: ANALYTICS_CA_FILE).
 
-Was gesendet wird (analytics_sender.py, Analytics Contract 1.0): Start/Ende, CPU- und RAM-Verbrauch und bei
+Was gesendet wird (analytics_sender.py, Analytics Contract 1.4): Start/Ende, CPU- und RAM-Verbrauch und bei
 Fehlern nur der Fehlercode (VPET-xxx), ein anonymer Fingerabdruck und Datei + Zeile im Programm. Keine Texte,
 keine Gespraeche, keine Prompts, keine Pfade, keine persoenlichen Daten.
 
@@ -54,8 +58,8 @@ _status = STATUS_OFF
 
 
 def configured():
-    """Ist ein Server eingerichtet (Endpunkt + Token vorhanden)? Prueft nur, ob die Werte da sind."""
-    return bool(os.environ.get("ANALYTICS_ENDPOINT", "").strip() and os.environ.get("ANALYTICS_TOKEN", "").strip())
+    """Ist ein Server eingerichtet (Endpunkt + Schluessel vorhanden)? Prueft nur, ob die Werte da sind."""
+    return bool(os.environ.get("ANALYTICS_ENDPOINT", "").strip() and os.environ.get("ANALYTICS_KEY", "").strip())
 
 
 def status():

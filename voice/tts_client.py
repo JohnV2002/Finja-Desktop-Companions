@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.tts_client
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Client fuer unseren lokalen qwentts.cpp tts-server (Finja-Stimme, Q4_K_M).
 
   New in v0.9.0:

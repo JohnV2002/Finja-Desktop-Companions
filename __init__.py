@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  __init__
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Project core package.
 
   New in v0.9.0:

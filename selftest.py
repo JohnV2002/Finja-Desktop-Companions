@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  selftest
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Selbsttest der fertigen exe: prueft, ob alles Mitgelieferte da ist und laedt -- ohne Pet-Fenster, ohne Netz.
 
   New in v0.9.0:

@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.omni_capture
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Wiederverwendbare Aktive-Fenster-Capture (Modul fuer omni_service.py).
 
   New in v0.9.0:

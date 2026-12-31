@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  app_info
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Version und Build-Kennung der App (fuer "Ueber", Fehlerberichte und spaetere Update-Pruefungen).
 
   New in v0.9.0:
@@ -43,7 +43,7 @@ import os
 from exceptions import ConfigurationLoadError, report_error
 
 APP_NAME = "Finja Desktop Companions"   # Anzeigename: Fenster, exe, Setup, Startmenue, Datenordner
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 PUBLISHER = "J. Apps"
 WEBSITE = "https://jappshome.de"
 SUPPORT_URL = "https://buymeacoffee.com/J.Apps"

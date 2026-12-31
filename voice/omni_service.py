@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.omni_service
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Finja Omni-Service -- Bildschirm-Beobachtung als Klasse statt Skript.
 
   New in v0.9.0:

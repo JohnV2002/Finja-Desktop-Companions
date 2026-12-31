@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  werkzeuge.uv_inset
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: UV-Inseln im GLB an ihren Raendern ein paar Texel nach innen ruecken (Meshy-Atlas ohne Abstand).
 
   New in v0.9.0:

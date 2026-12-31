@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tools.dependency_guard
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Prueft, ob jedes importierte Fremdpaket in requirements*.txt steht (und umgekehrt).
 
   New in v0.9.0:

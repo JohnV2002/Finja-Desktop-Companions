@@ -4,7 +4,7 @@
 #   Project: Finja Desktop Companions
 #   Module:  .github/workflows/tests.yml
 #   Author:  J. Apps (JohnV2002 / Sodakiller1)
-#   Version: 0.9.0
+#   Version: 0.10.0
 #   Description: Automatische Tests auf Windows in zwei parallelen Jobs (schnelle Tests / 3D mit
 #     Software-OpenGL), Abdeckung beider Jobs an Codecov.
 #   New in v0.9.0: Neu. 3D laeuft ohne GPU ueber Mesa (llvmpipe, OpenGL in Software).
@@ -88,8 +88,9 @@ jobs:
   render:
     name: Tests (3D, Mesa)
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
+      FINJA_TEST_TIMEOUT: "900"
       # Zeichnen in Software ist der teuerste Teil; Pose und Animation laufen trotzdem jedes Bild
       FINJA_TEST_DRAW_EVERY: "10"
     steps:

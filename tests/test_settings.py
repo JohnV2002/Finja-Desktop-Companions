@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_settings
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Standards, Sprache, Name, Hauptbildschirm und das Einstellungsfenster (offscreen, ohne Netz, ohne Platte).
 
   New in v0.9.0:
@@ -47,7 +47,7 @@ from voice import brain
 # -- Standards --
 s = PetSettings()
 want = {"scale": 0.38, "opacity": 0.0, "streamer_mode": False, "render_3d": True, "idle_chatter": True,
-        "dance_to_music": True, "needs_enabled": True, "bubble_seconds": 12.0, "omni_enabled": False,
+        "dance_to_music": True, "dance_to_any_sound": False, "needs_enabled": True, "bubble_seconds": 12.0, "omni_enabled": False,
         "omni_vision_enabled": False, "omni_vlm_backend": "openrouter", "omni_stream_mode": True,
         "omni_auto_detect_obs": True, "omni_lang": "auto", "ui_language": "auto", "monitor": "primary",
         "name": "Finja", "brain_provider": "ollama", "analytics_opt_in": False}
@@ -96,7 +96,7 @@ check("Bildschirm-Name englisch", screen_binding.describe(app.primaryScreen(), 0
 import settings_dialog as D
 
 D.brain.requests.get = lambda *a, **k: (_ for _ in ()).throw(D.brain.requests.exceptions.ConnectionError("aus"))
-for name in ("ANALYTICS_ENDPOINT", "ANALYTICS_TOKEN"):   # kein Server: Analytics darf nie senden
+for name in ("ANALYTICS_ENDPOINT", "ANALYTICS_KEY"):   # kein Server: Analytics darf nie senden
     os.environ.pop(name, None)
 
 

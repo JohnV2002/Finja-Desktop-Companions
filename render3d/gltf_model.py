@@ -6,8 +6,11 @@
   Project: Finja Desktop Companions
   Module:  render3d.gltf_model
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Minimaler GLB-Lader (glTF 2.0, binaer) fuer Finjas Modell.
+
+  New in v0.10.0:
+    - Material: alphaMode "BLEND" (durchsichtig) und KHR_materials_unlit (ohne Licht), z. B. fuer Seifenblasen.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -91,6 +94,8 @@ class Material:
     tex_coord: int
     alpha_mask: bool
     alpha_cutoff: float
+    alpha_blend: bool = False
+    unlit: bool = False   # KHR_materials_unlit: Farbe ohne Licht (Bilder wie die Seifenblase)
 
 
 @dataclass
@@ -346,6 +351,8 @@ def load_glb(path, require_skin=True):
                 name=entry.get("name", ""), base_color=tuple(pbr.get("baseColorFactor", (1, 1, 1, 1))),
                 texture=image, tex_coord=texture.get("texCoord", 0) if texture else 0,
                 alpha_mask=entry.get("alphaMode") == "MASK", alpha_cutoff=float(entry.get("alphaCutoff", 0.5)),
+                alpha_blend=entry.get("alphaMode") == "BLEND",
+                unlit="KHR_materials_unlit" in (entry.get("extensions") or {}),
             ))
         # Nur Grundfarb-Bilder lesen: Rauheit, Normal usw. nutzt der Renderer nicht (Platzhalter haelt die Indizes)
         used = {mat.texture for mat in materials}

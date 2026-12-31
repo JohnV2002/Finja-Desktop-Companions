@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  werkzeuge.prop_slim
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Prop-GLBs fuer den VPet verschlanken: Texturen raus, die der Renderer nicht liest.
 
   New in v0.9.0:

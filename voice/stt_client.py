@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.stt_client
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: STT fuer VPet: CrispASR-Server (higgs-stt Backend) + eigene VAD.
 
   New in v0.9.0:

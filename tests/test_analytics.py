@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_analytics
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Analytics Contract: aus ohne Zustimmung und Server, kein Netz, nur erlaubte Felder, Wiederholung mit gleicher ID.
 
   New in v0.9.0:
@@ -32,6 +32,7 @@ Alles laeuft mit einem Test-Transport; es wird nie wirklich gesendet.
 import _harness as H
 from _harness import check
 
+import base64
 import json
 import os
 import socket
@@ -68,9 +69,9 @@ with open(os.path.join(H.ROOT, "analytics_contract.json"), encoding="utf-8") as 
     contract = json.load(f)
 check("analytics_contract.json: enabled=false", contract["analytics"]["enabled"] is False)
 check("kein Endpunkt im Repo", not contract["analytics"]["endpoint"])
-check("Endpunkt und Token nur ueber Umgebung",
+check("Endpunkt und Schluessel nur ueber Umgebung",
       contract["analytics"]["endpoint_env"] == "ANALYTICS_ENDPOINT"
-      and contract["analytics"]["auth_token_env"] == "ANALYTICS_TOKEN")
+      and contract["analytics"]["auth_key_env"] == "ANALYTICS_KEY" and "auth_token_env" not in contract["analytics"])
 check("keine Quellen, Stacktraces, Prompts, absoluten Pfade",
       not any(contract["error_integration"][k] for k in ("include_source", "include_stacktrace"))
       and not any(contract["privacy"][k] for k in ("allow_personal_data", "allow_secrets", "allow_prompts",
@@ -93,26 +94,36 @@ check("no_server: keine Fehler-Senke angehaengt", analytics._record not in ERROR
 check("Abschalten: off", analytics.apply(False) == analytics.STATUS_OFF)
 
 # -- unsichere Einstellungen bleiben aus --
+KEY = base64.urlsafe_b64encode(b"nur-fuer-den-test-" * 2).decode("ascii")
 cfg, why = AnalyticsConfig.from_environment(H.ROOT, {"ANALYTICS_ENABLED": "1",
                                                      "ANALYTICS_ENDPOINT": "https://user:pw@collector.test"})
 check("Endpunkt mit Zugangsdaten abgelehnt", not cfg.enabled and why)
 cfg, why = AnalyticsConfig.from_environment(H.ROOT, {"ANALYTICS_ENABLED": "1",
                                                      "ANALYTICS_ENDPOINT": "https://collector.test"})
-check("ohne Token aus", not cfg.enabled and why)
+check("ohne Schluessel aus", not cfg.enabled and why)
+for name, extra in (("altes Token zaehlt nicht mehr", {"ANALYTICS_TOKEN": "altes-token"}),
+                    ("zu kurzer Schluessel abgelehnt", {"ANALYTICS_KEY": KEY[:20]})):
+    cfg, why = AnalyticsConfig.from_environment(H.ROOT, {"ANALYTICS_ENABLED": "1",
+                                                         "ANALYTICS_ENDPOINT": "https://collector.test", **extra})
+    check(name, not cfg.enabled and why)
 cfg, why = AnalyticsConfig.from_environment(H.ROOT, {"ANALYTICS_ENABLED": "1", "ANALYTICS_ENDPOINT": "ftp://x.test",
-                                                     "ANALYTICS_TOKEN": "t"})
+                                                     "ANALYTICS_KEY": KEY})
 check("nur http(s)", not cfg.enabled and why)
+cfg, why = AnalyticsConfig.from_environment(H.ROOT, {"ANALYTICS_ENABLED": "1", "ANALYTICS_ENDPOINT": "http://collector.test",
+                                                     "ANALYTICS_KEY": KEY})
+check("http nach draussen abgelehnt", not cfg.enabled and why)
 
 # -- an (nur mit Test-Transport) --
 cfg, why = AnalyticsConfig.from_environment(H.ROOT, {"ANALYTICS_ENABLED": "1", "ANALYTICS_ENDPOINT": "https://collector.test",
-                                                     "ANALYTICS_TOKEN": "test-token"}, version="0.9.0")
-check("mit Endpunkt und Token an", cfg.enabled and why is None, why)
-check("Token nicht in repr", "test-token" not in repr(cfg))
-answers, sent = [503, 200], []
+                                                     "ANALYTICS_KEY": KEY}, version="0.9.0")
+check("mit Endpunkt und Schluessel an", cfg.enabled and why is None, why)
+check("Schluessel nicht in repr", KEY not in repr(cfg) and "nur-fuer-den-test" not in repr(cfg))
+answers, sent, sent_headers = [503, 200], [], []
 
 
 def transport(url, body, headers, timeout):
     sent.append(json.loads(body)["events"])
+    sent_headers.append(headers)
     return answers.pop(0)
 
 
@@ -144,6 +155,10 @@ check("zwei Sendeversuche", len(sent) == 2, len(sent))
 check("Wiederholung mit gleichen IDs",
       len(sent) == 2 and [e["event_id"] for e in sent[0]] == [e["event_id"] for e in sent[1]])
 check("danach leer", on.queued() == 0)
+check("Pakete signiert, kein Token und kein Schluessel im Kopf",
+      all({"Content-Digest", "Signature-Input", "Signature"} <= set(h) and "Authorization" not in h
+          and f'keyid="{contract["project"]["id"]}"' in h["Signature-Input"] and KEY not in str(h) for h in sent_headers))
+check("jeder Versuch neu signiert", len({h["Signature-Input"] for h in sent_headers}) == len(sent_headers) == 2)
 
 bad = dict(event, error=dict(error, affected_file=inside))
 check("absoluter Pfad wird abgelehnt", validate_event(bad))

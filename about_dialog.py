@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  about_dialog
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Fenster "Über": Name, Version + Build-Hash, Herausgeber, Kontakt, Lizenzen und Nennungen.
 
   New in v0.9.0:

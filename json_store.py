@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  json_store
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Atomic JSON writes for VPet settings and saved games.
 
   New in v0.9.0:

@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  make_release
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Release-Ordner bauen: kopiert NUR eine feste Liste von Programmdateien nach dist/<Name>-<Version>/.
 
   New in v0.9.0:

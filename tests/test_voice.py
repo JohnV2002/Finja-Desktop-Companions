@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_voice
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Stimme und Zuhoeren ohne Server: Textaufbereitung, Sprache raten, Backend je Modell, keine Auto-Downloads, neutrale Stimme vorhanden.
 
   New in v0.9.0:

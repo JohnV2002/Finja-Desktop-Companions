@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_ball_intro
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Start-Intro (J. Apps Capsule): Zeitplan als Rechnung und der Ablauf in der App-Logik mit echter Finja3D (Fake-Fenster, Fake-Uhr, kein Pet-Fenster).
 
   New in v0.9.0:

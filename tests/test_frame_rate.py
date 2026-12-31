@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_frame_rate
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Bildrate vs. Logik: feste 30 Schritte/s bei jeder Bildrate, weiche Interpolation, Aufholgrenze, Einstellungen.
 
   New in v0.9.0:

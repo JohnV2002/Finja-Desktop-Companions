@@ -6,8 +6,11 @@
   Project: Finja Desktop Companions
   Module:  pet_settings
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Persistente Einstellungen für Finja -- in finja_settings.json, getrennt vom Spielstand (finja_save.json).
+
+  New in v0.10.0:
+    - newyear_seen: letztes Jahr, das Finja schon mit Feuerwerk begruesst hat.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -60,6 +63,7 @@ DEFAULTS = {
     "throw_speed": 45,       # max. Wurfgeschwindigkeit
     "idle_chatter": True,    # gelegentliches Sprechblasen-Geplapper
     "dance_to_music": True,  # 3D: tanzt, wenn laenger Musik laeuft (liest nur den Ausgabepegel)
+    "dance_to_any_sound": False,  # auch zu YouTube-Videos, Filmen und Spielen tanzen, nicht nur zu Musikprogrammen
     "voice_volume": 0.5,     # Lautstaerke der TTS-Ausgabe (0.0-1.0)
     "bubble_seconds": 12.0,  # wie lange eine Sprechblase sichtbar bleibt
     "voice_vad_threshold": 0.045,  # RMS-Schwelle: ab wann die VAD "Sprache" erkennt
@@ -98,13 +102,14 @@ DEFAULTS = {
     "voice_input_enabled": False,   # Zuhoeren (Mikrofon + Spracherkennung, braucht CrispASR)
     "win_x": None,          # gemerkte Fensterposition
     "win_y": None,
+    "newyear_seen": 0,      # letztes Jahr, zu dem sie schon "Frohes neues Jahr" gewuenscht hat
 }
 
 TYPES = {
     "name": str, "scale": float, "opacity": float, "streamer_mode": bool,
     "always_on_top": bool, "click_through": bool, "needs_enabled": bool,
     "display_mood": str, "tick_seconds": int, "pickup_hold_ms": int,
-    "throw_speed": int, "idle_chatter": bool, "dance_to_music": bool, "voice_volume": float,
+    "throw_speed": int, "idle_chatter": bool, "dance_to_music": bool, "dance_to_any_sound": bool, "voice_volume": float,
     "bubble_seconds": float, "voice_vad_threshold": float, "brain_provider": str,
     "ollama_model": str, "lmstudio_model": str, "openrouter_model": str, "provider_models": dict,
     "persona_prompt": str, "ui_language": str, "debug_mode": bool, "analytics_opt_in": bool,
@@ -114,7 +119,7 @@ TYPES = {
     "character": str, "mods_disabled": list,
     "stage_width": int, "stage_height": int, "monitor": str,
     "voice_output_enabled": bool, "voice_input_enabled": bool,
-    "win_x": int, "win_y": int,
+    "win_x": int, "win_y": int, "newyear_seen": int,
 }
 
 

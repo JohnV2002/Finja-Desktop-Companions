@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.bubble_widget
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Sprechblase fuer VPet -- Qt-Pendant zu finja-omni-test/bubble.py (dort tkinter, dort auch explizit als Stand-in fuer 'was spaeter das VPet macht' ...
 
   New in v0.9.0:

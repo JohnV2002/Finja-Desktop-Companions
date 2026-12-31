@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.omni_log
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Freitext-Debug-Log fuer Omni -- separat von finja_screen.db (die ist strukturiert/durchsuchbar, das hier ist zum Live-Mitlesen "was ist gerade ...
 
   New in v0.9.0:

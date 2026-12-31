@@ -1,0 +1,15 @@
+{
+  "scan_exclude": [],
+  "exceptions": [
+    {
+      "rule": "lan_host",
+      "path": "mods/0000_core/texts/ui.json",
+      "reason": "UI text key for the price of a model that runs on this PC, not a host name."
+    },
+    {
+      "rule": "lan_host",
+      "path": "settings_dialog.py",
+      "reason": "UI text key for the price of a model that runs on this PC, not a host name."
+    }
+  ]
+}

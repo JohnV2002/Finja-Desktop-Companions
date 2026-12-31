@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  autostart
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Autostart mit Windows -- pro Benutzer und pro PC (Run-Schluessel unter HKCU, keine Adminrechte).
 
   New in v0.9.0:
