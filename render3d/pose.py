@@ -6,8 +6,11 @@
   Project: Finja Desktop Companions
   Module:  render3d.pose
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Skelett-Pose fuer Finja: Clips abspielen, ueberblenden, Federn und Blick live rechnen.
+
+  New in v0.10.0:
+    - Der Zeigefinger kann gestreckt bleiben, waehrend die anderen gebeugt sind (zeigen).
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -255,7 +258,7 @@ class Pose:
         self.by_name = {node.name: i for i, node in enumerate(model.nodes)}
         self._build_springs()
         self.fingers = {side: [(self.node("%s.%s.%02d" % (f, side, k + 1)),
-                                FINGER_CURL_DEG.get(f, FINGER_CURL_DEG["default"])[k])
+                                FINGER_CURL_DEG.get(f, FINGER_CURL_DEG["default"])[k], f == "Index")
                                for f in FINGERS for k in range(3) if self.node("%s.%s.%02d" % (f, side, k + 1)) >= 0]
                         for side in ("L", "R")}
         self.root_offset = np.zeros(3)
@@ -326,13 +329,15 @@ class Pose:
             for i in range(len(self.R)):
                 self.R[i] = nlerp(self.R[i], R[i], u)
 
-    def curl_fingers(self, side, amount):
+    def curl_fingers(self, side, amount, point=0.0):
         """Beugt alle Finger einer Hand (side "L"/"R"): 0 = gestreckt (Ruhepose), 1 = Faust.
+        point 0..1 streckt den Zeigefinger wieder (1 = zeigt gerade, egal wie weit die anderen gebeugt sind).
         Nach blend_clips und vor compute_globals aufrufen; ohne Finger-Bones passiert nichts."""
         if amount <= 1e-4:
             return
-        for node, degrees in self.fingers.get(side, ()):
-            q = quat_axis_angle((1.0, 0.0, 0.0), math.radians(degrees) * amount)
+        for node, degrees, index in self.fingers.get(side, ()):
+            bend = amount * (1.0 - point) if index else amount
+            q = quat_axis_angle((1.0, 0.0, 0.0), math.radians(degrees) * bend)
             self.R[node] = quat_mul(self.R[node], q)
 
     # -- Federn --

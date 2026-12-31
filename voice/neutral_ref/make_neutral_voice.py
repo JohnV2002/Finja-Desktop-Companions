@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.neutral_ref.make_neutral_voice
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Neutrale Stimme fuer die fertige exe erzeugen (VoiceDesign -> Klon-Vorlage fuer das Base-Modell).
 
   New in v0.9.0:

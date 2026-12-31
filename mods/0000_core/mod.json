@@ -28,7 +28,7 @@
       "animations/needs.json",
       "animations/fun.json",
       "animations/move.json",
-      "animations/food.json"
+      "animations/food.json", "animations/work.json"
     ],
     "props": [
       "props.json"

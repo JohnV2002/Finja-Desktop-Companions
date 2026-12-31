@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  render3d.props3d
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Props: starre Modelle (Essen, Trinken, Werkzeug), die Finja in der Hand haelt.
 
   New in v0.9.0:

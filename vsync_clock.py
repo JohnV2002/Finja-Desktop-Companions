@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  vsync_clock
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Takt im Gleichschritt mit dem Bildschirm (VSync) fuer die 3D-Figur.
 
   New in v0.9.0:

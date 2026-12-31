@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  screen_binding
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Finja an einen Bildschirm binden.
 
   New in v0.9.0:

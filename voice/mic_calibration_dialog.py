@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.mic_calibration_dialog
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Mini-Kalibrier-Fenster fuer die VAD-Energie-Schwelle (voice_vad_threshold).
 
   New in v0.9.0:

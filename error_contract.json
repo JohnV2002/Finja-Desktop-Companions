@@ -401,6 +401,10 @@
       "reason": "Generated wrapper that carries the original Meshy GLB bytes for offline file-URL playback. It contains model data."
     },
     {
+      "path": "vpet_ref/**",
+      "reason": "Upstream source of VPet-Simulator (LorisYounger), kept only as a local reference. Third-party code, gitignored and never shipped."
+    },
+    {
       "path": "tests/**",
       "reason": "Test scripts, not runtime code: print() is the OK/FAIL test report and failures are signalled by the exit code. The app code under test uses AppError/VPET codes."
     }

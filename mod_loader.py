@@ -6,8 +6,12 @@
   Project: Finja Desktop Companions
   Module:  mod_loader
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Mods: alles, was Finja kann und hat, kommt aus Ordnern unter mods/ -- auch Finja selbst (0000_core).
+
+  New in v0.10.0:
+    - Animationen mit "stage" (Props auf dem Boden), Arbeiten mit "animation".
+    - Figuren mit "lid_closed" (Lidschluss, der bei diesem Modell als "zu" gilt).
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -72,7 +76,8 @@ _LONG_TEXT = ("text", 0, 400)
 SCHEMAS = {
     "characters": {
         "required": {"name": _TEXT, "model": ("glb",)},
-        "optional": {"description": _LONG_TEXT},
+        # lid_closed: so weit gehen die Lider (Shape Key Blink) bei "Augen zu"; 1 = ganz
+        "optional": {"description": _LONG_TEXT, "lid_closed": ("number", 0.5, 1, False)},
     },
     "foods": {
         "required": {
@@ -93,7 +98,8 @@ SCHEMAS = {
             "time": ("number", 1, 24 * 60, True), "bonus": ("number", 0, 100, False),
             "level_limit": ("number", 0, 10_000, True),
         },
-        "optional": {},
+        # animation: laeuft, solange sie daran arbeitet (sonst steht sie nur da)
+        "optional": {"animation": _REF},
     },
     # Props (Essen, Werkzeug): Aufbau und Griff in render3d/props3d.py, Griff geprueft mit props3d.parse_grip.
     "props": {
@@ -103,7 +109,8 @@ SCHEMAS = {
     # Posen/Animationen (Phasen A/B/C): Aufbau in render3d/actions.py, geprueft mit actions.parse.
     "animations": {
         "required": {"phases": ("json",)},
-        "optional": {"name": _TEXT, "facing": ("json",), "look": ("json",), "droop": ("json",), "hold": ("json",)},
+        "optional": {"name": _TEXT, "facing": ("json",), "look": ("json",), "droop": ("json",), "hold": ("json",),
+                     "stage": ("json",)},
     },
     # Oberflaechen-Texte (Menues, Einstellungen, Meldungen): {"id": "menu.feed", "de": "...", "en": "..."}.
     # Felder sind Sprachcodes (beliebig viele); geprueft in _apply. Platzhalter: {name} (ui_text.tr).
@@ -132,6 +139,7 @@ class Character:
     model_path: str                # absolut, innerhalb eines Mod-Ordners
     mod: str
     description: str = ""
+    lid_closed: float = 1.0        # Blink-Gewicht, bei dem die Augen dieses Modells zu sind
 
 
 @dataclass
@@ -179,7 +187,8 @@ class ModRegistry:
 
     @staticmethod
     def _character(entry):
-        return Character(entry["id"], entry["name"], entry["model"], entry["mod"], entry.get("description", ""))
+        return Character(entry["id"], entry["name"], entry["model"], entry["mod"], entry.get("description", ""),
+                         float(entry.get("lid_closed", 1.0)))
 
 
 def load_mods(root=MODS_DIR, disabled=()):
@@ -303,6 +312,8 @@ def _apply(entries, kind, entry, info, base, here, where):
         if missing:
             raise ModLoadError(f"{where}: neuer Eintrag '{entry_id}' braucht noch {missing}.", mod=info.id)
     merged = dict(old) if old is not None else {"id": entry_id}
+    if kind == "characters" and "model" in entry:
+        merged.pop("lid_closed", None)          # gehoert zum alten Modell, nicht zum neuen
     for key, value in entry.items():
         if key != "id":
             merged[key] = _value(value, fields[key], f"{where}.{key}", info, base, here)

@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  build_exe
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Fertige Windows-Version bauen: ein Ordner mit "Finja Desktop Companions.exe", fuer itch.io, Steam und den Installer.
 
   New in v0.9.0:

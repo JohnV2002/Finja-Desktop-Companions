@@ -1,4 +1,4 @@
-# Finja Desktop Companions v0.9.0
+# Finja Desktop Companions v0.10.0
 
 ![Finja Desktop Companions](docs/media/banner.png)
 
@@ -30,18 +30,26 @@ Inspired by and partly ported from [VPet-Simulator](https://github.com/LorisYoun
 ## Features
 
 - **Real-time 3D** with spring hair, blinking, facial expressions and lip sync (OpenGL 3.3).
+- **Lots to do:** ten jobs with their own animations, soap bubbles, cheek pinching, hugging her knees under a blanket,
+  and fireworks at New Year.
 - **Needs and stats** like the original VPet: food, drink, mood, health, work, study and play, a shop with props
   Finja actually holds while eating.
 - **Voice and listening (optional):** local speech output (Qwen3-TTS) and speech recognition (Whisper or
   Higgs-STT). Everything runs on your PC; nothing is sent anywhere.
 - **Brain (optional):** answers from a local model through Ollama (default) or LM Studio, or from OpenRouter
   with your own API key. Keys are stored in the Windows Credential Manager, never in a file.
-- **Screen awareness (optional, off by default):** Text recognition (OCR) runs locally. Scene descriptions
-  are a separate option and are off by default. In stream mode, windows on a block list (messengers,
-  password managers by default) are skipped.
+- **Screen awareness (optional, off by default):** Finja can read the active window locally (OCR) and comment
+  on it. In stream mode, windows on a block list (messengers, password managers by default) are skipped.
 - **Mods:** Finja herself is a mod. Mods are data only (JSON, GLB, PNG), so a mod cannot run code on your PC.
   See [mods/README.md](mods/README.md).
 - **German and English** user interface.
+
+## New in v0.10.0
+
+- Animations for all ten jobs, a door at the start, a cardboard box at the end, bubbles, heart, cheek pinching, New Year.
+- Much smoother transitions, a cleaned-up 3D model, a skirt that falls naturally when she sits.
+- She dances to music apps and music sites only, no longer to every video (can be changed in the settings).
+- Mapo tofu in the shop, new models for sushi and short ribs.
 
 ## Install
 
@@ -59,10 +67,9 @@ fast; without it they fall back to the CPU.
 
 ## Privacy
 
-- Optional diagnostics are off by default and only send data when enabled and a server is configured.
-- If you enable screen awareness and scene descriptions with OpenRouter Vision and configure an API key,
-  Finja sends images of the active window to OpenRouter for processing. Choose local Ollama Vision to
-  process those images on your PC instead.
+- No telemetry. Optional diagnostics are off by default and only send anything if you turn them on and a
+  server is configured.
+- Screen awareness is off by default and works locally.
 - The program itself downloads nothing; only the web Setup downloads models while installing.
 
 ## Run from source

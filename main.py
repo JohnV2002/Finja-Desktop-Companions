@@ -6,8 +6,11 @@
   Project: Finja Desktop Companions
   Module:  main
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Finja Studio: Entwicklerwerkzeug (pygame) zum Zusammensetzen und Ausrichten der 2D-Sprites.
+
+  New in v0.10.0:
+    - Leeres Sprite-Sheet stuerzt nicht mehr ab, sondern meldet VPET-602 und zeigt den Platzhalter.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -205,7 +208,7 @@ class BodyPart:
                     self.sheet_frames.append(scaled_frame)
                 
                 if self.sheet_frames: self.image = self.sheet_frames[0]
-                else: raise Exception("Sprite Sheet Leer!")
+                else: raise ValueError("Sprite Sheet Leer!")   # unten: VPET-602 + Platzhalter
                 
             else:
                 # Einzelbild laden

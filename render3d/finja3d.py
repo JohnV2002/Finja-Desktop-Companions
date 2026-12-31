@@ -6,8 +6,21 @@
   Project: Finja Desktop Companions
   Module:  render3d.finja3d
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Finja in Echtzeit-3D: uebersetzt VPet-Zustaende in Pose, Federn, Blick und ein fertiges Bild.
+
+  New in v0.10.0:
+    - Props einer Animation koennen auf dem Boden stehen ("stage"), nicht nur in der Hand liegen.
+    - Animationen koennen die Augen schliessen ("lids") und den Mund oeffnen ("mouth").
+    - Animationen koennen Finja kleiner machen ("size"): Tuer beim Start, Karton beim Beenden.
+    - Animationen koennen den Mund spitzen ("pucker"), z. B. zum Pusten.
+    - Seitenblick: Animationen drehen mit "eyes" die Augen.
+    - Zwinkern ("lids" je Auge) und mit dem Zeigefinger zeigen ("point").
+    - Rock beim Sitzen: Shape Keys ThighUp<Winkel>_L/_R legen ihn auf die Oberschenkel (thigh_keys.py).
+    - Wange kneifen: Die Wange haengt am Mauszeiger, dehnt sich und flitscht zurueck (cheeks.py).
+    - Geschlossene Augen behalten ihre Wimpern (lid_closed, je Figur).
+    - Weiche Uebergaenge zwischen den Teilen einer Animation, keine zuckenden Arme mehr (smooth_pose.py).
+    - Behoben: Eine laufende Idle-Geste verdrehte waehrend einer Animation die Haende.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -40,8 +53,9 @@ import numpy as np
 from exceptions import Model3DLoadError, Render3DError, report_error
 from render3d.gl_renderer import GlRenderer
 from render3d.gltf_model import load_glb
-from render3d import actions, props3d
-from render3d.pose import Pose, mat3_to_quat, nlerp, quat_axis_angle, quat_between, quat_mul, quat_to_mat3
+from render3d import actions, cheeks, props3d, smooth_pose, thigh_keys
+from render3d.pose import (EYE_DOWN_MAX, EYE_UP_MAX, EYE_YAW_MAX, Pose, mat3_to_quat, nlerp, quat_axis_angle,
+                           quat_between, quat_mul, quat_to_mat3)
 
 VIEW_HEIGHT_M = 1.46      # sichtbare Bildhoehe in Metern (Modell ist 1,40 m inkl. Ohren)
 FEET_MARGIN = 0.015       # Anteil der Bildhoehe unter den Fuessen
@@ -73,6 +87,7 @@ DOUBLE_BLINK_CHANCE = 0.18
 DOUBLE_BLINK_GAP_S = (0.08, 0.16)
 GLANCE_BLINK_CHANCE = 0.35
 LID_DROOP = 0.25          # Oberlid folgt dem Blick nach unten (Anteil am Schluss bei vollem Blick nach unten)
+LID_SHARE_YIELD = 0.3      # Ausdrucks-Keys, die Lider so weit mitbewegen (Sleepy), weichen beim Augenschliessen
 LID_DROOP_PITCH = 0.3     # Augen-Neigung (rad, relativ zum Kopf), ab der der volle Droop erreicht ist
 # Mund (Lippensync) ueber Shape Keys A/I/U/E/O; Gewichte kommen pro Bild von aussen (frame(mouth=...)).
 # Fehlende Keys werden einfach weggelassen.
@@ -108,6 +123,9 @@ EXPRESSIONS = {
     "joy": dict(head=0.08, ears=-0.15, tail=2.2, tail_speed=1.9, lids=0.0, face={JOY_KEY: 1.0, "Excited": 0.4},
                 gestures=None),
     "surprised": dict(head=0.06, ears=-0.25, tail=1.4, tail_speed=1.6, lids=0.0, face={"Surprised": 0.9}, gestures=()),
+    "pinched": dict(head=0.0, ears=0.45, tail=1.8, tail_speed=2.6, lids=0.0, face={"Worried": 1.0, "Sad": 0.5, "Scared": 0.6},
+                    gestures=()),
+    "pout": dict(head=-0.05, ears=0.3, tail=0.7, tail_speed=1.4, lids=0.15, face={"Angry": 0.8}, gestures=()),
 }
 FALL_FACE = {"Surprised": 0.8}   # beim Fallen (und wenn sie hochgehoben wird) -- nach Fall-Gewicht
 EXPRESSION_RATE = 2.5     # wie schnell die Haltung zur neuen Stimmung gleitet (1/s)
@@ -145,7 +163,18 @@ LIMP_LEAN = 0.13        # Seitneigung zum kranken Bein (rad)
 LIMP_STIFF = 0.30       # Knie beugt beim Durchschwingen so viel weniger (rad)
 LIMP_HUNCH = 0.20       # Oberkoerper nach vorn gebeugt (rad), Kopf etwas mit
 FINGER_RATE = 6.0      # wie schnell die Finger ihrem Ziel folgen (1/s)
-ACTION_RATE = 10.0     # Ein-/Ausblenden einer Mod-Animation (play/finish/stop), 1/s
+# Wange kneifen: bis PINCH_MAX_M folgt die Wange dem Zeiger (weich begrenzt), der Kopf gibt ein Stueck nach.
+PINCH_REACH_M = 0.040   # so nah an der Wangenmitte zaehlt ein Griff als "Wange"
+PINCH_MAX_M = 0.060
+PINCH_FREE = 0.55       # bis zu diesem Anteil davon folgt sie genau, danach wird sie immer zaeher
+PINCH_RATE = 30.0       # wie schnell die Wange dem Zeiger folgt (1/s)
+PINCH_PUFF = 0.25       # seitlich gezogen steht sie etwas vom Gesicht ab, statt hineinzurutschen
+PINCH_SNAP = (34.0, 0.2)   # Zurueckflitschen: Eigenfrequenz (rad/s), Daempfung
+PINCH_LEAN = 0.30       # Neigung von Kopf und Oberkoerper zum Zug hin (rad, zusammen)
+PINCH_LEAN_RATE = 9.0
+SIZE_RATE = 8.0         # zurueck zur normalen Groesse, wenn eine Animation mit "size" abgebrochen wird (1/s)
+ACTION_RATE = 10.0     # Ein-/Ausblenden einer Mod-Animation dauert etwa 1/ACTION_RATE (play/finish/stop), 1/s
+ACTION_EASE = 16.0     # dasselbe als Feder: laeuft sanft an, ist nach 0,4 s fertig
 
 _MODE_TARGETS = {
     #         walk  armsdown fall sleep climb
@@ -158,6 +187,7 @@ _MODE_TARGETS = {
 # Handflaeche je Hand (Hand, Mittelfinger-, Zeigefinger-, Kleinfinger-Grundglied): daraus der Griff-Rahmen
 PROP_BONES = {"left": ("LeftHand", "Middle.L.01", "Index.L.01", "Little.L.01"),
               "right": ("RightHand", "Middle.R.01", "Index.R.01", "Little.R.01")}
+PROP_MIN_SCALE = 0.01     # kleinere Props werden nicht gezeichnet
 PROP_MIN_WEIGHT = 0.3     # Props erst zeigen, wenn die Animation so weit eingeblendet ist
 
 _TAILS = [f"Schwanz.{side}.{row}.0{k}" for side in "LR" for row in ("Oben", "Unten") for k in (1, 2, 3)]
@@ -253,8 +283,11 @@ def _lerp_dir(a, b, t):
 class Finja3D:
     """Besitzt Modell, Pose und Renderer. close() gibt die GPU-Ressourcen frei."""
 
-    def __init__(self, glb_path, max_texture=2048, seed=None, animations=None):
+    def __init__(self, glb_path, max_texture=2048, seed=None, animations=None, lid_closed=1.0):
+        self.lid_closed = lid_closed    # Blink-Gewicht fuer "Augen zu"; darueber verschwinden bei Finja die Wimpern
         self.model = load_glb(glb_path)
+        self._thigh_keys = thigh_keys.find(self.model.morph_names())   # Kleidung legt sich beim Sitzen auf die Beine
+        self._cheeks = cheeks.soften(self.model)    # {"L"/"R": Wangenmitte in der Ruhepose}, leer = nicht kneifbar
         self.pose = Pose(self.model)
         self.renderer = GlRenderer(self.model, max_texture=max_texture, eye_layers=EYE_LAYERS)
         self.rng = random.Random(seed)
@@ -282,6 +315,12 @@ class Finja3D:
         self._twitch = None             # (Ohr-Knoten, Startzeit, Richtung)
         self._next_twitch = 3.0
         self._head_px = None
+        self._pinch = None              # (Seite, Griffversatz in px), solange jemand die Wange festhaelt
+        self._pull = {side: np.zeros(3) for side in cheeks.SIDES}        # Dehnung je Wange (m, Ruhepose)
+        self._pull_vel = {side: np.zeros(3) for side in cheeks.SIDES}
+        self._pull_lean = np.zeros(2)   # geglaettet, -1..1: wohin Kopf und Oberkoerper nachgeben
+        self.pinch_strain = 0.0         # Abstand Wange - Zeiger (m), auch ueber PINCH_MAX_M hinaus
+        self._cheek_px = {}             # Seite -> (x, y, zum Betrachter gewandt?) im letzten Bild
         self._gesture = None            # (Name, Start, Dauer)
         self._gesture_side = 1.0
         self._tail_clock = 0.0
@@ -315,13 +354,24 @@ class Finja3D:
         self._tail_rest = {node: self._rest_axis(node) for node, _segment, _name in self._tails}
         self._tail_length = self._tail_lengths()
         self._droop = 0.0
+        self._closing = 0.0             # so weit gehen die Augen gerade zu (Schlaf, Animation, Blinzeln; 0..1)
+        self._eye_lids = (0.0, 0.0)     # so weit schliesst die laufende Animation linkes/rechtes Auge (0..1)
+        self._action_lids = 0.0         # ... das weiter geschlossene von beiden
+        self._action_eyes = None        # Augen-Ziel der laufenden Animation ([zur Seite, hoch], -1..1) oder None
+        self._point = {"L": 0.0, "R": 0.0}     # so weit zeigt der Zeigefinger (geglaettet, 0..1)
+        self._action_pucker = 0.0       # so weit spitzt sie den Mund (0..1, Shape Key U)
+        self._action_mouth = 0.0        # so weit oeffnet sie den Mund (0..1, Shape Key A)
         self._clasp = self._clasp_rig()
         self.animations = dict(animations or {})   # id -> render3d.actions.Animation (aus den Mods)
         self._action = None             # laufende Animation: {"anim", "phase", "t", "finish", "end"}
         self._action_weight = 0.0
+        self._action_speed = 0.0        # wie schnell sich _action_weight gerade aendert
+        self._smoother = smooth_pose.PoseSmoother(self.pose, self.pose.node("Hips"))
+        self._seam = False              # gerade in eine andere Phase gewechselt
         self._prev_action = None        # [Kanalwerte, Gewicht]: die abgeloeste Animation blendet darunter aus
         self.prop_specs = {}            # Prop-id -> (GLB-Pfad, props3d.Grip), aus den Mods (set_props)
         self._loaded_props = {}         # Prop-id -> (PropModel, Handle, Haltematrix, Groesse) oder None (kaputt)
+        self.action_size = 1.0          # "size" der laufenden Animation, multipliziert mit spawn_scale
         self.spawn_scale = 1.0          # Groesse der Figur (1 = normal); fast 0 = gar nicht gezeichnet
         self.free_props = []            # [(Prop-id, 4x4 Prop -> Bodenraum, {Teilname: 4x4 lokal})], siehe set_free_props
         self._palms = self._palm_rig()
@@ -425,10 +475,21 @@ class Finja3D:
                                  for index, part in enumerate(prop.parts)]))
         return out
 
+    def _stage_frame(self, anim):
+        """4x4 Bodenraum der Animation -> Modellraum. Stehende Props folgen der Blickrichtung der Animation,
+        nicht der federnden Drehung der Figur (sonst rutscht der Tisch beim Umdrehen mit). Nach links wird wie
+        bei der Pose alles gespiegelt."""
+        yaw = self.yaw if anim.facing is None else anim.facing * self.direction
+        c, s = math.cos(yaw), math.sin(yaw)
+        floor = np.array(((c, 0, s, 0), (0, 1, 0, 0), (-s, 0, c, 0), (0, 0, 0, 1.0)))
+        mirror = np.diag((float(self.direction), 1.0, 1.0, 1.0))
+        return np.linalg.inv(self.model_matrix()) @ self._tilt() @ floor @ mirror
+
     def _held_props(self):
-        """[(Handle, [(Teil, 4x4 Teil -> Modellraum)])] fuer die Props der laufenden Animation."""
+        """[(Handle, [(Teil, 4x4 Teil -> Modellraum)])] fuer die Props der laufenden Animation (in der Hand
+        und auf dem Boden)."""
         act = self._action
-        if act is None or act["end"] or self._action_weight < PROP_MIN_WEIGHT or not act["anim"].hold:
+        if act is None or act["end"] or self._action_weight < PROP_MIN_WEIGHT or not act["anim"].props:
             return []
         anim = act["anim"]
         phase = anim.phases[act["phase"]]
@@ -442,18 +503,31 @@ class Finja3D:
             return None if entry is None else globals_[entry[0]] @ entry[1]
 
         out = []
-        for side, ref in anim.hold.items():
+        floor = self._stage_frame(anim) if anim.stage else None
+        for side, ref in anim.props.items():
+            on_stage = side in anim.stage
             loaded = self._prop(act.get("item") if ref == actions.ITEM else ref)
-            frame = palm(side)
-            if loaded is None or frame is None or values.get((side, "", "show"), (1.0,))[0] < 0.5:
+            frame = floor if on_stage else palm(side)
+            size = float(values.get((side, "", "scale"), (1.0,))[0])
+            if (loaded is None or frame is None or size < PROP_MIN_SCALE
+                    or values.get((side, "", "show"), (1.0,))[0] < 0.5):
                 continue
             prop, handle, hold, scale = loaded
+            if on_stage:
+                hold = np.eye(4)            # steht am Ursprung des Bodenraums, move/turn stellen es hin
             adjust = np.eye(4)
             turn = values.get((side, "", "turn"))
+            if size != 1.0 or (on_stage and turn is not None):
+                # Stehende Props drehen und wachsen um ihren Ursprung (Standflaeche), gehaltene um ihre Mitte.
+                pivot = np.zeros(3) if on_stage else (hold @ np.append((prop.low + prop.high) / 2, 1.0))[:3]
+                spin = props3d.euler_matrix(turn) if on_stage and turn is not None else np.eye(3)
+                adjust = props3d.affine(translation=pivot) @ props3d.affine(spin * size) \
+                    @ props3d.affine(translation=-pivot)
+                turn = None if on_stage else turn
             if turn is not None:
                 centre = hold @ np.append((prop.low + prop.high) / 2, 1.0)
                 adjust = props3d.affine(translation=centre[:3]) @ props3d.affine(props3d.euler_matrix(turn)) \
-                    @ props3d.affine(translation=-centre[:3])
+                    @ props3d.affine(translation=-centre[:3]) @ adjust
             move = values.get((side, "", "move"))
             if move is not None:
                 adjust = props3d.affine(translation=move) @ adjust
@@ -548,7 +622,7 @@ class Finja3D:
         """Modell -> Bild (ohne Projektion). scaled=False: nur die Drehung (Blick, Federn)."""
         cy, sy = math.cos(self.yaw), math.sin(self.yaw)
         ry = np.array(((cy, 0, sy, 0), (0, 1, 0, 0), (-sy, 0, cy, 0), (0, 0, 0, 1)))
-        size = max(self.spawn_scale, SPAWN_MIN_SCALE) if scaled else 1.0
+        size = max(self.spawn_scale * self.action_size, SPAWN_MIN_SCALE) if scaled else 1.0
         return self._tilt() @ ry @ np.diag((size, size, size, 1.0))
 
     @staticmethod
@@ -592,18 +666,21 @@ class Finja3D:
         targets = _MODE_TARGETS[mode]   # laeuft unter einer Animation weiter: Ein-/Ausblenden ohne T-Pose
         self.weights = [_approach(w, t, 8.0, dt) for w, t in zip(self.weights, targets)]
         self._advance_action(dt)
+        self._advance_size(dt)
         self.limp = _approach(self.limp, self._limp_target, LIMP_RATE, dt)
         self.run = _approach(self.run, self._run_target, RUN_BLEND_RATE, dt)
         self._advance_walk(dt, mode, screen_delta, ppm)
         model = self.model_matrix()
         turn = self.model_matrix(scaled=False)
         self._build_pose(dt)
+        self._pinch_lean(dt)
         self._look(dt, cursor, turn, width, height, ppm)
         offset = turn[:3, :3].T @ np.array((screen_delta[0] / ppm, -screen_delta[1] / ppm, 0.0))
         self.pose.root_offset = self.pose.root_offset + offset
         self.pose.simulate_springs(dt)
         self._ear_pose()
         self._ear_twitch()
+        self._advance_pinch(dt, cursor, model, width, height, ppm)
         self._update_face(dt, mouth or {})
         self.lids = self._lids()
         joints = self.pose.joint_matrices()
@@ -614,7 +691,8 @@ class Finja3D:
         visible = self.spawn_scale >= SPAWN_MIN_SCALE
         props = (self._held_props() if visible else []) + self._free_props(model)
         image = self.renderer.render(px_w, px_h, joints, model, (x0 - sx, x1 - sx, y0 + sy, y1 + sy),
-                                     morphs=self._face_morphs(), props=props, draw_model=visible)
+                                     morphs=self._face_morphs(), props=props,
+                                     draw_model=self.spawn_scale * self.action_size >= SPAWN_MIN_SCALE)
         image.setDevicePixelRatio(dpr)
         return image
 
@@ -650,11 +728,19 @@ class Finja3D:
                 layers.append((self.run_clip, self.run_phase, walk * run))
         params, clip_layer = self._action_sample()
         w_action = self._action_weight
+        self._eye_lids = tuple(_clamp(float(v), 0.0, 1.0) * w_action for v in params.get(("lids",), (0.0, 0.0)))
+        self._action_lids = max(self._eye_lids)
+        self._action_eyes = params.get(("eyes",))
+        self._action_mouth = _clamp(float(params.get(("mouth",), (0.0,))[0]), 0.0, 1.0) * w_action
+        self._action_pucker = _clamp(float(params.get(("pucker",), (0.0,))[0]), 0.0, 1.0) * w_action
         if clip_layer is not None:
             layers = [(c, ct, cw * (1.0 - w_action)) for c, ct, cw in layers] + [clip_layer + (w_action,)]
         pose.blend_clips(layers)
         alive = arms_down * (1.0 - sleep)
         gesture, envelope = self._gesture_state(alive)
+        if gesture != "wedeln":
+            # Eine laufende Idle-Geste weicht der Animation: sonst verdreht sie darunter Arme und Haende.
+            envelope *= 1.0 - max(w_action, self._prev_action[1] if self._prev_action is not None else 0.0)
         clasp = envelope * alive if gesture == "haende_vorn" and self._clasp else 0.0
         for side in ("L", "R"):
             target = self._finger_target(side)
@@ -662,7 +748,9 @@ class Finja3D:
             if ("fingers",) in params:
                 target += (params[("fingers",)][0 if side == "L" else 1] - target) * w_action
             self.fingers[side] = _approach(self.fingers[side], target, FINGER_RATE, dt)
-            pose.curl_fingers(side, self.fingers[side])
+            pointing = params.get(("point",), (0.0, 0.0))[0 if side == "L" else 1] * w_action
+            self._point[side] = _approach(self._point[side], _clamp(float(pointing), 0.0, 1.0), FINGER_RATE, dt)
+            pose.curl_fingers(side, self.fingers[side], self._point[side])
         pose.compute_globals()
 
         def turn(name, axis, angle):
@@ -710,9 +798,15 @@ class Finja3D:
             if abs(angle) > 1e-5:
                 pose.rotate_world(node, quat_axis_angle(_Y, angle))
         if self._prev_action is not None:
-            self._apply_action(*self._prev_action)
+            self._apply_action(*self._prev_action[:2])
         if params and w_action > 1e-3:
             self._apply_action(params, w_action)
+        # Alle Teile der Animation: was erst die naechste Phase bewegt, muss an der Naht schon bekannt sein.
+        layers = [phase.tracks for phase in self._action["anim"].phases.values()] if self._action is not None else []
+        layers += [self._prev_action[0]] if self._prev_action is not None else []
+        moved = {pose.node(ch[1]) for layer in layers for ch in layer if ch[0] in ("turn", "aim")}
+        self._smoother.step(moved - {-1}, dt, self._seam)
+        self._seam = False
         if self._tails:
             self._hang_tails(dt)
 
@@ -776,21 +870,26 @@ class Finja3D:
     def has_animation(self, anim_id):
         return anim_id in self.animations
 
+    def animation_props(self, anim_id):
+        """Feste Prop-ids einer Animation (ohne "$item"); leer, wenn es sie nicht gibt oder sie keine braucht."""
+        anim = self.animations.get(anim_id)
+        return [ref for ref in anim.props.values() if ref != actions.ITEM] if anim is not None else []
+
     def play(self, anim_id, item=None):
         """Startet eine Animation: A einmal, dann B als Schleife (bis finish), ohne B haelt sie das Ende von A.
         item = Prop-id fuer "$item" in "hold" (z. B. das gekaufte Essen)."""
         anim = self.animations.get(anim_id)
         if anim is None:
             return False
-        for ref in anim.hold.values():          # jetzt laden, nicht mitten in der Bewegung
+        for ref in anim.props.values():         # jetzt laden, nicht mitten in der Bewegung
             self._prop(item if ref == actions.ITEM else ref)
         first = next(p for p in actions.PHASES if p in anim.phases)
         if self._action is not None and self._action_weight > 0.02:
             # Laeuft noch eine: ihre aktuelle Pose festhalten und weich ausblenden, statt hart umzuspringen.
             params, _clip = self._action_sample()
-            self._prev_action = [params, self._action_weight] if params else None
-            self._action_weight = 0.0
-        self._action = {"anim": anim, "phase": first, "t": 0.0, "finish": False, "end": False, "item": item}
+            self._prev_action = [params, self._action_weight, 0.0] if params else None
+            self._action_weight = self._action_speed = 0.0
+        self._action = {"anim": anim, "phase": first, "t": 0.0, "finish": False, "end": False, "cut": False, "item": item}
         return True
 
     def finish(self, anim_id=None):
@@ -809,7 +908,7 @@ class Finja3D:
     def stop(self):
         """Sofort ausblenden (z. B. wenn sie mitten im Flug gegriffen wird)."""
         if self._action is not None:
-            self._action["end"] = True
+            self._action["end"] = self._action["cut"] = True
 
     def phase_seconds(self, anim_id, phase):
         """Laenge einer Phase (s) oder None, wenn die Animation sie nicht hat."""
@@ -829,6 +928,11 @@ class Finja3D:
         """id der laufenden Animation oder None."""
         return self._action["anim"].id if self._action is not None else None
 
+    @property
+    def phase(self):
+        """Phase der laufenden Animation ("A", "B", "C") oder None."""
+        return self._action["phase"] if self._action is not None else None
+
     def _action_anim(self):
         act = self._action
         return act["anim"] if act is not None and not act["end"] else None
@@ -841,10 +945,15 @@ class Finja3D:
 
     def _enter_phase(self, name):
         self._action["phase"], self._action["t"] = name, 0.0
+        self._seam = True
+
+    def _fade_action(self, target, dt):
+        """Animation weich ein- oder ausblenden: sanfter Anlauf statt eines Rucks im ersten Bild."""
+        self._action_weight, self._action_speed = _spring(self._action_weight, self._action_speed, target, ACTION_EASE, dt)
 
     def _advance_action(self, dt):
         if self._prev_action is not None:
-            self._prev_action[1] = _approach(self._prev_action[1], 0.0, ACTION_RATE, dt)
+            self._prev_action[1:] = _spring(*self._prev_action[1:], 0.0, ACTION_EASE, dt)
             if self._prev_action[1] < 0.01:
                 self._prev_action = None
         act = self._action
@@ -852,11 +961,11 @@ class Finja3D:
             return
         anim = act["anim"]
         if act["end"]:
-            self._action_weight = _approach(self._action_weight, 0.0, ACTION_RATE, dt)
+            self._fade_action(0.0, dt)
             if self._action_weight < 0.01:
-                self._action, self._action_weight = None, 0.0
+                self._action, self._action_weight, self._action_speed = None, 0.0, 0.0
             return
-        self._action_weight = _approach(self._action_weight, 1.0, ACTION_RATE, dt)
+        self._fade_action(1.0, dt)
         phase = anim.phases[act["phase"]]
         act["t"] += dt
         if phase.loop and not (act["finish"] and act["phase"] == "B"):
@@ -870,6 +979,17 @@ class Finja3D:
         elif act["phase"] == "C" or act["finish"]:
             act["end"] = True
             act["t"] = self._phase_length(phase)     # letzte Pose halten, waehrend sie ausblendet
+
+    def _advance_size(self, dt):
+        """Groesse der Figur aus "size". Gilt sofort (kein Einblenden) und haelt nach C den letzten Wert, bis die
+        Animation weg ist: sonst waere Finja vor der Tuer bzw. nach dem Karton kurz in voller Groesse zu sehen."""
+        act = self._action
+        phase = act["anim"].phases[act["phase"]] if act is not None and not act["cut"] else None
+        track = phase.tracks.get(("size",)) if phase is not None else None
+        if track is None:
+            self.action_size = _approach(self.action_size, 1.0, SIZE_RATE, dt)
+        else:
+            self.action_size = actions.sample_size(track, act["t"], self._phase_length(phase), phase.loop)
 
     def _action_sample(self):
         """(Kanalwerte, Clip-Ebene oder None) der laufenden Animation zur aktuellen Zeit."""
@@ -1088,6 +1208,11 @@ class Finja3D:
         head_yaw = _clamp(yaw * 0.75, -0.7, 0.7) * w
         head_pitch = _clamp(pitch * 0.75 + self.expr["head"], -0.45, 0.45) * w
         eye_yaw, eye_pitch = (yaw * w - head_yaw), (pitch * w - head_pitch)
+        if self._action_eyes is not None:
+            side, up = (_clamp(float(v), -1.0, 1.0) for v in self._action_eyes)
+            goal = (side * EYE_YAW_MAX, up * (EYE_UP_MAX if up > 0 else EYE_DOWN_MAX))
+            now = (_clamp(eye_yaw, -EYE_YAW_MAX, EYE_YAW_MAX), _clamp(eye_pitch, -EYE_DOWN_MAX, EYE_UP_MAX))
+            eye_yaw, eye_pitch = (a + (b - a) * self._action_weight for a, b in zip(now, goal))
         if self.weights[3] > 0.5:  # schlaeft: Augen nach unten
             eye_yaw, eye_pitch = 0.0, -1.0
         for axis, goal in enumerate((head_yaw, head_pitch)):   # Kopf: weicher Anlauf statt Ruck
@@ -1130,16 +1255,21 @@ class Finja3D:
         return 0.0
 
     def _lids(self):
-        """Blink-Key-Gewicht beider Augen: Schlaf, Blick nach unten und Blinzeln zusammen, abzueglich dessen,
+        """Blink-Key-Gewicht beider Augen: Schlaf, Blick nach unten, Animation und Blinzeln, abzueglich dessen,
         was Ausdrucks-Keys (Joy, Sleepy ...) schon selbst schliessen -- zusammen nie mehr als ganz zu."""
         sleep = _clamp((self.weights[3] - 0.15) / 0.6, 0.0, 1.0)
         sleep = sleep * sleep * (3 - 2 * sleep)
         droop = LID_DROOP * _clamp(-self.eyes[1] / LID_DROOP_PITCH, 0.0, 1.0)
         base = max(sleep, droop, self.expr["lids"] * (1.0 - sleep))
+        left, right = self._eye_lids
+        blink = self._blink_amount() * (1.0 - min(1.0, 2.0 * abs(left - right)))    # nicht ins Zwinkern blinzeln
+        self._closing = max(sleep, self._action_lids, blink)
         cover = self._lid_cover(self._face_weights())
-        wanted = 1.0 - (1.0 - max(base, cover)) * (1.0 - self._blink_amount())
-        closed = max(0.0, wanted - cover)
-        return (closed, closed)
+        closed = []
+        for eye in self._eye_lids:
+            wanted = 1.0 - (1.0 - max(base, eye, cover)) * (1.0 - blink)
+            closed.append(max(0.0, min(wanted, self.lid_closed) - cover))
+        return tuple(closed)
 
     def _lid_cover(self, face):
         """Wie weit die Ausdrucks-Keys die Lider schon schliessen (0..1)."""
@@ -1180,7 +1310,93 @@ class Finja3D:
         if self.weights[3] < 0.5 and self._gesture is None:
             self.start_gesture("wedeln", duration + 0.6)
 
+    # -- Wange kneifen --
+    def cheek_at(self, x, y, height):
+        """Welche Wange ("L"/"R", Finjas Seite) liegt an diesem Bildpunkt (px, wie im letzten Bild)? Sonst None."""
+        best, reach = None, PINCH_REACH_M * self.pixels_per_meter(height)
+        for side, (px, py, visible) in self._cheek_px.items():
+            dist = math.hypot(x - px, y - py)
+            if visible and dist <= reach:
+                best, reach = side, dist
+        return best
+
+    def pinch(self, side, x, y):
+        """Wange festhalten. (x, y) = Griffpunkt im Bild; ab jetzt folgt sie dem cursor aus frame()."""
+        if side not in self._cheek_px:
+            return False
+        px, py, _visible = self._cheek_px[side]
+        self._pinch = (side, (x - px, y - py))
+        self.pinch_strain = 0.0
+        return True
+
+    def release_pinch(self):
+        """Loslassen: Die Wange flitscht zurueck und wackelt nach."""
+        self._pinch = None
+        self.pinch_strain = 0.0
+
+    @property
+    def pinched(self):
+        """Die gerade festgehaltene Wange ("L"/"R") oder None."""
+        return self._pinch[0] if self._pinch is not None else None
+
+    def _advance_pinch(self, dt, cursor, model, width, height, ppm):
+        if not self._cheeks:
+            return
+        head = self._idx["Head"]
+        skin = self.pose.globals[head] @ np.linalg.inv(self.pose.rest_globals[head])
+        turned = skin[:3, :3] / np.linalg.norm(skin[:3, :3], axis=0)
+        for side, centre in self._cheeks.items():
+            out = _unit((0.6 if side == "L" else -0.6, 0.0, 0.8))      # von der Wange nach aussen
+            x, y = self._project((skin @ np.append(centre, 1.0))[:3], model, width, height)
+            self._cheek_px[side] = (x, y, bool((model[:3, :3] @ turned @ out)[2] > 0.15 * np.linalg.norm(model[:3, 0])))
+            if self._pinch is None or self._pinch[0] != side:
+                self._snap_back(side, dt)
+                continue
+            if cursor is None:
+                continue
+            grab = self._pinch[1]
+            want = np.array((cursor[0] - grab[0] - x, -(cursor[1] - grab[1] - y), 0.0)) / ppm
+            self.pinch_strain = float(np.linalg.norm(want))
+            free = PINCH_FREE * PINCH_MAX_M
+            if self.pinch_strain > free:
+                rest = PINCH_MAX_M - free
+                want *= (free + rest * math.tanh((self.pinch_strain - free) / rest)) / self.pinch_strain
+            pull = turned.T @ (model[:3, :3].T @ want)
+            pull += out * max(0.0, PINCH_PUFF * float(np.linalg.norm(want)) - float(pull @ out))
+            old = self._pull[side]
+            self._pull[side] = _approach(old, pull, PINCH_RATE, dt)
+            self._pull_vel[side] = np.zeros(3)
+
+    def _snap_back(self, side, dt):
+        """Gedaempfte Schwingung zurueck auf 0 (in kleinen Schritten, stabil auch bei wenigen Bildern/s)."""
+        pull, speed = self._pull[side], self._pull_vel[side]
+        if max(np.abs(pull).max(), np.abs(speed).max() / PINCH_SNAP[0]) < 1e-5:
+            self._pull[side], self._pull_vel[side] = np.zeros(3), np.zeros(3)
+            return
+        omega, damping = PINCH_SNAP
+        steps = max(1, math.ceil(dt * 240))
+        for _ in range(steps):
+            speed = speed - (omega * omega * pull + 2 * damping * omega * speed) * dt / steps
+            pull = pull + speed * dt / steps
+        self._pull[side], self._pull_vel[side] = pull, speed
+
+    def _pinch_lean(self, dt):
+        """Kopf und Oberkoerper geben zum Zug hin nach."""
+        goal = np.zeros(2)
+        if self._pinch is not None:
+            goal = np.clip(self._pull[self._pinch[0]][:2] / PINCH_MAX_M, -1.0, 1.0)
+        self._pull_lean = _approach(self._pull_lean, goal, PINCH_LEAN_RATE, dt)
+        across, up = self._pull_lean * PINCH_LEAN
+        if abs(across) + abs(up) < 1e-4:
+            return
+        for name, axis, angle in (("Spine02", _Z, -0.35 * across), ("neck", _Z, -0.35 * across),
+                                  ("Head", _Z, -0.3 * across), ("Head", _Y, 0.5 * across), ("Head", _X, -0.5 * up)):
+            if self._idx[name] >= 0:
+                self.pose.rotate_world(self._idx[name], quat_axis_angle(axis, angle))
+
     def _expression(self):
+        if self._pinch is not None:
+            return EXPRESSIONS["pinched"]
         if self._reaction is not None and self.time < self._reaction[1]:
             return EXPRESSIONS[self._reaction[0]]
         self._reaction = None
@@ -1188,6 +1404,10 @@ class Finja3D:
 
     def _update_face(self, dt, mouth):
         sleep = _clamp(self.weights[3], 0.0, 1.0)
+        if self._action_mouth > 1e-3:
+            mouth = {**mouth, "A": max(float(mouth.get("A", 0.0)), self._action_mouth)}
+        if self._action_pucker > 1e-3:
+            mouth = {**mouth, "U": max(float(mouth.get("U", 0.0)), self._action_pucker)}
         talking = sum(_clamp(float(v), 0.0, 1.0) for v in mouth.values()) * (1.0 - sleep) > TALK_THRESHOLD
         self._talk = _approach(self._talk, 1.0 if talking else 0.0, TALK_ON_RATE if talking else TALK_OFF_RATE, dt)
         for key in self._mouth_keys:
@@ -1198,7 +1418,7 @@ class Finja3D:
             else:
                 self.mouth.pop(key, None)
         expression = self._expression()
-        rate = REACTION_RATE if self._reaction is not None else EXPRESSION_RATE
+        rate = REACTION_RATE if self._reaction is not None or self._pinch is not None else EXPRESSION_RATE
         for name in self.expr:
             self.expr[name] = _approach(self.expr[name], expression[name], rate, dt)
         wanted = {k: w * (1.0 - sleep) for k, w in expression["face"].items() if k in self._keys}
@@ -1216,13 +1436,16 @@ class Finja3D:
                 self.face.pop(key, None)
 
     def _face_weights(self):
-        """Gesichts-Keys der Stimmung, wie sie gerendert werden (Joy weich, mund-oeffnende beim Sprechen weg)."""
+        """Gesichts-Keys der Stimmung, wie sie gerendert werden (Joy weich, mund-oeffnende beim Sprechen weg).
+        Sleepy und Blink zusammen schliessen die Augen nicht sauber: Beim Zugehen uebernimmt Blink allein."""
         weights = {}
         for key, value in self.face.items():
             if key == JOY_KEY:
                 value = value * value * (3 - 2 * value)
             if key in self._mouth_open:
                 value *= 1.0 - self._talk
+            if key != JOY_KEY and self._lid_share.get(key, 0.0) > LID_SHARE_YIELD:
+                value *= 1.0 - self._closing
             weights[key] = value
         return weights
 
@@ -1230,6 +1453,14 @@ class Finja3D:
         morphs = self._face_weights()
         morphs.update(self._lid_morphs())
         morphs.update(self.mouth)
+        for side in self._cheeks:
+            for axis, amount in enumerate(self._pull[side] / cheeks.PULL_UNIT_M):
+                if abs(amount) > 1e-4:
+                    morphs[cheeks.key(side, axis)] = float(amount)
+        for side, keys in self._thigh_keys.items():
+            bones = [self.pose.node(name) for name in ("Hips", *thigh_keys.BONES[side])]
+            if min(bones) >= 0:
+                morphs.update(thigh_keys.weights(keys, thigh_keys.angle(self.pose, *bones)))
         return morphs
 
     def _ear_pose(self):

@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  loading_screen
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Ladebildschirm beim Start: zeigt, was gerade geladen wird (Mods, 3D-Modell, Requisiten, Shop-Bilder).
 
   New in v0.9.0:

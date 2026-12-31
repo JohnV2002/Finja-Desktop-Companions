@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  ui_text
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Oberflaechen-Texte aus den Mods: tr("menu.feed") statt fester Strings im Code.
 
   New in v0.9.0:

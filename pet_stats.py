@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  pet_stats
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Stat-Engine für Finja -- 1:1 nachgebaut aus dem Original-VPet.
 
   New in v0.9.0:

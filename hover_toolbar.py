@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  hover_toolbar
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Hover-Toolbar -- Pendant zur ToolBar.xaml.cs im Original-VPet-Simulator (vpet_ref/VPet-Simulator.Core/Display/ToolBar.xaml.cs): erscheint beim ...
 
   New in v0.9.0:

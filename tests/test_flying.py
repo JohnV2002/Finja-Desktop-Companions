@@ -6,12 +6,14 @@
   Project: Finja Desktop Companions
   Module:  tests.test_flying
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Physik mit echter Finja3D (Fake-Fenster, Echtzeit): Abflug von der Wand und Landung, Greifen im Flug, Decke entlang hangeln, Hervorlugen am Rand ...
+
+  New in v0.10.0:
+    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
-    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
 ----------------------------------------------------------------------
 

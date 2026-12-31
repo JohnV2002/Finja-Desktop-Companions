@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  exceptions
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Structured errors used locally by VPet Selfmade.
 
   New in v0.9.0:

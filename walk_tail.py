@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  walk_tail
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Layer for Finja's two authored tails, drawn behind the moving sprite.
 
   New in v0.9.0:

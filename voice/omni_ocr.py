@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.omni_ocr
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Wiederverwendbarer OCR-Reader (latin5fast) -- Ebene 1 der Omni-Pipeline.
 
   New in v0.9.0:

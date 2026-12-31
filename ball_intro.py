@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  ball_intro
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Easter Egg beim Start: "Finja, dein Auftritt!" -- die J. Apps Capsule (ein Ball) fliegt vom Bildschirmrand herein, springt auf, wackelt, klappt auf ...
 
   New in v0.9.0:

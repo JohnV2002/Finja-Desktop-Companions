@@ -4,7 +4,7 @@
 #   Project: Finja Desktop Companions
 #   Module:  .gitignore
 #   Author:  J. Apps (JohnV2002 / Sodakiller1)
-#   Version: 0.9.0
+#   Version: 0.10.0
 #   Description: Was nie in Git landet: private Teile, Nutzerdaten, Build-Ausgaben, Arbeitsdateien.
 #   New in v0.9.0: Private Dateien ueber allgemeine Muster statt Namen; interne Planungsdateien und
 #                  Arbeitsordner ausgeschlossen. LIVE_TEST.md bleibt lokal (nennt private Provider).

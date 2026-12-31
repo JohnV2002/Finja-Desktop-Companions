@@ -6,8 +6,28 @@
   Project: Finja Desktop Companions
   Module:  vpet_app
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Hauptprogramm: das Pet-Fenster mit Bewegung, Physik, Szenen, Menues, Stimme und 3D-Darstellung.
+
+  New in v0.10.0:
+    - Arbeiten mit "animation": Finja sitzt so lange am Schreibtisch (Texten, Bugs fixen, Streamen, Forschen, Lernen, Kalligraphie),
+      beim Malen lernen steht sie an der Staffelei, beim Bildschirm putzen wischt sie
+      Pfotenabdruecke von der Scheibe, beim Seilspringen kreist ein Seil um ihre Haende
+      und beim Zocken sitzt sie mit Kuscheldecke im Sitzsack.
+    - Neue Idle-Geste: Seifenblasen pusten.
+    - Wange kneifen: auf ihre Wange druecken und ziehen.
+    - Langeweile: Kuemmert sich laenger niemand um sie, seufzt sie und kickt ein Steinchen weg.
+    - Umschauen: Beim Herumstehen haelt sie manchmal Ausschau, vor allem gelangweilt.
+    - Herz: Ist sie gluecklich, malt sie manchmal ein Herz in die Luft und zwinkert (auch beim Streicheln).
+    - Neujahr: Um Mitternacht (oder beim ersten Start im Januar) feiert sie mit Wunderkerze und Feuerwerk.
+    - Ernst reden: Beim Sprechen verschraenkt sie manchmal die Arme und schaut skeptisch.
+    - Hinsetzen und Hocken neu: Fuesse bleiben im Bild, der Rock legt sich auf die Beine.
+    - Weichere Animationen: keine zuckenden Arme, sanfte Uebergaenge. Behoben: Fehlermeldung beim Start.
+    - Seifenblasen: Stab wird eingetunkt, beides liegt richtig in der Hand. Gaehnen mit Mund, Schwamm statt Handschuh.
+    - Tanzen nur noch zu Musik, nicht mehr zu YouTube-Videos, Filmen und Spielen (einstellbar).
+    - Finjas Modell: saubere Streifen an Kragen und Aermeln, keine Dellen in den Aermeln, Scheitel und Haar ausgebessert.
+    - Knie umarmen: Manchmal kuschelt sie sich mit angezogenen Knien in eine Decke, vor allem traurig oder muede.
+    - Start: Finja kommt durch eine Tuer. Beenden: Neben ihr klappt ein Karton auf, und sie springt hinein.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
@@ -31,6 +51,7 @@ Hauptprogramm: das Pet-Fenster mit Bewegung, Physik, Szenen, Menues, Stimme und 
 import sys
 import os
 import math
+import datetime
 import json
 import logging
 import random
@@ -335,19 +356,32 @@ LIMP_ILL, LIMP_POOR = 1.0, 0.55   # wie stark sie humpelt: krank / schlechter Zu
 LIMP_SLOW = 0.45             # so viel langsamer laeuft sie bei vollem Humpeln
 # Mod-Animationen ohne eigene Bewegung ("Szenen": A, B eine Weile, C). Alle nur in 3D, ohne 3D bleibt alles wie bisher.
 STARTUP_ANIMATION, SHUTDOWN_ANIMATION, SLEEP_ANIMATION = "startup", "shutdown", "sleep"
+STARTUP_DOOR_ANIMATION = "startup_door"   # normaler Start: sie kommt durch eine Tuer ("startup" gehoert zum Ball-Intro)
 STARTUP_WAVE_S = 1.8         # so lange winkt sie beim Start
-SHUTDOWN_WAVE_S = 1.3        # ... und beim Beenden, bevor sie sich verbeugt und das Fenster zugeht
+STARTUP_DOOR_WAVE_S = 1.3    # ... und nachdem sie aus der Tuer gehuepft ist
+SHUTDOWN_WAVE_S = 0.9        # ... und beim Beenden, bevor sie in den Karton springt und das Fenster zugeht
 SHUTDOWN_MAX_MS = 8000       # spaetestens dann geht das Fenster zu, auch wenn die Animation haengt
 PET_HEAD_ANIMATION, PET_BODY_ANIMATION = "pet_head", "pet_body"
 PET_HEAD_SHARE = 0.30        # Klick im oberen Bilddrittel = Kopf streicheln, darunter = Koerper
 PET_LOOP_S = 1.6             # so lange haelt die Streichel-Reaktion (jeder Klick verlaengert)
+# Wange kneifen: auf die Wange druecken und ziehen (oder halten). Der Name der Animation sagt, welche Wange sie sich
+# reibt, wenn sie nach rechts schaut; nach links wird gespiegelt (_pinch_animation).
+PINCH_ANIMATIONS = {"L": "pinch_left", "R": "pinch_right"}
+PINCH_SLIP_M = 0.35          # weiter weg gezogen rutscht einem die Wange aus den Fingern
+PINCH_POUT_S = 2.4           # so lange schmollt sie danach
 # Debug-Anzeige an (Taste D): Tasten 1-9 und 0 spielen diese Szenen sofort ab, mit Umschalt die zweite Reihe.
-DEBUG_SCENES = ("startup", "yawn", "squat", "sit", "think", "meow", "pet_head", "pet_body", "levelup", "dance",
-                "say_self", "say_shining", "say_shy", "hungry", "thirsty", "mood_up", "mood_down", "crawl")
+DEBUG_SCENES = ("bubbles", "heart", "look_around", "bored", "newyear", "idle", "say_serious", "hug_knees", "levelup", "dance",
+                "say_self", "say_shining", "say_shy", "hungry", "thirsty", "mood_up", "mood_down", "crawl",
+                "work", STARTUP_DOOR_ANIMATION)
+DEBUG_IDLE = "idle"          # ebenso: jeder Druck spielt die naechste Geste aus DEBUG_IDLE_ANIMATIONS
+DEBUG_IDLE_ANIMATIONS = ("sit", "squat", "yawn", "think", "meow")
+DEBUG_WORK = "work"          # kein Animationsname: jeder Druck spielt die naechste Arbeits-Animation aus works.json
 HOLD_TAIL_S = 0.4            # Szene mit hold(): so lange nach dem letzten "ja" geht es noch weiter
 # Sprech-Gesten (OG "Say"), solange ihre Stimme zu hoeren ist und sie sonst nur steht.
 SAY_ANIMATIONS = {"happy": "say_shining", "sad": "say_shy", "ill": "say_shy", "tired": "say_shy"}
 SAY_DEFAULT_ANIMATION = "say_self"
+SAY_SERIOUS_ANIMATION = "say_serious"   # Arme verschraenkt, skeptischer Blick
+SAY_SERIOUS_CHANCE = {"normal": 0.3, "bored": 0.5}   # so oft statt der normalen Geste, nach 3D-Stimmung; sonst nie
 # Reaktionen (OG "Switch"): beim Meckern ueber ein Beduerfnis und wenn die Stimmung kippt.
 NEED_ANIMATIONS = {"hungry": "hungry", "thirsty": "thirsty", "tired": "yawn"}
 NEED_LOOP_S = 2.5
@@ -379,14 +413,29 @@ FOOD_LOOP_S = {EAT_ANIMATION: 3.2, EAT_PLATE_ANIMATION: 4.4, DRINK_ANIMATION: 2.
 FOOD_LOOP_DEFAULT_S = 3.0
 FOOD_LOOP_TRIM_S = 0.1       # andere Essens-Animationen: B genau einmal (Bissen fuer Bissen), knapp vor dem Ende nach C
 IDLE_ANIM_CHANCE = 0.3       # so oft wird aus "einfach stehen" eine Idle-Geste
-# id: (Gewicht, Schleifendauer B in s oder None, 3D-Reaktion dazu)
+# id: (Gewicht, Schleifendauer B in s oder None = B genau einmal ganz, 3D-Reaktion dazu)
 IDLE_ANIMATIONS = {
     "yawn": (1.0, None, "tired"),
     "squat": (1.0, (4.0, 9.0), None),
     "sit": (1.0, (8.0, 16.0), None),
     "think": (0.8, (3.0, 6.0), None),
     "meow": (0.8, (2.0, 4.0), "joy"),
+    "look_around": (0.9, None, None),
+    "bored": (0.4, None, None),
+    "hug_knees": (0.5, None, None),
+    "heart": (0.3, None, None),
+    "bubbles": (0.6, None, "joy"),       # Seifenblasen: nie mitten in der Schleife aufhoeren, sonst verschwinden sie
 }
+NEWYEAR_ANIMATION = "newyear"   # Wunderkerze, Raketen, Feuerwerk: einmal im Jahr
+NEWYEAR_DAYS = 3             # war sie um Mitternacht aus, holt sie es bis zum 3. Januar nach
+NEWYEAR_RETRY_MS = 1000      # faellig, aber gerade beschaeftigt: so oft neu versuchen
+NEWYEAR_CHECK_MS = 3600000   # sonst schaut sie stuendlich auf den Kalender (und genau um Mitternacht)
+BORED_ANIMATION = "bored"    # seufzt, laesst die Arme baumeln und kickt ein Steinchen weg
+BORED_LINE_CHANCE = 0.4      # so oft sagt sie dabei etwas (nur, wenn ihr wirklich langweilig ist)
+HUG_KNEES_ANIMATION = "hug_knees"   # sitzt mit angezogenen Knien in der Kuscheldecke
+HUG_KNEES_LINE_CHANCE = 0.3  # so oft sagt sie dabei etwas
+HEART_ANIMATION = "heart"    # malt ein Herz in die Luft und zwinkert
+HEART_PET_CHANCE = 0.35      # so oft kommt das Herz, wenn man sie bei voller Stimmung streichelt
 PEEK_CHANCE = 0.2            # so oft wird aus einem Spaziergang "zum Rand und hervorlugen" (nur 3D)
 PEEK_EDGE_M = 0.15           # so weit (Modell-Meter) steht ihre Mitte hinter dem Rand
 PEEK_SECONDS = (5.0, 10.0)   # so lange lugt sie, bevor sie wieder rauskommt
@@ -501,6 +550,8 @@ class VPetWindow(QMainWindow):
         self.stats = PetStats.load()
         self._landing_until = None    # Ende der 3D-Landerolle (monotonic) oder None
         self._raise_candidate = False   # Maus auf Finja gedrueckt, noch nicht hochgehoben
+        self._pinch_candidate = None    # (Wange, x, y): Maus auf ihre Wange gedrueckt, noch nicht gezogen
+        self._pinch_held = False        # gekniffen; bleibt True bis zum Loslassen der Maustaste
         self._raise_offset = (0.0, 0.0)
         self._raise_track = deque(maxlen=12)   # (Zeit, x, y) fuer den Wurf
         self._wall_climb_distance = WALL_CLIMB_DISTANCE   # je Klettern neu (Anteil der freien Wand)
@@ -512,6 +563,8 @@ class VPetWindow(QMainWindow):
         self._peek_until = 0.0            # bis dahin lugt sie (time.monotonic)
         self._peek_leave_at = None        # Phase C laeuft, danach geht sie wieder rein
         self._scene = None                # laufende Szene (_play_scene)
+        self._debug_work = 0              # Debug: welche Arbeits-Animation als naechste drankommt
+        self._debug_idle = 0              # ... und welche Geste aus DEBUG_IDLE_ANIMATIONS
         self._intro = None                # laufendes Ball-Intro (ball_intro), sonst None
         self._mood_seen = False           # erster Mood-Abgleich nach dem Start spielt keine Reaktion
         self._gait = "walk"               # walk / run / crawl (nur 3D)
@@ -631,6 +684,7 @@ class VPetWindow(QMainWindow):
         self._texture_timer.setSingleShot(True)
         self._texture_timer.setInterval(TEXTURE_RELOAD_DELAY_MS)
         self._texture_timer.timeout.connect(self._reload_3d_if_texture_changed)
+        self.settings_dialog = None       # _refit_monitor fragt danach und kann schon beim Laden kommen
         # Bildschirm angeschlossen/abgezogen, Aufloesung oder Taskleiste geaendert -> neu einpassen.
         self._screen_timer = QTimer(self)
         self._screen_timer.setSingleShot(True)
@@ -677,7 +731,12 @@ class VPetWindow(QMainWindow):
         if self.current_state == STATE_IDLE_SAFE_LOOP:
              self.brain_timer.start(random.randint(MIN_IDLE_TIME_FIRST_DECISION, MAX_IDLE_TIME_FIRST_DECISION))
         if self.current_state in (STATE_IDLE_SAFE_LOOP, STATE_START_ANIM) and not self._start_ball_intro():
-            self._play_scene(STARTUP_ANIMATION, STARTUP_WAVE_S)    # 3D: "Hallo" (ohne 3D passiert nichts)
+            self._play_startup()
+
+        self.newyear_timer = QTimer(self)
+        self.newyear_timer.setSingleShot(True)
+        self.newyear_timer.timeout.connect(self._newyear_tick)
+        self.newyear_timer.start(NEWYEAR_RETRY_MS)
 
         # Hover auch mit stillstehender Maus erkennen, wenn Finja vorbeiläuft.
         self.hover_check_timer = QTimer(self)
@@ -713,7 +772,6 @@ class VPetWindow(QMainWindow):
         self._tts_release_timer.setInterval(VOICE_RELEASE_RETRY_MS)
         self._tts_release_timer.timeout.connect(self._release_tts_server)
         self.mic_dialog = None
-        self.settings_dialog = None
         self.voice_worker.exchange.connect(self._on_voice_exchange)
         self.voice_worker.partial.connect(self._on_voice_partial)
         self.voice_worker.status.connect(lambda message: logger.debug("[Voice] %s", message))
@@ -868,14 +926,23 @@ class VPetWindow(QMainWindow):
             self.drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
             self._press_pos = event.globalPosition().toPoint()
             self._last_interaction = time.monotonic()  # Interaktion -> Mood-Drift reset
-            self._raise_candidate = self._can_raise(event.position())
-            if self._raise_candidate:
+            self._pinch_held = False
+            self._pinch_candidate = self._cheek_under(event.position())
+            self._raise_candidate = self._pinch_candidate is None and self._can_raise(event.position())
+            if self._raise_candidate or self._pinch_candidate is not None:
                 self._raise_timer.start(max(50, self.settings.get("pickup_hold_ms")))
             event.accept()
 
     def mouseMoveEvent(self, event):
         if self.current_state == STATE_RAISED:
             self._drag_raised(event.position())
+            event.accept()
+            return
+        if self._pinch_held or (self._pinch_candidate is not None and event.buttons() == Qt.MouseButton.LeftButton):
+            # An der Wange: ziehen kneift, statt Finja hochzuheben oder das Fenster zu verschieben.
+            if (self._pinch_candidate is not None
+                    and (event.globalPosition().toPoint() - self._press_pos).manhattanLength() >= RAISE_DRAG_PX):
+                self._begin_pinch()
             event.accept()
             return
         if (self._raise_candidate and event.buttons() == Qt.MouseButton.LeftButton and hasattr(self, "_press_pos")
@@ -900,6 +967,7 @@ class VPetWindow(QMainWindow):
         """Aktualisiert die Sichtbarkeit der Leiste unabhängig vom Render-Takt."""
         if not self.isVisible():
             return
+        self._update_cursor()
         cursor_global = QCursor.pos()
         if (self.current_state != STATE_BALL_INTRO
                 and self.pet_label.rect().contains(self.pet_label.mapFromGlobal(cursor_global))):
@@ -926,8 +994,69 @@ class VPetWindow(QMainWindow):
         return self.pet_label.geometry().contains(pos.toPoint())
 
     def _on_raise_hold(self):
-        if self._raise_candidate and QApplication.mouseButtons() & Qt.MouseButton.LeftButton:
+        if self._pinch_candidate is not None and QApplication.mouseButtons() & Qt.MouseButton.LeftButton:
+            self._begin_pinch()
+        elif self._raise_candidate and QApplication.mouseButtons() & Qt.MouseButton.LeftButton:
             self._begin_raise(self.mapFromGlobal(QCursor.pos()).toPointF())
+
+    # -- Wange kneifen (nur in 3D, waehrend sie steht) --
+    def _cheek_under(self, pos):
+        """(Wange, x, y im Bild), wenn unter diesem Punkt eine Wange liegt, die man gerade kneifen kann. Sonst None."""
+        if self.finja3d is None or not all(self.finja3d.has_animation(a) for a in PINCH_ANIMATIONS.values()):
+            return None
+        scene = self._scene["id"] if self._scene is not None and self.current_state == STATE_ANIM_3D else None
+        playful = (*IDLE_ANIMATIONS, PET_HEAD_ANIMATION, PET_BODY_ANIMATION, *PINCH_ANIMATIONS.values())
+        if self.current_state != STATE_IDLE_SAFE_LOOP and scene not in playful:
+            return None
+        x, y = pos.x() - self.pet_x, pos.y() - self.pet_y
+        side = self.finja3d.cheek_at(x, y, self.pet_height)
+        return None if side is None else (side, x, y)
+
+    def _pinch_animation(self, side):
+        if self.finja3d.direction < 0:
+            side = "R" if side == "L" else "L"
+        return PINCH_ANIMATIONS[side]
+
+    def _begin_pinch(self):
+        self._raise_timer.stop()
+        candidate, self._pinch_candidate = self._pinch_candidate, None
+        self._pinch_held = True          # bis zum Loslassen gehoert die Maus der Wange (auch wenn sie abrutscht)
+        if self.finja3d is None or not self.finja3d.pinch(*candidate):
+            return
+        self._play_scene(self._pinch_animation(candidate[0]), hold=self._is_pinched)
+        self._bubble_event("pinch")
+
+    def _is_pinched(self):
+        return self.finja3d is not None and self.finja3d.pinched is not None
+
+    def _watch_pinch(self):
+        """Pro Bild: Wange loslassen, wenn sie abrutscht, die Maustaste oben ist oder etwas anderes passiert."""
+        if not self._is_pinched():
+            return
+        playing = self._scene is not None and self._scene["id"] in PINCH_ANIMATIONS.values()
+        pressed = bool(QApplication.mouseButtons() & Qt.MouseButton.LeftButton)
+        if not playing or not pressed or self.finja3d.pinch_strain > PINCH_SLIP_M:
+            self._end_pinch()
+
+    def _end_pinch(self):
+        """Die Wange flitscht zurueck, Finja reibt sie sich und schmollt kurz."""
+        if not self._is_pinched():
+            return
+        self.finja3d.release_pinch()
+        if self._scene is not None and self._scene["id"] in PINCH_ANIMATIONS.values():
+            self._scene["hold"], self._scene["finish_at"] = None, time.monotonic()
+        self._react_3d("pout", PINCH_POUT_S)
+        self._bubble_event("pinch_end")
+
+    def _update_cursor(self):
+        """Offene Hand ueber der Wange, geschlossene beim Kneifen: So findet man es ueberhaupt."""
+        shape = Qt.CursorShape.ArrowCursor
+        if self._is_pinched():
+            shape = Qt.CursorShape.ClosedHandCursor
+        elif self._cheek_under(self.mapFromGlobal(QCursor.pos()).toPointF()) is not None:
+            shape = Qt.CursorShape.OpenHandCursor
+        if self.pet_label.cursor().shape() != shape:
+            self.pet_label.setCursor(shape)
 
     def _begin_raise(self, pos):
         self._raise_timer.stop()
@@ -986,8 +1115,8 @@ class VPetWindow(QMainWindow):
         if speed >= FLY_SPEED_X:
             self._bubble_event("thrown")
 
-    def _bubble_event(self, category):
-        line = pet_dialogue.pick(category, lang=self._current_voice_lang())
+    def _bubble_event(self, category, **values):
+        line = pet_dialogue.pick(category, lang=self._current_voice_lang(), **values)
         if line:
             anchor = self._overlay_anchor()
             self.bubble.say(line, anchor.x(), anchor.y(), duration_ms=self._bubble_ms(line))
@@ -995,6 +1124,13 @@ class VPetWindow(QMainWindow):
     def mouseReleaseEvent(self, event):
         self._raise_timer.stop()
         self._raise_candidate = False
+        self._pinch_candidate = None
+        if event.button() == Qt.MouseButton.LeftButton and self._pinch_held:
+            self._pinch_held = False
+            self._end_pinch()
+            self._last_interaction = time.monotonic()
+            event.accept()
+            return
         if event.button() == Qt.MouseButton.LeftButton and self.current_state == STATE_RAISED:
             self._release_raised()
             self._last_interaction = time.monotonic()
@@ -1003,7 +1139,7 @@ class VPetWindow(QMainWindow):
         # Klick ohne nennenswertes Ziehen = Finja streicheln (Mood +1, Str -2)
         if event.button() == Qt.MouseButton.LeftButton and hasattr(self, "_press_pos"):
             dist = (event.globalPosition().toPoint() - self._press_pos).manhattanLength()
-            if dist < 5:
+            if dist < 5 and not self._heart_on_pet():
                 # Die Reaktion kommt immer -- auch wenn es keine Werte mehr gibt (Mood voll / erschoepft).
                 self._pet_reaction(event.position())
                 if self.stats.touch():
@@ -1037,11 +1173,22 @@ class VPetWindow(QMainWindow):
         if index >= len(DEBUG_SCENES) or self.current_state not in (STATE_IDLE_SAFE_LOOP, STATE_ANIM_3D):
             return
         anim_id = DEBUG_SCENES[index]
+        if anim_id == DEBUG_WORK:
+            options = list(dict.fromkeys(w["animation"] for w in self.mods.works() if "animation" in w))
+            if not options:
+                return
+            anim_id = options[self._debug_work % len(options)]
+            self._debug_work += 1
+        elif anim_id == DEBUG_IDLE:
+            anim_id = DEBUG_IDLE_ANIMATIONS[self._debug_idle % len(DEBUG_IDLE_ANIMATIONS)]
+            self._debug_idle += 1
         loop = IDLE_ANIMATIONS.get(anim_id, (0, None, None))[1]
         if anim_id == CRAWL_ANIMATION:
             self._debug_crawl()
             return
-        if self._play_scene(anim_id, sum(loop) / 2 if loop else 3.0):
+        # Ohne feste Dauer: B einmal ganz zeigen, mindestens 3 s.
+        once = self.finja3d.phase_seconds(anim_id, "B") if self.finja3d is not None else None
+        if self._play_scene(anim_id, sum(loop) / 2 if loop else max(3.0, once or 0.0)):
             self._say(tr("debug.scene", name=anim_id), seconds=2.0)
 
     def toggle_debug(self):
@@ -1370,7 +1517,8 @@ class VPetWindow(QMainWindow):
             character = self.mods.character(self.settings.get("character"))
             if character is None:
                 raise Model3DLoadError("Keine 3D-Figur in den Mods gefunden.")
-            self.finja3d = Finja3D(character.model_path, max_texture=texture, animations=self.mods.animations())
+            self.finja3d = Finja3D(character.model_path, max_texture=texture, animations=self.mods.animations(),
+                                   lid_closed=character.lid_closed)
             self._prop_specs = self.mods.props()
             self.finja3d.set_props(self._prop_specs)
             if preload:
@@ -1491,6 +1639,10 @@ class VPetWindow(QMainWindow):
         # sonst wirkt ein spaeteres Anschalten im Dialog nicht sofort.
         if enabled and not self.chatter_timer.isActive():
             self.chatter_timer.start(random.randint(MIN_CHATTER_INTERVAL_MS, MAX_CHATTER_INTERVAL_MS))
+
+    def change_dance_to_any_sound(self, enabled):
+        self.settings.set("dance_to_any_sound", enabled)
+        self._music_samples.clear()
 
     def change_dance_to_music(self, enabled):
         self.settings.set("dance_to_music", enabled)
@@ -1829,10 +1981,23 @@ class VPetWindow(QMainWindow):
 
         self.stats.start_work(work)
         self.brain_timer.stop()
-        # In Idle-Pose bleiben (Platzhalter, bis es Work-Animationen gibt)
+        # Erst stehen; hat die Arbeit eine Animation, setzt _sync_work_scene sie im naechsten Schritt hin.
+        self._scene = None
         self.current_state = STATE_IDLE_SAFE_LOOP
         self._set_animation(self.logic.get_safe_loop())
         self._say(tr("msg.work_started", name=work['name'], minutes=work['time']))
+
+    def _sync_work_scene(self):
+        """Arbeitet sie und steht nur auf dem Boden: die Animation der Arbeit starten ("animation" in works.json).
+        Laeuft, bis die Arbeit endet. Wird sie hochgehoben, setzt sie sich nach dem Landen wieder hin.
+        Ohne 3D oder ohne Animation bleibt sie in der Idle-Pose."""
+        work = self.stats.now_work
+        if (work is None or self.finja3d is None or self.current_state != STATE_IDLE_SAFE_LOOP
+                or self.pet_y < self.ground_y - 1):
+            return
+        anim_id = work.get("animation")
+        if anim_id is not None:
+            self._play_scene(anim_id, hold=lambda: self.stats.now_work is work)
 
     def stop_work(self, completed):
         if self.stats.now_work is None:
@@ -1976,6 +2141,7 @@ class VPetWindow(QMainWindow):
             self.finja3d.stop()        # mitten im Flug gegriffen o. ae.: Animation ausblenden
         self._sync_sleep_3d()
         self._sync_raised_3d()
+        self._watch_pinch()
         self.finja3d.set_run(self._gait == "run" and self.current_state == STATE_WALKING)
         self.finja3d.set_mood(self._mood_3d())
         self.finja3d.set_limp(LIMP_ILL if self.mood == MODE_ILL else LIMP_POOR if self.mood == MODE_POOR else 0.0)
@@ -2162,7 +2328,8 @@ class VPetWindow(QMainWindow):
             self._set_gait("walk")      # zum Versteck wird gegangen
 
     def _try_idle_animation(self):
-        """Statt nur zu stehen manchmal eine Idle-Geste (Gaehnen, Hocken, Sitzen, Nachdenken, Pfoten)."""
+        """Statt nur zu stehen manchmal eine Idle-Geste (Gaehnen, Hocken, Sitzen, Umschauen, Langeweile, Knie umarmen, Nachdenken, Pfoten, Herz,
+        Seifenblasen)."""
         if self.finja3d is None or self.stats.now_work is not None or random.random() >= IDLE_ANIM_CHANCE:
             return False
         mood = self._mood_3d()
@@ -2171,18 +2338,28 @@ class VPetWindow(QMainWindow):
             if not self.finja3d.has_animation(anim_id):
                 continue
             if mood in ("ill", "tired"):
-                weight *= {"yawn": 3.0, "sit": 2.0}.get(anim_id, 0.0)   # krank/muede: kein Herumalbern
+                weight *= {"yawn": 3.0, "sit": 2.0, HUG_KNEES_ANIMATION: 4.0}.get(anim_id, 0.0)   # krank/muede: kein Herumalbern
             elif mood == "bored":
-                weight *= {"think": 1.8, "squat": 1.5, "sit": 1.5}.get(anim_id, 1.0)
+                weight *= {"bored": 5.0, "look_around": 1.8, "think": 1.8, "squat": 1.5, "sit": 1.5, "bubbles": 2.0,
+                           HUG_KNEES_ANIMATION: 1.8, "heart": 0.0}.get(anim_id, 1.0)
+            elif mood == "happy":
+                weight *= {"heart": 3.0, "bored": 0.0, HUG_KNEES_ANIMATION: 0.4}.get(anim_id, 1.0)
+            elif mood == "sad":
+                weight *= {HUG_KNEES_ANIMATION: 5.0}.get(anim_id, 1.0)
             if weight > 0:
                 options.append((anim_id, weight, loop, reaction))
         if not options:
             return False
         anim_id, _, loop, reaction = random.choices(options, weights=[o[1] for o in options])[0]
-        if not self._play_scene(anim_id, random.uniform(*loop) if loop else None):
+        seconds = random.uniform(*loop) if loop else self.finja3d.phase_seconds(anim_id, "B")
+        if not self._play_scene(anim_id, seconds):
             return False
         if reaction is not None:
             self._react_3d(reaction, 2.5)
+        if anim_id == BORED_ANIMATION and mood == "bored" and random.random() < BORED_LINE_CHANCE:
+            self._bubble_event("bored")
+        if anim_id == HUG_KNEES_ANIMATION and random.random() < HUG_KNEES_LINE_CHANCE:
+            self._bubble_event("hug_knees")
         return True
 
     def _maybe_peek(self, decision):
@@ -2613,6 +2790,64 @@ class VPetWindow(QMainWindow):
         share = (pos.y() - geometry.y()) / max(1, geometry.height())
         self._play_scene(PET_HEAD_ANIMATION if share < PET_HEAD_SHARE else PET_BODY_ANIMATION, PET_LOOP_S)
 
+    def _heart_on_pet(self):
+        """Streicheln bei voller Stimmung: manchmal malt sie ein Herz. True = statt der normalen Reaktion."""
+        if self.finja3d is None or self.stats.feeling < FEELING_MAX or self._mood_3d() in ("ill", "tired"):
+            return False
+        scene = self._scene["id"] if self._scene is not None and self.current_state == STATE_ANIM_3D else None
+        if scene == HEART_ANIMATION:
+            return True             # beim Malen nicht unterbrechen
+        if self.current_state != STATE_IDLE_SAFE_LOOP and scene not in (PET_HEAD_ANIMATION, PET_BODY_ANIMATION):
+            return False
+        if random.random() >= HEART_PET_CHANCE:
+            return False
+        if not self._play_scene(HEART_ANIMATION, self.finja3d.phase_seconds(HEART_ANIMATION, "B")):
+            return False
+        self._bubble_event("heart")
+        return True
+
+    def _play_startup(self):
+        """Begruessung beim Start: durch die Tuer. Fehlt die Animation oder die Tuer (andere Figur, Mod), winkt sie
+        nur. Ohne 3D passiert nichts. Phase A laeuft immer zu Ende: Die Szenen-Uhr tickt schon, waehrend das Programm
+        noch laedt, sonst wuerde ein langsamer Start den Auftritt abschneiden."""
+        if self.finja3d is None:
+            return False
+        has_door = all(self.finja3d.has_prop(ref) for ref in self.finja3d.animation_props(STARTUP_DOOR_ANIMATION))
+        if has_door and self._play_scene(STARTUP_DOOR_ANIMATION, STARTUP_DOOR_WAVE_S,
+                                         hold=lambda: self.finja3d.phase == "A"):
+            return True
+        return self._play_scene(STARTUP_ANIMATION, STARTUP_WAVE_S)
+
+    # -- Neujahr --
+    def _newyear_due(self, now):
+        """Anfang Januar und dieses Jahr noch nicht gefeiert?"""
+        return now.month == 1 and now.day <= NEWYEAR_DAYS and self.settings.get("newyear_seen") != now.year
+
+    def _newyear_tick(self):
+        now = datetime.datetime.now()
+        if self._newyear_due(now) and not self._play_newyear(now.year):
+            self.newyear_timer.start(NEWYEAR_RETRY_MS)
+            return
+        midnight = datetime.datetime(now.year + 1, 1, 1)
+        wait_ms = math.ceil((midnight - now).total_seconds() * 1000)
+        self.newyear_timer.start(max(1, min(NEWYEAR_CHECK_MS, wait_ms)))
+
+    def _play_newyear(self, year):
+        """Wunderkerze und Feuerwerk mit Neujahrsgruss, ohne 3D nur der Gruss. False = gerade beschaeftigt
+        (Schlafen, Arbeit, Laufen, Reden, andere Szene); eine Idle-Geste bricht sie dafuer ab."""
+        idle_gesture = (self._scene is not None and self.current_state == STATE_ANIM_3D
+                        and self._scene["id"] in IDLE_ANIMATIONS)
+        if (self.current_state != STATE_IDLE_SAFE_LOOP and not idle_gesture) or self.stats.now_work is not None:
+            return False
+        if self._tts_lock.locked():
+            return False
+        if self.finja3d is not None and self._play_scene(NEWYEAR_ANIMATION,
+                                                         self.finja3d.phase_seconds(NEWYEAR_ANIMATION, "B")):
+            self._react_3d("joy", 4.0)
+        self.settings.set("newyear_seen", year)
+        self._bubble_event("newyear", year=year)
+        return True
+
     # -- Ball-Intro (Easter Egg beim Start, siehe ball_intro.py) --
     def _start_ball_intro(self, force=False):
         """Selten (ball_intro.CHANCE) statt des normalen Starts: "Finja, dein Auftritt!", der Ball fliegt herein,
@@ -2743,7 +2978,10 @@ class VPetWindow(QMainWindow):
         if (self._scene is not None or self.current_state != STATE_IDLE_SAFE_LOOP or self.finja3d is None
                 or self.stats.now_work is not None or not lipsync.speaking()):
             return
-        anim_id = SAY_ANIMATIONS.get(self._mood_3d(), SAY_DEFAULT_ANIMATION)
+        mood = self._mood_3d()
+        anim_id = SAY_ANIMATIONS.get(mood, SAY_DEFAULT_ANIMATION)
+        if self.finja3d.has_animation(SAY_SERIOUS_ANIMATION) and random.random() < SAY_SERIOUS_CHANCE.get(mood, 0.0):
+            anim_id = SAY_SERIOUS_ANIMATION
         self._play_scene(anim_id, 0.0, hold=lipsync.speaking)
 
     def _sync_raised_3d(self):
@@ -2836,7 +3074,8 @@ class VPetWindow(QMainWindow):
             self._music_samples.clear()      # ihre eigene Stimme ist keine Musik
             return
         try:
-            peak = self._music_meter.peak()
+            meter = self._music_meter
+            peak = meter.peak() if self.settings.get("dance_to_any_sound") else meter.music_peak()
         except AudioMeterError as error:
             report_error(error, level=logging.WARNING)     # einmal melden, dann bleibt Tanzen aus
             self._close_music_meter()
@@ -3009,6 +3248,7 @@ class VPetWindow(QMainWindow):
                 if self.show_debug:
                     self._update_debug_hud()
                 return
+        self._sync_work_scene()
         self._maybe_say_gesture()
         if self._scene is not None and self.current_state == self._scene["state"]:
             self._advance_scene()

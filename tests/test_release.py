@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  tests.test_release
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Release-Pruefung ohne Bauen: Dateiliste ohne Lecks und ohne Privates, wichtige Dateien dabei, models.json gueltig.
 
   New in v0.9.0:

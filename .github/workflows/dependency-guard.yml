@@ -4,7 +4,7 @@
 #   Project: Finja Desktop Companions
 #   Module:  .github/workflows/dependency-guard.yml
 #   Author:  J. Apps (JohnV2002 / Sodakiller1)
-#   Version: 0.9.0
+#   Version: 0.10.0
 #   Description: Dependency Guard: Import ohne Eintrag in requirements*.txt faellt auf; bei Pull Requests
 #                prueft GitHubs Dependency Review neue Pakete auf bekannte Luecken und Lizenzen.
 #   New in v0.9.0: Neu. Dependency Review laeuft auch bei Pushes auf main (vorher dort uebersprungen).

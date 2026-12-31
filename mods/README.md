@@ -1,4 +1,4 @@
-# Mods für Finja v0.9.0
+# Mods für Finja v0.10.0
 
 Alles, was Finja hat, kommt aus Mods: ihre 3D-Figur, ihre Animationen, der Shop und die Jobs. Finja selbst ist auch eine Mod (`0000_core`). Eine Mod ist ein Ordner hier unter `mods/` mit einer `mod.json` und Daten-Dateien. Sie enthält **keinen Code**. Du brauchst also kein Python, und eine fremde Mod kann auf deinem PC nichts ausführen.
 
@@ -47,6 +47,12 @@ Jede Inhaltsdatei ist eine **Liste** von Einträgen, und jeder Eintrag hat eine 
 
 `model` ist eine `.glb`-Datei, relativ zur JSON-Datei. Welche Bones und Shape Keys der VPet nutzt (Finger, Haar-Federn, Blinzeln, Mund A/I/U/E/O, Stimmungen), steht in [render3d/README.md](../render3d/README.md). Was einem Modell fehlt, wird einfach ausgelassen.
 
+`lid_closed` (0.5 bis 1, freiwillig, sonst 1) sagt, bei welchem Blink-Wert die Augen dieses Modells zu sind. Finja hat 0.88: Ganz bei 1 verschwinden ihre Wimpern. Der Wert gilt fürs Blinzeln, Schlafen und für `lids` in Animationen. Ersetzt ein Skin das Modell, gilt wieder 1, bis er selbst einen Wert angibt.
+
+**Rock oder Kleid:** Klappt er beim Hinsetzen hoch, helfen Shape Keys mit Namen wie `ThighUp90_L` und `ThighUp90_R`: So soll die Kleidung aussehen, wenn das Bein um 90° angehoben ist. Mehrere Winkel werden überblendet. Fehlen sie, passiert nichts.
+
+**Wangen:** Damit man ein eigenes Modell in die Wange kneifen kann, braucht es die Shape Keys `Blink_L`, `Blink_R` und `A` und einen Knochen `Head`. Wo die Wangen sitzen, berechnet die App daraus selbst. Fehlt etwas davon, gibt es einfach kein Kneifen.
+
 ### `foods` – Shop
 
 ```json
@@ -82,6 +88,8 @@ Ohne `prop` und `icon` zeigt der Shop ein Symbol je Typ, und sie isst mit leerer
 
 Das Prop wird automatisch an die Handfläche gelegt: In der Faust liegt seine Mitte, auf der flachen Hand seine Unterseite. Den Ursprung des Modells darfst du also frei setzen.
 
+**Durchsichtig:** Ein Material mit `alphaMode: BLEND` wird durchsichtig gezeichnet, nach allem anderen. Mit der glTF-Erweiterung `KHR_materials_unlit` bleibt es ohne Licht und Schatten, so wie die Seifenblase. Für normale Gegenstände `OPAQUE` nehmen.
+
 **Teile:** Jedes Objekt mit Mesh in der GLB ist ein Teil mit seinem Namen. Eine Animation kann Teile bewegen, drehen, ausblenden oder in die andere Hand geben, z. B. das Sushi-Stück `piece_1` vom Brett nehmen oder den Deckel `lid` eines Geschenks aufklappen. Der Ursprung eines Teils ist sein Drehpunkt, also z. B. die Scharnierkante eines Deckels. Teile sind flach: Bewegst du ein Teil, gehen seine Kinder nicht mit.
 
 ### `works` – Arbeit, Lernen, Spielen
@@ -92,6 +100,8 @@ Das Prop wird automatisch an die Handfläche gelegt: In der Faust liegt seine Mi
 ```
 
 `type` ist `Work` (bringt Geld), `Study` (bringt EXP) oder `Play` (EXP, hebt die Laune). `time` ist in Minuten (1–1440). `level_limit` ist das Level, ab dem der Job geht (0 = sofort).
+
+Optional: `"animation": "work_laptop"` ist die id einer Animation. Sie läuft, solange Finja daran arbeitet: A beim Anfangen, B als Schleife, C zum Feierabend. Hebst du sie hoch, fängt sie nach dem Landen wieder mit A an. Ohne `animation` steht sie beim Arbeiten nur da.
 
 ### `texts` – Oberflächen-Texte und Sprachen
 
@@ -138,7 +148,13 @@ oder eine Folge von **Schlüsselposen**. Jede Pose nennt nur, was sich ändert, 
 | `turn` | Knochen drehen: `{"Spine01": [10, 0, 0]}`, Grad um die Körperachsen |
 | `aim` | Knochen in eine Richtung zeigen lassen: `{"LeftArm": [0, 1, 0]}`. Die Richtung gilt im Körperraum, `[0, 1, 0]` zeigt also immer zum Kopf, egal wie sie liegt. |
 | `fingers` | Fingerbeugung 0..1 oder `[links, rechts]` |
-| `props` | Props in der Hand steuern (siehe unten) |
+| `point` | Zeigefinger strecken, während die anderen gebeugt bleiben: 0..1 oder `[links, rechts]`, z. B. zum Zeigen |
+| `lids` | Augen schließen: 0 = normal, 1 = zu (so weit, wie `lid_closed` der Figur es erlaubt). `[links, rechts]` schließt jedes Auge einzeln, z. B. zum Zwinkern. Blinzeln läuft weiter, nur nicht mitten im Zwinkern |
+| `mouth` | Mund öffnen: 0 = normal, 1 = weit offen (Shape Key `A`), z. B. zum Abbeißen. Sprechen läuft weiter |
+| `eyes` | Augen drehen: `[zur Seite, hoch]`, je -1 bis 1, für Seitenblicke. Seitlich ist + in Blickrichtung. Ohne `eyes` folgen die Augen der Maus (so weit, wie `look` es erlaubt) |
+| `pucker` | Mund spitzen: 0 = normal, 1 = ganz (Shape Key `U`), z. B. zum Pusten |
+| `size` | Größe der Figur: 1 = normal, 0 = unsichtbar (höchstens 2). Gilt sofort, ohne Einblenden, 0 schaltet um wie `show`, und die Füße bleiben am Boden. `hips` schrumpft mit, Props nicht. So passt Finja durch die Tür und in den Karton. Jede Phase braucht ihre eigenen `size`-Werte |
+| `props` | Props in der Hand und auf dem Boden steuern (siehe unten) |
 
 - **Gebaut für Blickrichtung rechts:** Schaut sie nach links, spiegelt die App die Pose automatisch (links ↔ rechts, auch `Schwanz.L…` ↔ `Schwanz.R…`). Eine Animation, in der sie sich nach rechts lehnt, lehnt sich am anderen Rand also nach links. GLB-Clips werden nicht gespiegelt.
 - **Beide Seiten auf einmal:** Mit `*` vor dem Knochennamen gilt die Angabe für beide Seiten. `"*Arm"` setzt LeftArm wie angegeben und RightArm gespiegelt.
@@ -148,6 +164,7 @@ oder eine Folge von **Schlüsselposen**. Jede Pose nennt nur, was sich ändert, 
   - `look`: wie stark der Kopf dabei der Maus folgt (0..1).
   - `droop`: lässt die Schweife zusätzlich nach unten hängen (0..1), z. B. beim Hängen an der Decke. Liegt oder krabbelt sie, hängen die Schweife ohnehin, weil das Becken kippt.
   - `hold`: welche Hand was hält, z. B. `{"right": "$item"}` oder `{"left": "pillow"}`. Der Wert ist eine Prop-id oder `"$item"`. `"$item"` ist das, was die App mitgibt, beim Essen also das `prop` des gekauften Artikels. So reicht eine `eat`-Animation für jedes Essen.
+  - `stage`: Props, die auf dem Boden stehen, z. B. `{"tisch": "desk", "stuhl": "chair"}`. Die Namen sind frei (klein, `a-z 0-9 _`, nicht `left`/`right`), höchstens 8.
 - **Fehlende Knochen:** Knochen, die ein Modell nicht hat, werden übersprungen. Die Namen sind die des Finja-Rigs (Meshy-Namen wie `LeftArm`, `LeftUpLeg`, `Spine02`, `neck`, `Head`).
 - **Ändern:** Eine Mod kann eine Animation ganz ersetzen, mit derselben `id` und neuen `phases`. Sie kann auch nur `facing`, `look` oder `droop` ändern.
 
@@ -166,9 +183,21 @@ oder eine Folge von **Schlüsselposen**. Jede Pose nennt nur, was sich ändert, 
 |---|---|
 | `show` | 1 sichtbar, 0 weg (z. B. aufgegessen). Springt ab diesem Key, wird nicht überblendet. |
 | `move`, `turn` | ganzes Prop verschieben (Meter, Handflächen-Achsen) bzw. um seine Mitte drehen (Grad); weich wie die Pose |
+| `scale` | Größe: 1 = echt, 0 = weg; weich. Damit ploppt ein Prop auf. |
 | `parts.<Name>.move`, `.turn` | ein Teil verschieben (Meter, Prop-Achsen) bzw. um seinen Ursprung drehen |
 | `parts.<Name>.show` | ein Teil ausblenden, z. B. ein gegessenes Sushi-Stück |
 | `parts.<Name>.hand` | Teil in die andere Hand geben (`"left"`/`"right"`) oder zurück ans Prop (`"prop"`). Springt ab diesem Key. |
+
+**Props auf dem Boden (`stage`):** Keys steuern sie unter ihrem Namen, mit denselben Feldern. Nur `move` und `turn` sind anders gemeint: `move` ist der Platz im Raum (Meter; Ursprung zwischen den Füßen, x = Finjas links, y = oben, z = vorn), `turn` dreht um den Ursprung des Props. Der Raum dreht sich mit `facing` mit, und nach links wird alles gespiegelt.
+
+```json
+{ "stage": { "tisch": "desk" },
+  "phases": { "A": { "keys": [
+    { "t": 0,   "props": { "tisch": { "move": [0, 0, 0.35], "turn": [0, 180, 0], "scale": 0 } } },
+    { "t": 0.3, "props": { "tisch": { "scale": 0.86 } } } ] } } }
+```
+
+Jede Phase fängt neu an: Was in B und C noch stehen soll, braucht dort im ersten Key wieder `move`, `turn` und `scale`. Das Bild ist 1,46 m breit und hoch. Ein Tisch vor ihr passt nur hinein, wenn sie ein Stück nach hinten rückt (`hips`), so wie in `work_laptop`.
 
 Vor dem ersten Key mit `show` oder `hand` gilt der Normalwert, also sichtbar und am Prop. Teile, die ein Prop nicht hat, werden übersprungen. Eine `eat_sushi`-Animation funktioniert deshalb auch mit einem Sushi aus einem Stück, nur bewegen sich dann keine Stücke. Fehlt ein Prop oder ist es kaputt, spielt die Animation mit leerer Hand (VPET-606 im Log).
 
@@ -180,13 +209,22 @@ Diese Animationen spielt die App (alle in `0000_core/animations/`; eine Mod kann
 | `raised` | hochgehoben (nur im an den Bildschirm gebundenen Modus) | B Hundepaddeln |
 | `ceiling` | ganz oben an der Wand: sie hangelt an der Bildschirmkante weiter | A Greifen, B Hand über Hand mit baumelnden Beinen (drei Griffe: ruhig, strampeln, Füße gekreuzt) |
 | `peek` | ab und zu läuft sie an den Rand, versteckt sich dahinter und lugt hervor | A Verstecken, B Hervorlugen (Kopf folgt der Maus), C Rauskommen |
-| `startup` | beim Start | A Hochspringen, B Winken, C Arm runter |
-| `shutdown` | beim Beenden; danach geht das Fenster zu | A Arm hoch, B Winken, C Verbeugen |
-| `sleep` | Schlafen (müde oder Schlafenszeit) | A Hinlegen, B Schlafen auf der Seite, C Aufstehen |
+| `startup_door` | beim Start | A eine Tür erscheint und geht auf, Finja lugt hervor und hüpft heraus (`size` 0,62 → 1), B Winken, C die Tür geht zu und verschwindet |
+| `startup` | nach dem Ball-Intro, und beim Start, wenn `startup_door` oder die Tür fehlt | A Aufstehen aus der Hocke und Hochspringen, B Winken, C Arm runter |
+| `shutdown` | beim Beenden; danach geht das Fenster zu (spätestens nach 8 s) | A Arm hoch, B Winken, C neben ihr klappt ein Karton auf, sie macht Platz, freut sich und springt im Bogen hinein, winkt noch mal, duckt sich, die Klappen gehen zu und er verschwindet. Endet mit `size` 0 |
+| `sleep` | Schlafen (müde oder Schlafenszeit) | A gähnt, kniet sich hin, legt sich aufs Kissen, dann rollt sich die Decke von den Füßen zu den Schultern aus; B schläft auf der Seite und atmet ruhig (4 s); C Decke rollt zurück, sie steht auf. Die Decke ist an genau diese Liegepose angepasst |
 | `pet_head` | Klick ins obere Drittel, während sie steht | A Ducken, B Wiegen (jeder Klick verlängert), C zurück |
 | `pet_body` | Klick weiter unten | A Verlegen wegdrehen, B Zappeln, C zurück |
-| `yawn`, `squat`, `sit`, `think`, `meow` | Idle-Gesten statt nur Stehen (30 %, Auswahl nach Stimmung) | je A/B/C, `yawn` nur A |
+| `pinch_left`, `pinch_right` | Ziehen an der linken/rechten Wange (Finjas Sicht, wenn sie nach rechts schaut) | A Arme hoch, B Zappeln (solange man festhält), C Wange reiben |
+| `yawn`, `squat`, `sit`, `think`, `meow` | Idle-Gesten statt nur Stehen (30 %, Auswahl nach Stimmung) | je A/B/C, `yawn` nur A; `sit` setzt sich auf den Boden, `squat` hockt mit den Händen auf den Knien |
+| `bored` | Idle-Geste, vor allem wenn ihr langweilig ist (nie glücklich, krank oder müde); dann sagt sie manchmal etwas dazu (`BORED_LINE_CHANCE`) | A Kopf senken, B tief seufzen, Arme baumeln lassen, ein Steinchen wegkicken und ihm nachschauen, noch mal seufzen (9,7 s, läuft immer genau einmal ganz), C |
+| `newyear` | Einmal im Jahr: genau um Mitternacht zum 1. Januar, sonst beim nächsten Mal, wenn sie bis zum 3. Januar läuft und Zeit hat (`NEWYEAR_DAYS`, gemerkt in der Einstellung `newyear_seen`); dazu ein Neujahrsgruß | A Wunderkerze hochnehmen, B anzünden, Kreise malen, zwei Raketen bestaunen, beim großen Feuerwerk jubeln, winken und zwinkern (12 s, läuft immer genau einmal ganz), C |
+| `hug_knees` | Idle-Geste: Knie umarmen (vor allem, wenn sie traurig, müde oder krank ist, selten glücklich); manchmal sagt sie etwas dazu (`HUG_KNEES_LINE_CHANCE`) | A Kuscheldecke hochziehen, hinplumpsen, Arme um die Knie legen, B wiegen, mit geschlossenen Augen auf die Knie kuscheln, hochschauen, mit den Füßen wippen (10 s, läuft immer genau einmal ganz), C aufstehen, die Decke gleitet herunter. Die Decke ist an genau diese Bewegung angepasst |
+| `look_around` | Idle-Geste: neugierig umschauen (öfter, wenn ihr langweilig ist; nie krank oder müde) | A Ohren spitzen, B Hand an die Stirn und Ausschau halten, zur anderen Seite beugen, Finger ans Kinn mit Seitenblick (8,8 s, läuft immer genau einmal ganz), C |
+| `heart` | Idle-Geste, vor allem wenn sie glücklich ist (nie gelangweilt, krank oder müde), und manchmal beim Streicheln mit voller Stimmung (`HEART_PET_CHANCE`) | A Finger heben, B Herz in die Luft malen, zwinkern, das Herz anstupsen, es zerplatzt in kleine Herzen (6,4 s, läuft immer genau einmal ganz), C Arm runter |
+| `bubbles` | Idle-Geste: Seifenblasen (öfter, wenn ihr langweilig ist; nie krank oder müde) | A Fläschchen holen und eintauchen, B vier kleine Blasen pusten, zuschauen, noch mal eintauchen, eine große Blase, die vor ihrer Nase platzt (11 s, läuft immer genau einmal ganz), C Stab zurückstecken |
 | `say_self`, `say_shining`, `say_shy` | sie spricht, während sie steht: normal, gut gelaunt, traurig/krank/müde | A Hände hoch, B Mitreden (so lange die Stimme läuft), C zurück |
+| `say_serious` | sie spricht, während sie steht: manchmal bei normaler Laune, öfter bei Langeweile (`SAY_SERIOUS_CHANCE`) | A Arme verschränken, B nicken, skeptisch zur Seite schauen und mit den Fingern trommeln, mit geschlossenen Augen den Kopf schütteln (5 s, so lange die Stimme läuft), C Arme wieder öffnen |
 | `hungry`, `thirsty` | sie meckert über Hunger bzw. Durst (müde: `yawn`) | A, B Bauch halten / Kehle, C |
 | `mood_up`, `mood_down` | die Stimmung wird besser bzw. schlechter | `mood_up` A/C, `mood_down` A/B/C |
 | `levelup` | neues Level | A Arme hoch, B Jubeln, C |
@@ -197,7 +235,18 @@ Diese Animationen spielt die App (alle in `0000_core/animations/`; eine Mod kann
 | `drink` | nach dem Kaufen, Typ `Drink` (Wasser, Kaffee) und Medizin | A ansetzen, B schräg trinken (Kopf in den Nacken), C absetzen, dann weg |
 | `eat_plate` | nach dem Kaufen, Prop mit Griff `palm` (Pizza) | links Teller, rechts Bissen zum Mund |
 | `eat_sushi` | Sushi (`"animation"` im Shop-Eintrag) | wie `eat_plate`, aber B nimmt erst `piece_1`, dann `piece_2` vom Brett in die rechte Hand und isst sie nacheinander |
-| `eat_ribs` | Short Ribs | wie `eat_sushi` mit `rib_1`, `rib_2`, `rib_3` |
+| `eat_bowl` | Mapo Tofu; passt für jede Schüssel mit einem Teil `spoon` | links Schüssel, rechts `spoon`: zwei Löffel nacheinander |
+| `eat_ribs` | Short Ribs | links Teller, rechts nimmt sie eine Rippe nach der anderen am Knochen und nagt sie ab (11,6 s). In der Hand zeigen die Teile `bite_0` (ganz) bis `bite_3` (nur noch Knochen) den Stand, danach liegt `bone_1` bis `bone_3` auf dem Teller. |
+| `work_laptop` | Job Texten (`"animation"` in `works.json`); passt für jede Arbeit am Laptop | A auf den Stuhl hüpfen, Tisch und Laptop ploppen auf, B tippen, kurz überlegen, Enter (so lange sie arbeitet), C strecken, abräumen, aufstehen |
+| `work_bugfix` | Job Bugs fixen | A und C wie `work_laptop`, B: tippen, nah an den Bildschirm, Schreck, Haare raufen, grübeln, Idee, schnell tippen, Enter, Jubel (10,7 s) |
+| `work_stream` | Job Streamen | A und C wie `work_laptop`, aber mit `monitor_keyboard`; B: winken, Chat lesen, erzählen, lachen, neuer Follower, Hände zum Danke zusammen (12,6 s) |
+| `work_research` | Job Forschen | A und C wie `work_laptop`, aber mit `book_red`; B: mit dem Finger lesen, umblättern, grübeln, Geistesblitz, schnell weiterlesen, Jubel (12,7 s) |
+| `work_study` | Job Lernen | `book_green` steht aufrecht auf dem Tisch; B: lesen, umblättern, auswendig aufsagen, einnicken, hochschrecken (13,1 s) |
+| `work_calligraphy` | Job Kalligraphie | Pinsel in der Hand, Schriftrolle hängt über die Tischkante; B: Herz malen, Rolle weiterziehen, 山 schreiben, Tusche holen, überlegen, Fuchs malen, stolz bewundern (13,25 s). Die Zeichen sind Teile der Rolle und wandern mit. |
+| `work_paint` | Job Malen lernen | steht an der Staffelei, Pinsel und Palette in den Händen; B: Himmel, Hügel, Sonne und Fuchs malen, vor jeder Farbe eintunken, sich freuen, dann wirbelt die Staffelei herum und das Blatt ist wieder leer (15 s). Das Bild besteht aus Teilen der Staffelei, die nacheinander sichtbar werden; für den Wirbel steht dieselbe Staffelei ein zweites Mal in `stage` (`whirl`). |
+| `work_clean` | Job Bildschirm putzen | steht vor dem Bildschirm und schaut dich an; B: tappt mit der freien Hand drei Pfotenabdrücke auf die Scheibe, erschrickt, wischt sie mit dem Putzhandschuh weg, es funkelt, sie hüpft vor Freude (12 s). Abdrücke (`paw_print`) und Sterne (`sparkle`) stehen in `stage` und erscheinen über `scale`. |
+| `work_rope` | Job Seilspringen | hält in jeder Hand einen Griff; B: sechs ruhige und vier schnelle Sprünge auf einem Bein, dann bleibt der Fuß im Seil hängen, sie schüttelt den Kopf, hüpft drüber und fängt neu an (9 s). Das Seil ist ein fester Bogen (`rope_arc`), dessen Ursprung die Drehachse zwischen den Händen ist: `turn` lässt ihn kreisen, `move` folgt den Griffen. Weil `turn` höchstens ±1080° kann, wechseln sich drei Bögen ab (`rope1` bis `rope3`). |
+| `work_game` | Job Zocken | plumpst mit Kuscheldecke in den Sitzsack und zockt; B: legt sich in die Kurven, drückt wild, verliert, schüttelt den Kopf, spielt Revanche und jubelt (12 s). Der Controller hängt an der rechten Hand, die linke Haltung ist passend dazu ausgerechnet. Die Decke (`lap_blanket`) folgt Hüfte und Oberschenkeln und verdeckt den Rock, der im Sitzen hochrutscht. |
 | `gift` | nach dem Kaufen, Typ `Gift` | Geschenk hochhalten, Deckel `lid` klappt auf und bleibt offen, wegstecken |
 
 Essens-Animationen ohne eigenen Eintrag in `FOOD_LOOP_S` (`vpet_app.py`) spielen B genau **einmal**. Wer Bissen für Bissen baut, rollt B deshalb aus (zwei Bissen = B doppelt so lang) statt es zu wiederholen. Teile, die das Prop nicht hat, werden übersprungen: Ein Geschenk ohne `lid` geht einfach nicht auf.
@@ -228,13 +277,13 @@ Bekannt: Der Spielstand merkt sich die Essens-Abklingzeit über den **Namen** de
 
 ## Mitgelieferte Props
 
-In `0000_core/props.json` stehen 28 Props: Essen und Trinken (`water`, `apple`, `coffee`, `sushi`, `pizza`, `short_ribs`, `medicine`, `gift`), Arbeitszeug (`desk`, `laptop`, `monitor_keyboard`, `gamepad`, `cloth`, `book_green`, `book_red`, `brush`, `scroll`, `easel`, `paint_brush`, `jump_rope`) sowie `door`, `box`, `pillow`, `blanket`, `bubble_wand`, `tennis_racket`, `tennis_ball` und `j_apps_capsule` (der Ball fürs Intro). Teile: bei `door` das Türblatt `door_leaf` (Scharnier links), bei `box` die Klappen `flap_front`, `flap_back`, `flap_left` und `flap_right`, bei `sushi` `board`, `piece_1` und `piece_2`, bei `short_ribs` `plate` und `rib_1` bis `rib_3`, bei `gift` `box` und `lid` (Scharnier hinten), beim Ball `bottom` und `top` (Scharnier hinten am Äquator). Benutzt werden die Essens-Props und der Ball. Für Arbeit, Start und Idle fehlen noch die Animationen.
+In `0000_core/props.json` stehen 48 Props: Essen und Trinken (`water`, `apple`, `coffee`, `sushi`, `mapo_tofu`, `pizza`, `short_ribs`, `medicine`, `gift`), Arbeitszeug (`desk`, `chair`, `beanbag`, `lap_blanket`, `laptop`, `monitor_keyboard`, `gamepad`, `sponge`, `paw_print`, `sparkle`, `book_green`, `book_red`, `brush`, `scroll`, `scroll_desk`, `inkstone`, `easel`, `paint_brush`, `palette`, `jump_rope` (ein Griff), `rope_arc`) sowie `door`, `box`, `pillow`, `blanket`, `blanket_roll`, `knee_blanket`, `bubble_bottle`, `bubble_wand`, `bubble`, `heart`, `heart_line`, `pebble`, `sparkler`, `rocket`, `firework`, `tennis_racket`, `tennis_ball` und `j_apps_capsule` (der Ball fürs Intro). Teile: bei `door` das Türblatt `door_leaf` (Scharnier links), bei `box` die Klappen `flap_front`, `flap_back`, `flap_left` und `flap_right`, bei `sushi` `board`, `piece_1` und `piece_2`, bei `mapo_tofu` `bowl` und `spoon`, bei `short_ribs` `plate`, `rib_1` bis `rib_3`, die leeren Knochen `bone_1` bis `bone_3` und die Bissstufen `bite_0` bis `bite_3` (stecken in Ruhe unsichtbar in den Rippen), bei `gift` `box` und `lid` (Scharnier hinten), bei `scroll_desk` `paper`, `glyph_heart`, `glyph_mountain` und `glyph_fox` (alle spiegelgleich, weil Finja nach links gespiegelt wird), bei `easel` `page` und die Bildschichten `paint_sky1` bis `paint_sky3`, `paint_hill`, `paint_sun`, `paint_fox`, `paint_face`, bei `paint_brush` die Farbspitzen `tip_blue`, `tip_green`, `tip_yellow`, `tip_orange` und `tip_white` (immer nur eine zeigen), bei `bubble_bottle` `bottle` und bei `bubble_wand` `wand`, bei `bubble` die heile Blase `bubble` und der Platzer `pop`, bei `heart_line` die gemalte Linie Stück für Stück (`line_01` bis `line_24`), bei `sparkler` `stick` und die zwei Funkenbilder `spark_a` und `spark_b` (drehen sich gegeneinander), bei `rocket` `rocket`, `stripe` und `flame`, bei `firework` die Bilder `pink_1` bis `pink_5`, `gold_1` bis `gold_5` und `blue_1` bis `blue_5` (immer nur eins zeigen), bei `blanket` die Bahnen `strip_01` (Füße) bis `strip_30` (Schultern), bei `blanket_roll` die Rolle in 30 Stufen `roll_01` bis `roll_30` (immer nur eine zeigen), bei `knee_blanket` die Decke in Stufen, beim Hochziehen `rise_01` bis `rise_10` und beim Hinsetzen `wrap_01` (steht) bis `wrap_29` (sitzt, immer nur eine zeigen), beim Ball `bottom` und `top` (Scharnier hinten am Äquator). Benutzt werden die Essens-Props, der Ball, beim Start `door`, beim Beenden `box`, für die Seifenblasen `bubble_wand` und `bubble`, fürs gemalte Herz `heart` und `heart_line`, bei Langeweile `pebble`, beim Knieumarmen `knee_blanket`, an Neujahr `sparkler`, `rocket` und `firework`, zum Schlafen `pillow`, `blanket` und `blanket_roll` und für die Jobs Texten, Bugs fixen, Streamen, Forschen, Lernen, Kalligraphie, Malen lernen, Bildschirm putzen, Seilspringen und Zocken `desk`, `chair`, `laptop`, `monitor_keyboard`, `book_red`, `book_green`, `brush`, `scroll_desk`, `inkstone`, `easel`, `paint_brush`, `palette`, `sponge`, `paw_print`, `sparkle`, `jump_rope`, `rope_arc`, `gamepad`, `beanbag` und `lap_blanket`. Für die anderen Jobs, Start und Idle fehlen noch die Animationen.
 
 **Easter Egg:** Ganz selten (1 zu 2000 pro Start, `ball_intro.CHANCE`) beginnt der Start anders: Eine Sprechblase ruft „Finja, dein Auftritt!“ (Text `intro.call`), `j_apps_capsule` fliegt vom Bildschirmrand in die Mitte, springt auf, wackelt, klappt auf, und Finja wächst mit einem Lichtblitz heraus und winkt. Zum Ansehen: Debug an (Taste **D**), dann **B**. Eine Mod kann den Ball ersetzen (gleiche Prop-id); hat er kein Teil `top`, schrumpft er nur, statt aufzuklappen. Fehlt das Prop ganz, gibt es das Intro nicht.
 
 ## Kommt noch
 
-Bewegungen als Daten (wann sie an die Wand geht, abfliegt, an die Decke geht oder sich versteckt; heute stehen Chancen und Tempo als Konstanten in `vpet_app.py`), Krabbeln, die Idle-Gesten wie „Hände vorn“ als Mod-Animationen, Sprechblasen-Texte, Positionen und Animationen für die Arbeits- und Start-Props (Schreibtisch, Tür, Karton).
+Bewegungen als Daten (wann sie an die Wand geht, abfliegt, an die Decke geht oder sich versteckt; heute stehen Chancen und Tempo als Konstanten in `vpet_app.py`), Krabbeln, die Idle-Gesten wie „Hände vorn“ als Mod-Animationen, Sprechblasen-Texte, Animationen für die übrigen Arbeits- und Start-Props (Staffelei, Tür, Karton).
 
 ## License
 

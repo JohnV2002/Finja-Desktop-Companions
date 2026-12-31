@@ -6,12 +6,14 @@
   Project: Finja Desktop Companions
   Module:  tests.test_reactions
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Reaktionen mit echter Finja3D (Fake-Fenster, Echtzeit): Sprechen, Mood, Level-up, Tanzen zur Musik, Rennen, Krabbeln und Hochheben mitten im Krabbeln.
+
+  New in v0.10.0:
+    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
-    - Laeuft auf der Test-Uhr (fake_clock) statt in Echtzeit.
 
 ----------------------------------------------------------------------
 
@@ -39,6 +41,7 @@ from collections import deque
 from PySide6.QtWidgets import QApplication
 app = QApplication([])
 
+import audio_meter
 import mod_loader
 import vpet_app as V
 from voice import lipsync
@@ -79,8 +82,13 @@ class Track:
 class Meter:
     level = 0.2
 
+    music = True
+
     def peak(self):
         return self.level
+
+    def music_peak(self):
+        return self.level if self.music else 0.0
 
     def close(self):
         pass
@@ -97,6 +105,7 @@ f.current_walk_phase, f.is_walking_to_climb, f._peek_pending, f._scene = None, F
 f.mood, f._mood_seen = "Nomal", False
 f._gait, f._gait_wait_until, f._raise_moved_at, f._dance_after = "walk", 0.0, 0.0, 0.0
 f._music_samples, f._music_timer = deque(maxlen=50), H.Timer()
+f.settings = {"dance_to_any_sound": False}
 f.pet_x, f.pet_width, f.BUEHNEN_BREITE = 400.0, 300, 1600
 f.wall_left_x, f.wall_right_x = 0, 1300
 f.current_walk_speed, f.current_scale_factor, f._tick_factor = V.WALK_SPEED_3D, V.SCALE_FACTOR, 1.0
@@ -140,6 +149,7 @@ def idle():
     return f.current_state == V.STATE_IDLE_SAFE_LOOP and fin.action is None and f._scene is None
 
 
+V.SAY_SERIOUS_CHANCE = {}        # die ernste Geste ist Zufall, siehe test_say_serious
 lipsync.start(Track(), 0.1)
 seen, _ = run(110)
 check("Sprechen -> say_self, danach Idle", "say_self" in seen and idle(), seen)
@@ -179,6 +189,17 @@ def music(i):
 seen, _ = run(340, music)
 check("5 s laute Musik -> tanzen, leise -> Idle", "dance" in seen and idle(), seen)
 check("danach Tanz-Pause", f._dance_after > clock.monotonic())
+f._dance_after, meter.level, meter.music = 0.0, 0.2, False
+seen, _ = run(240, lambda i: f._poll_music() if i % 3 == 0 else None)
+check("YouTube-Video oder Spiel (Ton, aber keine Musik): sie tanzt nicht", "dance" not in seen, seen)
+f.settings["dance_to_any_sound"] = True
+f._music_samples.clear()
+seen, _ = run(340, music)
+check("... ausser man stellt es ein", "dance" in seen and idle(), seen)
+check("Musik erkennen: Programme und Musikseiten ja, YouTube-Video nein",
+      audio_meter.is_music("spotify", ()) and audio_meter.is_music("chrome", ["Lied - YouTube Music - Google Chrome"])
+      and not audio_meter.is_music("chrome", ["Lustige Katzen - YouTube - Google Chrome"])
+      and not audio_meter.is_music("vlc", ["Film"]))
 info(f"naechster Tanz fruehestens in {f._dance_after - clock.monotonic():.0f} s")
 
 random.seed(0)

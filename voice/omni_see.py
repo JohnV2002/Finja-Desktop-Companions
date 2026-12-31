@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.omni_see
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Ebene 2 der Omni-Pipeline -- Vision.
 
   New in v0.9.0:
@@ -105,6 +105,7 @@ def see_openrouter(b64, prompt=VISION_PROMPT, model=None, timeout=360):
         ]}],
         "temperature": 0.2, "max_tokens": 120,
     }
+    # communication-contract: allow CM-SIG-001 OpenRouter ist ein fremder Dienst, der nur Bearer kennt
     headers = {"Authorization": f"Bearer {api_key}",
                "Content-Type": "application/json"}
     r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=timeout)

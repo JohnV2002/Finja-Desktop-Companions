@@ -6,13 +6,15 @@
   Project: Finja Desktop Companions
   Module:  tests.run_tests
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Alle Tests laufen lassen und zusammenfassen.
+
+  New in v0.10.0:
+    - Zeitlimit pro Test per FINJA_TEST_TIMEOUT einstellbar (CI mit Software-OpenGL ist langsamer).
+    - --only-3d: nur die 3D-Ablaeufe (eigener CI-Job mit Software-OpenGL).
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
-    - Zeitlimit pro Test per FINJA_TEST_TIMEOUT einstellbar (CI mit Software-OpenGL ist langsamer).
-    - --only-3d: nur die 3D-Ablaeufe (eigener CI-Job mit Software-OpenGL).
 
 ----------------------------------------------------------------------
 
@@ -50,7 +52,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SLOW_3D = {"ball_intro", "scenes", "reactions", "flying", "eating"}
+SLOW_3D = {"arms", "ball_intro", "bored", "bubbles", "eating", "flying", "heart", "hug_knees", "look_around", "newyear",
+           "pinch", "reactions", "say_serious", "scenes", "sit", "smooth", "work_art", "work_game", "work_props",
+           "work_rope", "working"}
 TIMEOUT_S = int(os.environ.get("FINJA_TEST_TIMEOUT", "300"))
 
 

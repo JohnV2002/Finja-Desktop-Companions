@@ -896,8 +896,18 @@
   },
   {
     "id": "settings.dance_tip",
-    "de": "Liest nur, wie laut der Rechner gerade Ton ausgibt – keine Aufnahme, nichts verlässt den PC.",
-    "en": "Only reads how loud the computer is playing sound – no recording, nothing leaves the PC."
+    "de": "Erkennt Musikprogramme wie Spotify und Musikseiten im Browser wie YouTube Music. Liest nur, wie laut sie sind und ob ein Musikdienst im Fenstertitel steht – keine Aufnahme, nichts verlässt den PC.",
+    "en": "Detects music apps such as Spotify and music sites in the browser such as YouTube Music. Only reads how loud they are and whether a music service is in the window title – no recording, nothing leaves the PC."
+  },
+  {
+    "id": "settings.dance_any",
+    "de": "Auch zu Videos und Spielen tanzen",
+    "en": "Also dance to videos and games"
+  },
+  {
+    "id": "settings.dance_any_tip",
+    "de": "Dann zählt jeder längere Ton als Musik, zum Beispiel auch ein YouTube-Video.",
+    "en": "Any longer sound then counts as music, for example a YouTube video too."
   },
   {
     "id": "settings.needs_pause",

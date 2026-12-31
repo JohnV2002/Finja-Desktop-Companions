@@ -6,14 +6,16 @@
   Project: Finja Desktop Companions
   Module:  tests._harness
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Gemeinsames fuer alle Tests: Projektpfad, Datenordner im Temp, Pruef-Ausgabe, Fake-Teile fuer VPetWindow.
+
+  New in v0.10.0:
+    - fake_clock(): Test-Uhr statt echtem Warten. Die 3D-Tests laufen so schnell, wie das Rendern es
+      zulaesst (auf CI ohne Grafikkarte viel schneller, lokal auch).
+    - FINJA_TEST_DRAW_EVERY=n: 3D-Tests zeichnen nur jedes n-te kleine Bild (CI mit Software-OpenGL).
 
   New in v0.9.0:
     - Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
-    - fake_clock(): Test-Uhr statt echtem Warten. Die 3D-Tests laufen so schnell, wie das Rendern es
-      zulaesst (auf CI ohne Grafikkarte viel schneller, lokal auch).
-    - FINJA_TEST_DRAW_EVERY=n: 3D-Tests zeichnen nur jedes n-te Bild (CI mit Software-OpenGL).
 
 ----------------------------------------------------------------------
 
@@ -115,23 +117,30 @@ def window_class(*method_names):
     return FakeWindow
 
 
+TICK_PX = 64       # Bilder bis zu dieser Breite dienen nur zum Weiterlaufen (siehe finja3d)
+
+
 def finja3d(registry, max_texture=256):
     """Echte Finja3D aus den Mods (versteckter OpenGL-Kontext, kein Fenster).
 
     Mit FINJA_TEST_DRAW_EVERY=n zeichnet sie nur jedes n-te Bild wirklich, dazwischen kommt das letzte Bild
-    zurueck. Pose, Federn und Animationen laufen trotzdem jedes Bild. Die Tests pruefen Zustaende, nicht Pixel;
-    ohne Grafikkarte (Mesa in Software) ist das Zeichnen aber der teuerste Teil.
+    zurueck. Pose, Federn und Animationen laufen trotzdem jedes Bild; ohne Grafikkarte (Mesa in Software) ist das
+    Zeichnen der teuerste Teil. Uebersprungen werden nur kleine Bilder (bis TICK_PX), die ein Test zum Weiterlaufen
+    braucht. Groessere schaut sich ein Test wirklich an, darum werden sie immer gezeichnet.
     """
     import vpet_app
     character = registry.character("finja")
-    fin = vpet_app.Finja3D(character.model_path, max_texture=max_texture, animations=registry.animations())
+    fin = vpet_app.Finja3D(character.model_path, max_texture=max_texture, animations=registry.animations(),
+                           lid_closed=character.lid_closed)
     every = max(1, int(os.environ.get("FINJA_TEST_DRAW_EVERY", "1")))
     if every > 1:
         draw, calls, last = fin.renderer.render, [0], [None]
 
-        def render(*args, **kwargs):
+        def render(width, height, *args, **kwargs):
+            if width > TICK_PX:
+                return draw(width, height, *args, **kwargs)
             if last[0] is None or calls[0] % every == 0:
-                last[0] = draw(*args, **kwargs)
+                last[0] = draw(width, height, *args, **kwargs)
             calls[0] += 1
             return last[0]
 

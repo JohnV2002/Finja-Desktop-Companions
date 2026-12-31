@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  build_cache
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Baut den 2D-Sprite-Cache (cache/*.png + cache_manifest.json) aus den Einzelbildern in Model/.
 
   New in v0.9.0:

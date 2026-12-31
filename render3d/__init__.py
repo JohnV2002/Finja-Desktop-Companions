@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  render3d.__init__
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Echtzeit-3D fuer Finja: GLB laden, skinnen, offscreen rendern, Bild an den VPet geben.
 
   New in v0.9.0:

@@ -4,7 +4,7 @@
 ;   Project: Finja Desktop Companions
 ;   Module:  installer/finja_vpet.iss
 ;   Author:  J. Apps (JohnV2002 / Sodakiller1)
-;   Version: 0.9.0
+;   Version: 0.10.0
 ;   Description: Inno-Setup-Skript fuer Web- und Offline-Setup.
 ;   New in v0.9.0: Erste oeffentliche Version: Ecosystem-Header, Version 0.9.0 einheitlich.
 ;   Copyright (c) 2026 J. Apps -- Licensed under the MIT License

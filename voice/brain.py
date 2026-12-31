@@ -6,7 +6,7 @@
   Project: Finja Desktop Companions
   Module:  voice.brain
   Author:  J. Apps (JohnV2002 / Sodakiller1)
-  Version: 0.9.0
+  Version: 0.10.0
   Description: Finjas "Gehirn" -- provider-agnostisch.
 
   New in v0.9.0:
